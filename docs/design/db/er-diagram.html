@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>辰光 Agent 平台 · 数据库物理模型 (ER Diagram)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:  #F1F5F9;
+      --color-card:   #FFFFFF;
+      --color-ink:    #0F172A;
+      --color-muted:  #475569;
+      --color-soft:   #64748B;
+      --color-accent: #2563EB;
+      --font-sans:    'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:   'Instrument Serif', 'Noto Serif SC', serif;
+      --font-mono:    'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1560px; width: 100%; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.2vw + 0.8rem, 2.35rem);
+      font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 0.4rem;
+    }
+    .sub { font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-muted); margin-bottom: 1.4rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1520px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Database schema · 辰光 Agent 平台 V2</p>
+    <h1>数据库物理模型 · 15 张表 / 11 个外键</h1>
+    <p class="sub">SQLite chenguang.db · SQLAlchemy 2.0 async · alembic head d858feccac09 · 每张表均含 id / created_at / updated_at，列宽有限处以 +N more columns 标示</p>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1520 1440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="db-er-title db-er-desc">
+        <title id="db-er-title">辰光 Agent 平台数据库物理模型</title>
+        <desc id="db-er-desc">辰光 Agent 平台的物理数据库模型：15 张表分为认证授权（users、roles、permissions 及 user_roles、role_permissions 两张关联表）、模型与 Agent、知识库与 Prompt 三个分区，标注真实 SQL 类型、主键/唯一/非空约束、索引，以及每个外键的 ON DELETE CASCADE 或 SET NULL 行为。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#475569"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563EB"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1D4ED8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#F1F5F9"/>
+
+      <rect x="20" y="176" width="1480" height="420" rx="8" fill="rgba(15,23,42,0.02)" stroke="rgba(15,23,42,0.2)" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <text x="32" y="196" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">AUTHZ 认证与授权</text>
+      <rect x="20" y="624" width="1480" height="344" rx="8" fill="rgba(15,23,42,0.02)" stroke="rgba(15,23,42,0.2)" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <text x="32" y="644" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">MODEL & AGENT 模型与 Agent</text>
+      <rect x="20" y="968" width="1480" height="360" rx="8" fill="rgba(15,23,42,0.02)" stroke="rgba(15,23,42,0.2)" stroke-width="0.8" stroke-dasharray="4,4"/>
+      <text x="32" y="988" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">KNOWLEDGE & PROMPT 知识库与 Prompt</text>
+
+      <path d="M 340 536 L 318 536 Q 310 536 310 528 L 310 248 Q 310 240 302 240 L 280 240" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 580 560 L 602 560 Q 610 560 610 552 L 610 272 Q 610 264 618 264 L 640 264" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 940 264 L 880 264" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 1180 288 L 1240 288" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 360 664 L 360 620 Q 360 612 352 612 L 68 612 Q 60 612 60 620 L 60 664" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 660 912 L 660 924 Q 660 932 652 932 L 368 932 Q 360 932 360 924 L 360 912" fill="none" stroke="#1D4ED8" stroke-width="1" marker-end="url(#arrow-link)"/>
+      <path d="M 960 860 L 960 944 Q 960 952 952 952 L 728 952 Q 720 952 720 944 L 720 912" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 1240 1076 L 1180 1076" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 340 1076 L 280 1076" fill="none" stroke="#2563EB" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <path d="M 700 1184 L 700 1216 Q 700 1224 692 1224 L 368 1224 Q 360 1224 360 1216 L 360 1208" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <path d="M 800 1184 L 800 1302 Q 800 1310 792 1310 L 68 1310 Q 60 1310 60 1302 L 60 1284" fill="none" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+
+      <rect x="320" y="382" width="42" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="341" y="391" fill="#64748B" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+      <rect x="620" y="406" width="42" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="641" y="415" fill="#64748B" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+      <rect x="889" y="242" width="42" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="910" y="251" fill="#64748B" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+      <rect x="1189" y="266" width="42" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="1210" y="275" fill="#64748B" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+      <rect x="370" y="632" width="42" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="391" y="641" fill="#64748B" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+      <rect x="486" y="942" width="47" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="510" y="951" fill="#1D4ED8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SET NULL</text>
+      <rect x="970" y="900" width="42" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="991" y="909" fill="#64748B" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+      <rect x="1189" y="1054" width="42" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="1210" y="1063" fill="#64748B" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+      <rect x="289" y="1054" width="42" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="310" y="1063" fill="#2563EB" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+      <rect x="710" y="1198" width="42" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="731" y="1207" fill="#64748B" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+      <rect x="810" y="1241" width="42" height="12" rx="2" fill="#F1F5F9"/>
+      <text x="831" y="1250" fill="#64748B" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+
+      <rect x="40" y="200" width="240" height="260" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="40" y="200" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="40" y="220" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="40" y1="228" x2="280" y2="228" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="52" y="218" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">users 用户</text>
+      <rect x="228" y="208" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="248" y="217" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="40" y="228" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="52" y="244" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="171" y="234" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="181" y="243" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="195" y="234" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="205" y="243" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="244" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="52" y="268" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">username</text>
+      <rect x="149" y="258" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="159" y="267" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="173" y="258" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="183" y="267" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="268" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <rect x="40" y="276" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="52" y="292" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">email</text>
+      <rect x="144" y="282" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="154" y="291" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="168" y="282" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="178" y="291" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="292" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(100)</text>
+      <text x="52" y="316" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">hashed_password</text>
+      <rect x="168" y="306" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="178" y="315" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="316" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(255)</text>
+      <rect x="40" y="324" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="52" y="340" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">is_active</text>
+      <rect x="195" y="330" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="205" y="339" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="340" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BOOLEAN</text>
+      <text x="52" y="364" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">is_superuser</text>
+      <rect x="195" y="354" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="205" y="363" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="364" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BOOLEAN</text>
+      <rect x="40" y="372" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="52" y="388" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">last_login</text>
+      <text x="268" y="388" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">DATETIME</text>
+      <line x1="40" y1="396" x2="280" y2="396" stroke="rgba(15,23,42,0.12)" stroke-width="0.8"/>
+      <text x="52" y="410" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">INDEXES</text>
+      <text x="52" y="424" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">ix_users_username</text>
+      <text x="52" y="436" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">ix_users_email</text>
+      <rect x="640" y="224" width="240" height="124" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="640" y="224" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="640" y="244" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="640" y1="252" x2="880" y2="252" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="652" y="242" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">roles 角色</text>
+      <rect x="828" y="232" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="848" y="241" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="640" y="252" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="652" y="268" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="771" y="258" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="781" y="267" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="795" y="258" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="805" y="267" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="268" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="652" y="292" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">code</text>
+      <rect x="744" y="282" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="754" y="291" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="768" y="282" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="778" y="291" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="292" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(100)</text>
+      <rect x="640" y="300" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="652" y="316" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+      <rect x="768" y="306" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="778" y="315" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="316" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(100)</text>
+      <text x="652" y="340" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">description</text>
+      <text x="868" y="340" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(200)</text>
+      <rect x="1240" y="248" width="240" height="176" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="1240" y="248" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="1240" y="268" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="1240" y1="276" x2="1480" y2="276" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="1252" y="266" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">permissions 权限</text>
+      <rect x="1428" y="256" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="1448" y="265" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="1240" y="276" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="1252" y="292" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="1371" y="282" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1381" y="291" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="1395" y="282" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1405" y="291" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="292" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="1252" y="316" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">code</text>
+      <rect x="1344" y="306" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1354" y="315" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="1368" y="306" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1378" y="315" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="316" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(100)</text>
+      <rect x="1240" y="324" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="1252" y="340" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+      <rect x="1368" y="330" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1378" y="339" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="340" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(100)</text>
+      <text x="1252" y="364" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">description</text>
+      <text x="1468" y="364" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(200)</text>
+      <line x1="1240" y1="372" x2="1480" y2="372" stroke="rgba(15,23,42,0.12)" stroke-width="0.8"/>
+      <text x="1252" y="386" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">INDEXES</text>
+      <text x="1252" y="400" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">uq (code)</text>
+      <rect x="340" y="496" width="240" height="76" rx="6" fill="rgba(15,23,42,0.02)" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="340" y="496" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="340" y="516" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="340" y1="524" x2="580" y2="524" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="352" y="514" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">user_roles 用户角色</text>
+      <rect x="528" y="504" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="548" y="513" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="340" y="524" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="352" y="540" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">user_id</text>
+      <rect x="453" y="530" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="463" y="539" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="477" y="530" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="487" y="539" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="501" y="530" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="511" y="539" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="540" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <text x="352" y="564" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">role_id</text>
+      <rect x="453" y="554" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="463" y="563" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="477" y="554" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="487" y="563" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="501" y="554" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="511" y="563" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="564" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <rect x="940" y="224" width="240" height="76" rx="6" fill="rgba(15,23,42,0.02)" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="940" y="224" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="940" y="244" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="940" y1="252" x2="1180" y2="252" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="952" y="242" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">role_permissions 角色权限</text>
+      <rect x="1128" y="232" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="1148" y="241" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="940" y="252" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="952" y="268" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">role_id</text>
+      <rect x="1053" y="258" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1063" y="267" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="1077" y="258" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1087" y="267" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="1101" y="258" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1111" y="267" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="268" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <text x="952" y="292" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">permission_id</text>
+      <rect x="1053" y="282" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1063" y="291" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="1077" y="282" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1087" y="291" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="1101" y="282" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1111" y="291" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="292" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <rect x="40" y="664" width="240" height="196" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="40" y="664" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="40" y="684" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="40" y1="692" x2="280" y2="692" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="52" y="682" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">model_providers 供应商</text>
+      <rect x="228" y="672" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="248" y="681" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="40" y="692" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="52" y="708" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="171" y="698" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="181" y="707" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="195" y="698" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="205" y="707" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="708" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="52" y="732" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+      <rect x="168" y="722" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="178" y="731" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="732" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(100)</text>
+      <rect x="40" y="740" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="52" y="756" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">type</text>
+      <rect x="173" y="746" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="183" y="755" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="756" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="52" y="780" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">status</text>
+      <rect x="173" y="770" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="183" y="779" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="780" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <rect x="40" y="788" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="52" y="804" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">endpoint</text>
+      <rect x="168" y="794" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="178" y="803" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="804" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(500)</text>
+      <text x="52" y="828" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">api_key</text>
+      <text x="268" y="828" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">TEXT</text>
+      <text x="52" y="851" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 1 more column</text>
+      <rect x="340" y="664" width="240" height="248" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="340" y="664" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="340" y="684" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="340" y1="692" x2="580" y2="692" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="352" y="682" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">models 模型</text>
+      <rect x="528" y="672" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="548" y="681" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="340" y="692" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="352" y="708" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="471" y="698" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="481" y="707" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="495" y="698" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="505" y="707" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="708" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="352" y="732" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">model_id</text>
+      <rect x="444" y="722" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="454" y="731" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="468" y="722" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="478" y="731" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="732" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(100)</text>
+      <rect x="340" y="740" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="352" y="756" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">provider_id</text>
+      <rect x="477" y="746" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="487" y="755" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="501" y="746" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="511" y="755" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="756" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <text x="352" y="780" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">context_length</text>
+      <rect x="495" y="770" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="505" y="779" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="780" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <rect x="340" y="788" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="352" y="804" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">status</text>
+      <rect x="473" y="794" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="483" y="803" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="804" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="352" y="828" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">input_price</text>
+      <rect x="462" y="818" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="472" y="827" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="828" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">NUMERIC(10,6)</text>
+      <text x="352" y="851" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 5 more columns</text>
+      <line x1="340" y1="860" x2="580" y2="860" stroke="rgba(15,23,42,0.12)" stroke-width="0.8"/>
+      <text x="352" y="874" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">INDEXES</text>
+      <text x="352" y="888" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">uq (model_id)</text>
+      <rect x="640" y="664" width="240" height="248" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="640" y="664" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="640" y="684" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="640" y1="692" x2="880" y2="692" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="652" y="682" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">agents Agent</text>
+      <rect x="828" y="672" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="848" y="681" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="640" y="692" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="652" y="708" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="771" y="698" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="781" y="707" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="795" y="698" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="805" y="707" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="708" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="652" y="732" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">model_id</text>
+      <rect x="801" y="722" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="811" y="731" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <text x="868" y="732" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <rect x="640" y="740" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="652" y="756" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+      <rect x="768" y="746" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="778" y="755" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="756" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(200)</text>
+      <text x="652" y="780" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">type</text>
+      <rect x="773" y="770" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="783" y="779" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="780" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <rect x="640" y="788" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="652" y="804" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">status</text>
+      <rect x="773" y="794" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="783" y="803" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="804" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="652" y="828" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">config</text>
+      <text x="868" y="828" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">JSON</text>
+      <text x="652" y="851" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 5 more columns</text>
+      <line x1="640" y1="860" x2="880" y2="860" stroke="rgba(15,23,42,0.12)" stroke-width="0.8"/>
+      <text x="652" y="874" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">INDEXES</text>
+      <text x="652" y="888" fill="#2563EB" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">model_id 无索引 </text>
+      <rect x="940" y="664" width="240" height="196" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="940" y="664" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="940" y="684" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="940" y1="692" x2="1180" y2="692" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="952" y="682" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">agent_versions Agent版本</text>
+      <rect x="1128" y="672" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="1148" y="681" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="940" y="692" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="952" y="708" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="1071" y="698" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1081" y="707" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="1095" y="698" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1105" y="707" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="708" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="952" y="732" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">agent_id</text>
+      <rect x="1077" y="722" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1087" y="731" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="1101" y="722" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1111" y="731" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="732" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <rect x="940" y="740" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="952" y="756" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">version</text>
+      <rect x="1073" y="746" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1083" y="755" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="756" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="952" y="780" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">config</text>
+      <text x="1168" y="780" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">JSON</text>
+      <rect x="940" y="788" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="952" y="804" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">is_current</text>
+      <rect x="1095" y="794" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1105" y="803" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="804" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BOOLEAN</text>
+      <text x="952" y="828" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">published_at</text>
+      <text x="1168" y="828" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">DATETIME</text>
+      <text x="952" y="851" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 2 more columns</text>
+      <rect x="1240" y="664" width="240" height="248" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="1240" y="664" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="1240" y="684" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="1240" y1="692" x2="1480" y2="692" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="1252" y="682" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">tools 工具</text>
+      <rect x="1428" y="672" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="1448" y="681" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="1240" y="692" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="1252" y="708" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="1371" y="698" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1381" y="707" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="1395" y="698" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1405" y="707" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="708" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="1252" y="732" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+      <rect x="1344" y="722" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1354" y="731" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="1368" y="722" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1378" y="731" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="732" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(200)</text>
+      <rect x="1240" y="740" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="1252" y="756" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">type</text>
+      <rect x="1373" y="746" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1383" y="755" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="756" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="1252" y="780" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">status</text>
+      <rect x="1373" y="770" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1383" y="779" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="780" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <rect x="1240" y="788" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="1252" y="804" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">config</text>
+      <text x="1468" y="804" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">JSON</text>
+      <text x="1252" y="828" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">function_definition</text>
+      <text x="1468" y="828" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">JSON</text>
+      <text x="1252" y="851" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 5 more columns</text>
+      <line x1="1240" y1="860" x2="1480" y2="860" stroke="rgba(15,23,42,0.12)" stroke-width="0.8"/>
+      <text x="1252" y="874" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">INDEXES</text>
+      <text x="1252" y="888" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">uq (name)</text>
+      <rect x="40" y="1036" width="240" height="248" rx="6" fill="#FFFFFF" stroke="rgba(37,99,235,0.55)" stroke-width="1"/>
+      <rect x="40" y="1036" width="240" height="28" rx="6" fill="rgba(37,99,235,0.08)" stroke="none"/>
+      <rect x="40" y="1056" width="240" height="8" fill="rgba(37,99,235,0.08)"/>
+      <line x1="40" y1="1064" x2="280" y2="1064" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="52" y="1054" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">knowledge_bases 知识库</text>
+      <rect x="228" y="1044" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="248" y="1053" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="40" y="1064" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="52" y="1080" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="171" y="1070" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="181" y="1079" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="195" y="1070" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="205" y="1079" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="1080" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="52" y="1104" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+      <rect x="168" y="1094" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="178" y="1103" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="1104" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(200)</text>
+      <rect x="40" y="1112" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="52" y="1128" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">status</text>
+      <rect x="173" y="1118" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="183" y="1127" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="1128" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="52" y="1152" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">embedding_model</text>
+      <rect x="168" y="1142" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="178" y="1151" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="1152" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(100)</text>
+      <rect x="40" y="1160" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="52" y="1176" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">chunk_method</text>
+      <rect x="173" y="1166" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="183" y="1175" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="1176" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(20)</text>
+      <text x="52" y="1200" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">retrieval_strategy</text>
+      <rect x="173" y="1190" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="183" y="1199" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="268" y="1200" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(20)</text>
+      <text x="52" y="1223" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 8 more columns</text>
+      <line x1="40" y1="1232" x2="280" y2="1232" stroke="rgba(15,23,42,0.12)" stroke-width="0.8"/>
+      <text x="52" y="1246" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">INDEXES</text>
+      <text x="52" y="1260" fill="#2563EB" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">FK 引用列无索引 </text>
+      <rect x="340" y="1012" width="240" height="196" rx="6" fill="#FFFFFF" stroke="rgba(37,99,235,0.55)" stroke-width="1"/>
+      <rect x="340" y="1012" width="240" height="28" rx="6" fill="rgba(37,99,235,0.08)" stroke="none"/>
+      <rect x="340" y="1032" width="240" height="8" fill="rgba(37,99,235,0.08)"/>
+      <line x1="340" y1="1040" x2="580" y2="1040" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="352" y="1030" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">documents 文档</text>
+      <rect x="528" y="1020" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="548" y="1029" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="340" y="1040" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="352" y="1056" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="471" y="1046" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="481" y="1055" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="495" y="1046" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="505" y="1055" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="1056" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="352" y="1080" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">knowledge_base_id</text>
+      <rect x="477" y="1070" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="487" y="1079" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="501" y="1070" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="511" y="1079" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="1080" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <rect x="340" y="1088" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="352" y="1104" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">file_name</text>
+      <rect x="468" y="1094" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="478" y="1103" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="1104" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(500)</text>
+      <text x="352" y="1128" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">minio_path</text>
+      <text x="568" y="1128" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(1000)</text>
+      <rect x="340" y="1136" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="352" y="1152" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">status</text>
+      <rect x="473" y="1142" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="483" y="1151" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="568" y="1152" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="352" y="1176" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">processed_at</text>
+      <text x="568" y="1176" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">DATETIME</text>
+      <text x="352" y="1199" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 6 more columns</text>
+      <rect x="640" y="988" width="240" height="196" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="640" y="988" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="640" y="1008" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="640" y1="1016" x2="880" y2="1016" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="652" y="1006" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">segments 分段</text>
+      <rect x="828" y="996" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="848" y="1005" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="640" y="1016" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="652" y="1032" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="771" y="1022" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="781" y="1031" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="795" y="1022" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="805" y="1031" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="1032" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="652" y="1056" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">knowledge_base_id</text>
+      <rect x="777" y="1046" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="787" y="1055" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="801" y="1046" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="811" y="1055" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="1056" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <rect x="640" y="1064" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="652" y="1080" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">document_id</text>
+      <rect x="777" y="1070" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="787" y="1079" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="801" y="1070" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="811" y="1079" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="1080" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <text x="652" y="1104" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">position</text>
+      <rect x="795" y="1094" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="805" y="1103" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="1104" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <rect x="640" y="1112" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="652" y="1128" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">content</text>
+      <rect x="812" y="1118" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="822" y="1127" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="1128" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">TEXT</text>
+      <text x="652" y="1152" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">hit_count</text>
+      <rect x="795" y="1142" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="805" y="1151" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="868" y="1152" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="652" y="1175" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 2 more columns</text>
+      <rect x="940" y="1036" width="240" height="196" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="940" y="1036" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="940" y="1056" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="940" y1="1064" x2="1180" y2="1064" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="952" y="1054" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">prompts Prompt</text>
+      <rect x="1128" y="1044" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="1148" y="1053" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="940" y="1064" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="952" y="1080" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="1071" y="1070" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1081" y="1079" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="1095" y="1070" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1105" y="1079" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="1080" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="952" y="1104" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+      <rect x="1068" y="1094" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1078" y="1103" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="1104" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(200)</text>
+      <rect x="940" y="1112" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="952" y="1128" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">category</text>
+      <rect x="1073" y="1118" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1083" y="1127" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="1128" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="952" y="1152" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">content</text>
+      <rect x="1112" y="1142" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1122" y="1151" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="1152" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">TEXT</text>
+      <rect x="940" y="1160" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="952" y="1176" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">version</text>
+      <rect x="1073" y="1166" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1083" y="1175" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="1176" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="952" y="1200" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">status</text>
+      <rect x="1073" y="1190" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1083" y="1199" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1168" y="1200" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="952" y="1223" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 4 more columns</text>
+      <rect x="1240" y="1012" width="240" height="196" rx="6" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <rect x="1240" y="1012" width="240" height="28" rx="6" fill="rgba(15,23,42,0.05)" stroke="none"/>
+      <rect x="1240" y="1032" width="240" height="8" fill="rgba(15,23,42,0.05)"/>
+      <line x1="1240" y1="1040" x2="1480" y2="1040" stroke="rgba(15,23,42,0.22)" stroke-width="1"/>
+      <text x="1252" y="1030" fill="#0F172A" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">prompt_versions Prompt版本</text>
+      <rect x="1428" y="1020" width="40" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.4)" stroke-width="0.8"/>
+      <text x="1448" y="1029" fill="#0F172A" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+      <rect x="1240" y="1040" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="1252" y="1056" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+      <rect x="1371" y="1046" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1381" y="1055" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="1395" y="1046" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1405" y="1055" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="1056" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">INTEGER</text>
+      <text x="1252" y="1080" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">prompt_id</text>
+      <rect x="1377" y="1070" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1387" y="1079" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="1401" y="1070" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1411" y="1079" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="1080" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BIGINT</text>
+      <rect x="1240" y="1088" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="1252" y="1104" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">version</text>
+      <rect x="1373" y="1094" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1383" y="1103" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="1104" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">VARCHAR(50)</text>
+      <text x="1252" y="1128" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">content</text>
+      <rect x="1412" y="1118" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1422" y="1127" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="1128" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">TEXT</text>
+      <rect x="1240" y="1136" width="240" height="24" fill="rgba(15,23,42,0.025)"/>
+      <text x="1252" y="1152" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">is_current</text>
+      <rect x="1395" y="1142" width="20" height="12" rx="2" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="0.8"/>
+      <text x="1405" y="1151" fill="#0F172A" opacity="0.78" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1468" y="1152" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">BOOLEAN</text>
+      <text x="1252" y="1176" fill="#0F172A" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">published_at</text>
+      <text x="1468" y="1176" fill="#475569" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">DATETIME</text>
+      <text x="1252" y="1199" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 2 more columns</text>
+
+      <line x1="40" y1="1360" x2="1480" y2="1360" stroke="rgba(15,23,42,0.1)" stroke-width="0.8"/>
+      <text x="40" y="1388" fill="#475569" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+      <rect x="118" y="1376" width="20" height="12" rx="2" fill="#FFFFFF" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <text x="146" y="1386" fill="#475569" font-size="9" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">实体表</text>
+      <rect x="236" y="1376" width="20" height="12" rx="2" fill="rgba(15,23,42,0.02)" stroke="rgba(15,23,42,0.45)" stroke-width="1"/>
+      <text x="264" y="1386" fill="#475569" font-size="9" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">关联表 复合主键</text>
+      <line x1="424" y1="1382" x2="448" y2="1382" stroke="#475569" stroke-width="1" marker-end="url(#arrow)"/>
+      <text x="456" y="1386" fill="#475569" font-size="9" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">外键 列到列</text>
+      <line x1="592" y1="1382" x2="616" y2="1382" stroke="#2563EB" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <text x="624" y="1386" fill="#475569" font-size="9" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">焦点级联</text>
+      <line x1="712" y1="1382" x2="736" y2="1382" stroke="#1D4ED8" stroke-width="1" marker-end="url(#arrow-link)"/>
+      <text x="744" y="1386" fill="#475569" font-size="9" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">SET NULL</text>
+      <text x="900" y="1386" fill="#64748B" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">15 tables / 11 FK / CASCADE x10</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
