@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "items": {
+    "1fd5fad2-bce7-53a9-9b7b-284c6fb9c65c": {
+      "created": [
+        1790752348,
+        1796796904274
+      ],
+      "modified": [
+        1790752348,
+        1796796904274
+      ],
+      "order": [
+        "a0",
+        1796796904326
+      ],
+      "path": [
+        "docs/design/ui/frontend-design/ChenguangAgentDesign.md",
+        1796805120613
+      ]
+    }
+  }
+}

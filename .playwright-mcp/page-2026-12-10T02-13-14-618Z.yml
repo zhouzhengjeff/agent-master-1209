@@ -1,0 +1,227 @@
+- generic [ref=f9e2]:
+  - banner [ref=f9e3]:
+    - navigation "breadcrumb" [ref=f9e4]:
+      - link "首页>" [ref=f9e5] [cursor=pointer]:
+        - /url: "#"
+      - link "原型>" [ref=f9e6] [cursor=pointer]:
+        - /url: "#"
+      - link "角色视角对比" [ref=f9e7] [cursor=pointer]:
+        - /url: "#"
+  - main [ref=f9e8]:
+    - generic [ref=f9e9]:
+      - heading "角色视角 · 菜单与按钮过滤对比" [level=1] [ref=f9e10]
+      - paragraph [ref=f9e11]: 同一「Agent 管理」列表页,在三个内置角色登录后的实际渲染结果 · PRD V2.1 §5.4 / §5.7 / §5.8 · 验收 2·5·6
+      - generic [ref=f9e12]:
+        - generic [ref=f9e13]:
+          - heading "① 管理员 admin" [level=3] [ref=f9e14]
+          - generic [ref=f9e15]: 超级管理员 is_superuser
+          - generic [ref=f9e16]: 全部 51 条权限 · 超管绕过校验(§5.2)
+        - generic [ref=f9e17]:
+          - complementary [ref=f9e18]:
+            - navigation [ref=f9e19]:
+              - generic [ref=f9e20]: 总览
+              - link "工作台" [ref=f9e21] [cursor=pointer]:
+                - /url: "#"
+              - generic [ref=f9e22]: 业务管理
+              - generic [ref=f9e23]: Agent 管理
+              - generic [ref=f9e24]: 模型管理
+              - generic [ref=f9e25]: Prompt 管理
+              - generic [ref=f9e26]: 知识库
+              - generic [ref=f9e27]: 工具管理
+              - generic [ref=f9e28]: 对话日志
+              - generic [ref=f9e29]: 数据统计
+              - generic [ref=f9e30]: 系统管理
+              - generic [ref=f9e31]: 用户管理
+              - generic [ref=f9e32]: 角色管理
+              - generic [ref=f9e33]: 权限管理
+              - generic [ref=f9e34]: API 密钥
+              - generic [ref=f9e35]: 审计日志
+              - generic [ref=f9e36]: 告警规则
+              - generic [ref=f9e37]: 系统配置
+            - generic [ref=f9e38]:
+              - generic [ref=f9e39]: 管
+              - generic [ref=f9e40]:
+                - generic [ref=f9e41]: admin
+                - generic [ref=f9e42]: 管理员
+          - generic [ref=f9e43]:
+            - navigation [ref=f9e45]:
+              - generic [ref=f9e46]: 首页>
+              - generic [ref=f9e47]: Agent 管理
+            - generic [ref=f9e48]:
+              - generic [ref=f9e49]:
+                - textbox "搜索 Agent…" [ref=f9e50]
+                - button "＋ 新建 Agent" [ref=f9e51] [cursor=pointer]
+              - table [ref=f9e52]:
+                - rowgroup [ref=f9e53]:
+                  - row [ref=f9e54]:
+                    - columnheader "Agent" [ref=f9e55]
+                    - columnheader "版本" [ref=f9e56]
+                    - columnheader "状态" [ref=f9e57]
+                    - columnheader "操作" [ref=f9e58]
+                - rowgroup [ref=f9e59]:
+                  - row [ref=f9e60]:
+                    - cell "智能客服 Agent" [ref=f9e61]
+                    - cell "v2.1" [ref=f9e62]
+                    - cell "已发布" [ref=f9e63]
+                    - cell "编辑 发布 删除" [ref=f9e65]:
+                      - generic [ref=f9e66]: 编辑
+                      - generic [ref=f9e67]: 发布
+                      - generic [ref=f9e68]: 删除
+                  - row [ref=f9e69]:
+                    - cell "邮件处理 Agent" [ref=f9e70]
+                    - cell "v1.4" [ref=f9e71]
+                    - cell "草稿" [ref=f9e72]
+                    - cell "编辑 发布 删除" [ref=f9e74]:
+                      - generic [ref=f9e75]: 编辑
+                      - generic [ref=f9e76]: 发布
+                      - generic [ref=f9e77]: 删除
+                  - row [ref=f9e78]:
+                    - cell "数据分析 Agent" [ref=f9e79]
+                    - cell "v3.0" [ref=f9e80]
+                    - cell "已发布" [ref=f9e81]
+                    - cell "编辑 发布 删除" [ref=f9e83]:
+                      - generic [ref=f9e84]: 编辑
+                      - generic [ref=f9e85]: 发布
+                      - generic [ref=f9e86]: 删除
+        - generic [ref=f9e87]:
+          - generic [ref=f9e88]: 菜单全量可见 ✓
+          - generic [ref=f9e89]: 新建 ✓ agent:create
+          - generic [ref=f9e90]: 编辑 ✓ agent:update
+          - generic [ref=f9e91]: 发布 ✓ agent:publish
+          - generic [ref=f9e92]: 删除 ✓ agent:delete
+      - generic [ref=f9e93]:
+        - generic [ref=f9e94]:
+          - heading "② 运营人员 operator" [level=3] [ref=f9e95]
+          - generic [ref=f9e96]: 20 条权限
+          - generic [ref=f9e97]: 业务 read/create/update + conversation/analytics · 无 delete / publish / 系统管理
+        - generic [ref=f9e98]:
+          - complementary [ref=f9e99]:
+            - navigation [ref=f9e100]:
+              - generic [ref=f9e101]: 总览
+              - link "工作台" [ref=f9e102] [cursor=pointer]:
+                - /url: "#"
+              - generic [ref=f9e103]: 业务管理
+              - generic [ref=f9e104]: Agent 管理
+              - generic [ref=f9e105]: 模型管理
+              - generic [ref=f9e106]: Prompt 管理
+              - generic [ref=f9e107]: 知识库
+              - generic [ref=f9e108]: 工具管理
+              - generic [ref=f9e109]: 对话日志
+              - generic [ref=f9e110]: 数据统计
+            - generic [ref=f9e111]:
+              - generic [ref=f9e112]: 运
+              - generic [ref=f9e113]:
+                - generic [ref=f9e114]: operator
+                - generic [ref=f9e115]: 运营人员
+          - generic [ref=f9e116]:
+            - navigation [ref=f9e118]:
+              - generic [ref=f9e119]: 首页>
+              - generic [ref=f9e120]: Agent 管理
+            - generic [ref=f9e121]:
+              - generic [ref=f9e122]:
+                - textbox "搜索 Agent…" [ref=f9e123]
+                - button "＋ 新建 Agent" [ref=f9e124] [cursor=pointer]
+              - table [ref=f9e125]:
+                - rowgroup [ref=f9e126]:
+                  - row [ref=f9e127]:
+                    - columnheader "Agent" [ref=f9e128]
+                    - columnheader "版本" [ref=f9e129]
+                    - columnheader "状态" [ref=f9e130]
+                    - columnheader "操作" [ref=f9e131]
+                - rowgroup [ref=f9e132]:
+                  - row [ref=f9e133]:
+                    - cell "智能客服 Agent" [ref=f9e134]
+                    - cell "v2.1" [ref=f9e135]
+                    - cell "已发布" [ref=f9e136]
+                    - cell "编辑 发布 ✗ 删除 ✗ 不渲染" [ref=f9e138]:
+                      - generic [ref=f9e139]: 编辑
+                      - generic [ref=f9e140]: 发布 ✗ 删除 ✗ 不渲染
+                  - row [ref=f9e141]:
+                    - cell "邮件处理 Agent" [ref=f9e142]
+                    - cell "v1.4" [ref=f9e143]
+                    - cell "草稿" [ref=f9e144]
+                    - cell "编辑 发布 ✗ 删除 ✗ 不渲染" [ref=f9e146]:
+                      - generic [ref=f9e147]: 编辑
+                      - generic [ref=f9e148]: 发布 ✗ 删除 ✗ 不渲染
+                  - row [ref=f9e149]:
+                    - cell "数据分析 Agent" [ref=f9e150]
+                    - cell "v3.0" [ref=f9e151]
+                    - cell "已发布" [ref=f9e152]
+                    - cell "编辑 发布 ✗ 删除 ✗ 不渲染" [ref=f9e154]:
+                      - generic [ref=f9e155]: 编辑
+                      - generic [ref=f9e156]: 发布 ✗ 删除 ✗ 不渲染
+        - generic [ref=f9e157]:
+          - generic [ref=f9e158]: 系统管理整组 ✗ 不渲染
+          - generic [ref=f9e159]: 新建 ✓ agent:create
+          - generic [ref=f9e160]: 编辑 ✓ agent:update
+          - generic [ref=f9e161]: 发布 ✗ 无 agent:publish
+          - generic [ref=f9e162]: 删除 ✗ 无 agent:delete
+      - generic [ref=f9e163]:
+        - generic [ref=f9e164]:
+          - heading "③ 只读访客 viewer" [level=3] [ref=f9e165]
+          - generic [ref=f9e166]: 8 条权限
+          - generic [ref=f9e167]: 业务模块 read 8 条 · 无任何写操作权限
+        - generic [ref=f9e168]:
+          - complementary [ref=f9e169]:
+            - navigation [ref=f9e170]:
+              - generic [ref=f9e171]: 总览
+              - link "工作台" [ref=f9e172] [cursor=pointer]:
+                - /url: "#"
+              - generic [ref=f9e173]: 业务管理
+              - generic [ref=f9e174]: Agent 管理
+              - generic [ref=f9e175]: 模型管理
+              - generic [ref=f9e176]: Prompt 管理
+              - generic [ref=f9e177]: 知识库
+              - generic [ref=f9e178]: 工具管理
+              - generic [ref=f9e179]: 对话日志
+              - generic [ref=f9e180]: 数据统计
+            - generic [ref=f9e181]:
+              - generic [ref=f9e182]: 读
+              - generic [ref=f9e183]:
+                - generic [ref=f9e184]: viewer
+                - generic [ref=f9e185]: 只读访客
+          - generic [ref=f9e186]:
+            - navigation [ref=f9e188]:
+              - generic [ref=f9e189]: 首页>
+              - generic [ref=f9e190]: Agent 管理
+            - generic [ref=f9e191]:
+              - generic [ref=f9e192]:
+                - textbox "搜索 Agent…" [ref=f9e193]
+                - generic [ref=f9e194]: 新建按钮 ✗ 不渲染(agent:create 缺失)
+              - table [ref=f9e195]:
+                - rowgroup [ref=f9e196]:
+                  - row [ref=f9e197]:
+                    - columnheader "Agent" [ref=f9e198]
+                    - columnheader "版本" [ref=f9e199]
+                    - columnheader "状态" [ref=f9e200]
+                    - columnheader "操作" [ref=f9e201]
+                - rowgroup [ref=f9e202]:
+                  - row [ref=f9e203]:
+                    - cell "智能客服 Agent" [ref=f9e204]
+                    - cell "v2.1" [ref=f9e205]
+                    - cell "已发布" [ref=f9e206]
+                    - cell "查看" [ref=f9e208]
+                  - row [ref=f9e210]:
+                    - cell "邮件处理 Agent" [ref=f9e211]
+                    - cell "v1.4" [ref=f9e212]
+                    - cell "草稿" [ref=f9e213]
+                    - cell "查看" [ref=f9e215]
+                  - row [ref=f9e217]:
+                    - cell "数据分析 Agent" [ref=f9e218]
+                    - cell "v3.0" [ref=f9e219]
+                    - cell "已发布" [ref=f9e220]
+                    - cell "查看" [ref=f9e222]
+        - generic [ref=f9e224]:
+          - generic [ref=f9e225]: 系统管理整组 ✗ 不渲染
+          - generic [ref=f9e226]: 新建 ✗
+          - generic [ref=f9e227]: 编辑 ✗
+          - generic [ref=f9e228]: 发布 ✗
+          - generic [ref=f9e229]: 删除 ✗
+          - generic [ref=f9e230]: 仅「查看」✓ agent:read
+      - generic [ref=f9e231]:
+        - strong [ref=f9e232]: "PRD 挂接标注(V2.1 §5.7 / §5.8 / 反目标):"
+        - text: 三帧共用同一份演示数据,差异全部来自权限判定 —— 菜单整项
+        - strong [ref=f9e233]: 不渲染
+        - text: (非置灰)、按钮
+        - strong [ref=f9e234]: 隐藏
+        - text: (非禁用); 后端对同一请求分别返回 200 / 403(§5.10),前端显隐只是镜像,真正拦截在接口层。

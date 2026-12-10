@@ -1,0 +1,291 @@
+{
+  "ranAt": "2026-12-10T07:38:44.688Z",
+  "modules": [
+    {
+      "module": "permission-context",
+      "cases": [
+        {
+          "suite": "permission-context",
+          "name": "usePermissions 返回集合大小=2",
+          "passed": true,
+          "detail": "<div data-testid=\"hook\"><span data-v=\"perms\">2</span><span data-v=\"load\">false</span><span data-v=\"err\">null</span><span data-v=\"read\">true</span><span data-v=\"del\">false</span></div>"
+        },
+        {
+          "suite": "permission-context",
+          "name": "usePermissions loading=false",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "usePermissions error=null",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "usePermission(\"agent:read\")=true",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "usePermission(\"agent:delete\")=false",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "Authorized 有权限 → 渲染 children",
+          "passed": true,
+          "detail": "<span data-id=\"allow\">YES</span>"
+        },
+        {
+          "suite": "permission-context",
+          "name": "Authorized 无权限 → 不渲染",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "loading=true 时 Authorized 不渲染",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "Authorized(agent:read) 有权限 → 渲染",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "Authorized(agent:read) 无权限 → 不渲染",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "admin 全目录：agent:read=true",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "admin 全目录：agent:create=true",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "admin 全目录：agent:delete=true",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "admin 全目录：agent:publish=true",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "admin 全目录：user:read=true",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "operator：agent:read=true",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "operator：agent:create=true",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "operator：agent:delete=false",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "operator：agent:publish=false",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "operator：user:read=false",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "viewer：agent:read=true",
+          "passed": true
+        },
+        {
+          "suite": "permission-context",
+          "name": "viewer：agent:create=false",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "module": "route-gate",
+      "cases": [
+        {
+          "suite": "route-gate",
+          "name": "规则数为 37",
+          "passed": true,
+          "detail": "实际 37"
+        },
+        {
+          "suite": "route-gate",
+          "name": "39 条路径映射逐项正确（含仅需登录 null）",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "剥离 query：/agents?page=2 → agent:read",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "剥离 hash：/agents#top → agent:read",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "尾斜杠归一：/agents/ → agent:read",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "根路径 / → null",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "通配只匹配一段：/system/users/extra → null",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "viewer 直达 /agents → 放行",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "viewer 直达 /agents/create → 403 页",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "viewer 直达 /agents/1/edit → 403 页",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "viewer 直达 /agents/1/test → 放行",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "operator 直达 /system/users → 403 页",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "viewer 直达 /system/audit → 403 页",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "operator 直达 /agents/create → 放行",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "operator 直达 /knowledge/create → 放行",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "operator 直达 /models/create → 放行",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "operator 直达 /prompts/3/edit → 放行",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "admin 直达 11 个受控路由 → 全部放行",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "/、/profile、/settings 仅需登录 → viewer 也放行",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "loading → 渲染骨架而非业务页/403",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "权限加载失败 → 错误提示+重试（不放行、不误报 403）",
+          "passed": true
+        },
+        {
+          "suite": "route-gate",
+          "name": "Forbidden 含标准文案与返回工作台链接",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "module": "smoke",
+      "cases": [
+        {
+          "suite": "smoke",
+          "name": "routePermissions 规则数为 37",
+          "passed": true,
+          "detail": "实际 37"
+        },
+        {
+          "suite": "smoke",
+          "name": "/agents/create → agent:create（先于 /agents/*）",
+          "passed": true
+        },
+        {
+          "suite": "smoke",
+          "name": "/agents/7/edit → agent:update（先于 /agents/*）",
+          "passed": true
+        },
+        {
+          "suite": "smoke",
+          "name": "/agents/7 → agent:read（详情）",
+          "passed": true
+        },
+        {
+          "suite": "smoke",
+          "name": "/system/users → user:read",
+          "passed": true
+        },
+        {
+          "suite": "smoke",
+          "name": "/unknown → null（仅需登录）",
+          "passed": true
+        },
+        {
+          "suite": "smoke",
+          "name": "/?q=1 → null（剥离 query）",
+          "passed": true
+        },
+        {
+          "suite": "smoke",
+          "name": "operator 可见菜单 = 8 项（含工作台，无系统管理）",
+          "passed": true,
+          "detail": "实际 8: / /agents /models /prompts /knowledge /tools /conversations /analytics"
+        },
+        {
+          "suite": "smoke",
+          "name": "SSR JSX 管道可用",
+          "passed": true,
+          "detail": "<div id=\"catalog\" data-count=\"51\">agent:read</div>"
+        }
+      ]
+    }
+  ]
+}

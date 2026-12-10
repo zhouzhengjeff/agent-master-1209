@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "items": {
+    "af02fa1c-d7de-5fec-b609-378ece52a17a": {
+      "created": [
+        1796806527,
+        1796806527656
+      ],
+      "modified": [
+        1796806527,
+        1796806527656
+      ],
+      "path": [
+        "docs/design/ui/stitch/stitch_skill_rbac/prompts/05_forbidden_403.md",
+        1796806527656
+      ]
+    },
+    "bfe8bc49-a9d6-5bfc-9e25-3d5c8047b60c": {
+      "created": [
+        1796805074,
+        1796805075079
+      ],
+      "modified": [
+        1796805074,
+        1796805075079
+      ],
+      "path": [
+        "docs/design/ui/stitch/",
+        1796805075079
+      ]
+    }
+  }
+}

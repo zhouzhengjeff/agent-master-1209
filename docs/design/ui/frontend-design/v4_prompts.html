@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent - Prompt管理</title>
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="prompts" data-crumb="首页 / Prompt管理 / 列表">
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <section class="main">
+    <header class="header">
+      <nav class="path" id="crumb" aria-label="breadcrumb"></nav>
+    </header>
+
+    <main class="content">
+      <div class="page">
+        <h1>Prompt 管理</h1>
+        <p class="subtitle">管理和优化提示词模板，提升 Agent 表现</p>
+
+        <!-- 统计卡片 -->
+        <div class="stats">
+          <div class="stat">
+            <div class="label">Prompt 总数</div>
+            <div class="value">24</div>
+            <div class="trend">全部 Prompt</div>
+          </div>
+          <div class="stat">
+            <div class="label">分类数</div>
+            <div class="value">6</div>
+            <div class="trend">客服/开发/营销等</div>
+          </div>
+          <div class="stat">
+            <div class="label">总使用次数</div>
+            <div class="value">45,678</div>
+            <div class="trend">累计调用量</div>
+          </div>
+          <div class="stat">
+            <div class="label">本周新增</div>
+            <div class="value">3</div>
+            <div class="trend">较上周 +2</div>
+          </div>
+        </div>
+
+        <!-- Prompt 列表 -->
+        <div class="table-card">
+          <h2>Prompt 列表</h2>
+          <div class="toolbar">
+            <div class="left">
+              <input type="text" id="search" placeholder="搜索Prompt名称、分类...">
+            </div>
+            <button class="btn-primary" id="createPromptBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              创建Prompt
+            </button>
+          </div>
+          <table id="prompt-table">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>分类</th>
+                <th>标签</th>
+                <th>当前版本</th>
+                <th>使用次数</th>
+                <th>关联Agent</th>
+                <th>创建人</th>
+                <th>最后更新</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="pagination">
+            <div class="left"><span>共 <strong id="total-count">0</strong> 条</span></div>
+            <div class="right">
+              <span id="page-info">1 / 1</span>
+              <button id="prev" disabled>&lt;</button>
+              <button id="next" disabled>&gt;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+
+<script src="js/sidebar.js"></script>
+<script src="js/v4_prompts.js"></script>
+</body>
+</html>

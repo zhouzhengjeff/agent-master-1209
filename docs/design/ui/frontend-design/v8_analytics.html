@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent - 数据统计</title>
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="analytics" data-crumb="首页 / 数据统计">
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <section class="main">
+    <header class="header">
+      <nav class="path" id="crumb" aria-label="breadcrumb"></nav>
+    </header>
+
+    <main class="content">
+      <div class="page">
+        <h1>数据统计</h1>
+        <p class="subtitle">查看系统调用量和Token消耗</p>
+
+        <!-- 时间范围切换 -->
+        <div class="btn-group" role="group" aria-label="统计周期">
+          <button class="active" onclick="setPeriod(this,'今天')">今天</button>
+          <button onclick="setPeriod(this,'7天')">最近7天</button>
+          <button onclick="setPeriod(this,'30天')">最近30天</button>
+          <button onclick="setPeriod(this,'自定义')">自定义</button>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="stats">
+          <div class="stat">
+            <div class="label">总调用量</div>
+            <div class="value">156,789</div>
+            <div class="trend up">↑ 12.5%</div>
+          </div>
+          <div class="stat">
+            <div class="label">总Token消耗</div>
+            <div class="value">45.6M</div>
+            <div class="trend up">↑ 8.3%</div>
+          </div>
+          <div class="stat">
+            <div class="label">总费用</div>
+            <div class="value">¥12,345</div>
+            <div class="trend up">↑ 5.2%</div>
+          </div>
+          <div class="stat">
+            <div class="label">平均延迟</div>
+            <div class="value">2.3s</div>
+            <div class="trend down">↓ 0.3s</div>
+          </div>
+        </div>
+
+        <!-- 按 Agent 统计 -->
+        <div class="table-card">
+          <h2>按Agent统计</h2>
+          <table>
+            <thead>
+              <tr><th>Agent</th><th>调用量</th><th>Token消耗</th><th>费用</th><th>成功率</th><th>平均延迟</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>智能客服Agent</td><td>45,678</td><td>12.3M</td><td>¥3,456</td><td style="color:var(--success);font-weight:600">98.5%</td><td>1.2s</td></tr>
+              <tr><td>代码审查Agent</td><td>34,567</td><td>8.9M</td><td>¥2,345</td><td style="color:var(--success);font-weight:600">97.1%</td><td>2.1s</td></tr>
+              <tr><td>数据分析Agent</td><td>23,456</td><td>6.7M</td><td>¥1,890</td><td style="color:var(--warning);font-weight:600">95.2%</td><td>3.5s</td></tr>
+              <tr><td>翻译助手Agent</td><td>18,234</td><td>4.5M</td><td>¥1,234</td><td style="color:var(--success);font-weight:600">99.1%</td><td>0.8s</td></tr>
+              <tr><td>内容生成Agent</td><td>15,678</td><td>5.2M</td><td>¥1,567</td><td style="color:var(--warning);font-weight:600">92.8%</td><td>4.2s</td></tr>
+              <tr><td>工单处理Agent</td><td>12,345</td><td>3.1M</td><td>¥890</td><td style="color:var(--success);font-weight:600">96.3%</td><td>1.8s</td></tr>
+              <tr><td>会议纪要Agent</td><td>6,831</td><td>1.9M</td><td>¥963</td><td style="color:var(--success);font-weight:600">94.7%</td><td>2.5s</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 按模型统计 -->
+        <div class="table-card">
+          <h2>按模型统计</h2>
+          <table>
+            <thead>
+              <tr><th>模型</th><th>调用量</th><th>输入Token</th><th>输出Token</th><th>费用</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>GPT-4o</td><td>67,890</td><td>12.3M</td><td>4.5M</td><td>¥5,234</td></tr>
+              <tr><td>GPT-3.5-turbo</td><td>45,678</td><td>8.9M</td><td>3.2M</td><td>¥1,890</td></tr>
+              <tr><td>Claude-3.5-Sonnet</td><td>23,456</td><td>4.5M</td><td>1.8M</td><td>¥2,890</td></tr>
+              <tr><td>Qwen-72B-Chat</td><td>12,345</td><td>2.3M</td><td>0.9M</td><td>¥1,234</td></tr>
+              <tr><td>Llama-3-70B</td><td>7,420</td><td>1.2M</td><td>0.5M</td><td>免费</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+
+<script src="js/sidebar.js"></script>
+<script src="js/v8_analytics.js"></script>
+</body>
+</html>

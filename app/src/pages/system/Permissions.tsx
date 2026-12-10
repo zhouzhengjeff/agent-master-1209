@@ -3,7 +3,6 @@ import { Search, Plus, Edit, Trash2, ShieldAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
@@ -13,10 +12,12 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import Pagination from '@/components/Pagination'
+import Authorized from '@/components/Authorized'
 import { USE_MOCK } from '@/services/config'
 import { apiSystemService } from '@/services/api/system'
 import type { BackendPermission } from '@/services/api/system'
 import { mockSystemService } from '@/services/mock/system'
+import type { MockPermission } from '@/services/mock/data/system'
 
 const PAGE_SIZE = 5
 
@@ -49,7 +50,7 @@ function ModuleBadge({ code }: { code: string }) {
 
 // ---- 创建/编辑权限弹窗 ----
 function PermissionFormDialog({ open, perm, onClose, onSaved }: {
-  open: boolean; perm?: BackendPermission | null; onClose: () => void; onSaved: () => void
+  open: boolean; perm?: BackendPermission | MockPermission | null; onClose: () => void; onSaved: () => void
 }) {
   const [form, setForm] = useState({ code: '', name: '', description: '' })
   const [loading, setLoading] = useState(false)
@@ -111,7 +112,9 @@ function PermissionFormDialog({ open, perm, onClose, onSaved }: {
             {error && <p className="text-sm text-red-500">{error}</p>}
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="outline" onClick={onClose} disabled={loading}>取消</Button>
-              <Button type="submit" disabled={loading}>{loading ? '保存中...' : '保存'}</Button>
+              <Authorized code={perm ? 'permission:update' : 'permission:create'}>
+                <Button type="submit" disabled={loading}>{loading ? '保存中...' : '保存'}</Button>
+              </Authorized>
             </div>
           </form>
         </CardContent>
@@ -122,23 +125,23 @@ function PermissionFormDialog({ open, perm, onClose, onSaved }: {
 
 // ---- 主页面 ----
 export default function SystemPermissions() {
-  const [perms, setPerms] = useState<BackendPermission[]>([])
+  const [perms, setPerms] = useState<(BackendPermission | MockPermission)[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
 
   const [formOpen, setFormOpen] = useState(false)
-  const [editPerm, setEditPerm] = useState<BackendPermission | null>(null)
+  const [editPerm, setEditPerm] = useState<BackendPermission | MockPermission | null>(null)
   const [deleteOpen, setDeleteOpen] = useState(false)
-  const [deleteTarget, setDeleteTarget] = useState<BackendPermission | null>(null)
+  const [deleteTarget, setDeleteTarget] = useState<BackendPermission | MockPermission | null>(null)
 
   const load = useCallback(async () => {
     setLoading(true)
     try {
       if (USE_MOCK) {
         const res = await mockSystemService.getPermissionsPaged({ page, pageSize: PAGE_SIZE, keyword: search || undefined })
-        setPerms(res.data as BackendPermission[])
+        setPerms(res.items)
         setTotal(res.total)
       } else {
         const res = await apiSystemService.searchPermissions({ page, page_size: PAGE_SIZE, keyword: search || undefined })
@@ -177,9 +180,11 @@ export default function SystemPermissions() {
           <h1 className="text-3xl font-bold">权限管理</h1>
           <p className="text-muted-foreground mt-1">管理系统权限项，分配给角色使用</p>
         </div>
-        <Button onClick={() => { setEditPerm(null); setFormOpen(true) }}>
-          <Plus className="h-4 w-4 mr-2" />创建权限
-        </Button>
+        <Authorized code="permission:create">
+          <Button onClick={() => { setEditPerm(null); setFormOpen(true) }}>
+            <Plus className="h-4 w-4 mr-2" />创建权限
+          </Button>
+        </Authorized>
       </div>
 
       {/* 统计卡片 */}
@@ -234,14 +239,18 @@ export default function SystemPermissions() {
                   <TableCell className="text-muted-foreground text-sm">{p.description || '-'}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="sm" title="编辑"
-                        onClick={() => { setEditPerm(p); setFormOpen(true) }}>
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      <Button variant="ghost" size="sm" title="删除"
-                        onClick={() => { setDeleteTarget(p); setDeleteOpen(true) }}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                      </Button>
+                      <Authorized code="permission:update">
+                        <Button variant="ghost" size="sm" title="编辑"
+                          onClick={() => { setEditPerm(p); setFormOpen(true) }}>
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                      </Authorized>
+                      <Authorized code="permission:delete">
+                        <Button variant="ghost" size="sm" title="删除"
+                          onClick={() => { setDeleteTarget(p); setDeleteOpen(true) }}>
+                          <Trash2 className="h-4 w-4 text-red-500" />
+                        </Button>
+                      </Authorized>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -266,7 +275,9 @@ export default function SystemPermissions() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>取消</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-red-600 text-white hover:bg-red-700">删除</AlertDialogAction>
+            <Authorized code="permission:delete">
+              <AlertDialogAction onClick={handleDelete} className="bg-red-600 text-white hover:bg-red-700">删除</AlertDialogAction>
+            </Authorized>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

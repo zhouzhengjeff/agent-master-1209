@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent - 权限管理(RBAC 原型 04)</title>
+<link rel="stylesheet" href="../partials/_shell.css">
+<style>
+.sidebar-nav a.sub { padding-left: 42px; font-size: 13px; margin: 0 6px; }
+.sidebar-nav a.sub .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sidebar-text); margin-right: 10px; flex-shrink: 0; }
+.sidebar-nav a.sub.active .dot { background: white; }
+tr.section-row td { background: #F8FAFC; font-weight: 700; font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; padding: 10px 12px; }
+.lock { color: var(--text-muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L3 7v10c0 4.4 3.6 8 9 9s9-3.6 9-9V7l-9-5z"/></svg>
+        <span>辰光 Agent</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="group-title">总览</div>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg><span>工作台</span></a>
+      <div class="group-title">业务管理</div>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2a5 5 0 015 5v1a5 5 0 01-10 0V7a5 5 0 015-5zM5 15a7 7 0 0014 0"/></svg><span>Agent 管理</span></a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 3.3-2.2 6.1-5.4 7l-1.6.3-1.6-.3C5.2 18.1 3 15.3 3 12V6l7-4z"/></svg><span>模型管理</span></a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h12v2H4zm0 4h16v2H4zm0 4h10v2H4zm0 4h14v2H4z"/></svg><span>Prompt 管理</span></a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V6zm10 0h4v12h-4V6z"/></svg><span>知识库</span></a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M22 9l-7.5 7.5-3-3L2 23l2 2 9.5-9.5 3 3L24 11l-2-2z"/></svg><span>工具管理</span></a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H4V6h16v14zM6 9h12v2H6zm0 4h12v2H6z"/></svg><span>对话日志</span></a>
+      <a href="#"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3h2v18H3zm4 8h2v10H7zm4-6h2v16h-2zm4 4h2v12h-2zm4-8h2v20h-2z"/></svg><span>数据统计</span></a>
+      <div class="group-title">系统管理</div>
+      <a href="02_system_users.html" class="sub"><span class="dot"></span><span>用户管理</span></a>
+      <a href="03_system_roles.html" class="sub"><span class="dot"></span><span>角色管理</span></a>
+      <a href="04_system_permissions.html" class="sub active"><span class="dot"></span><span>权限管理</span></a>
+      <a href="#" class="sub"><span class="dot"></span><span>API 密钥</span></a>
+      <a href="#" class="sub"><span class="dot"></span><span>审计日志</span></a>
+      <a href="#" class="sub"><span class="dot"></span><span>告警规则</span></a>
+      <a href="#" class="sub"><span class="dot"></span><span>系统配置</span></a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar">管</div>
+      <div class="meta"><div class="name">admin(管理员)</div><div class="email">超级管理员 · is_superuser</div></div>
+    </div>
+  </aside>
+
+  <section class="main">
+    <header class="header">
+      <nav class="path" aria-label="breadcrumb"><a href="#">首页</a><a href="#">系统管理</a><a href="#">权限管理</a></nav>
+    </header>
+    <main class="content">
+      <div class="page">
+        <h1>权限管理</h1>
+        <p class="subtitle">平台权威权限目录(51 条):后端接口校验、前端菜单过滤与按钮挂接的唯一来源 · 命名约定 <code class="code-chip">模块:操作</code>,不使用通配符</p>
+
+        <div class="toolbar">
+          <input class="search" placeholder="搜索权限编码 / 名称…">
+          <button class="btn-primary">＋ 新建权限</button>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr><th>权限编码</th><th>名称</th><th>说明</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr class="section-row"><td colspan="4">业务模块 · 28 条</td></tr>
+              <tr><td><code class="code-chip">agent:read</code></td><td>Agent查看</td><td>Agent 列表/详情/版本查看</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">agent:create</code></td><td>Agent创建</td><td>新建 Agent</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">agent:update</code></td><td>Agent编辑</td><td>编辑 Agent 配置</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">agent:delete</code></td><td>Agent删除</td><td>删除 Agent</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">agent:publish</code></td><td>Agent发布/回滚</td><td>发布、下线、版本回滚</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">provider:read</code></td><td>供应商查看</td><td>模型供应商列表/详情</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">provider:create</code></td><td>供应商创建</td><td>新增供应商</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">provider:update</code></td><td>供应商编辑</td><td>编辑供应商、连接测试</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">provider:delete</code></td><td>供应商删除</td><td>删除供应商</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">model:read</code></td><td>模型查看</td><td>模型列表/详情</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">model:create</code></td><td>模型创建</td><td>添加模型</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">model:update</code></td><td>模型编辑</td><td>编辑模型配置、设为默认</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">model:delete</code></td><td>模型删除</td><td>删除模型</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">prompt:read</code></td><td>Prompt查看</td><td>Prompt 列表/详情/版本</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">prompt:create</code></td><td>Prompt创建</td><td>新建 Prompt</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">prompt:update</code></td><td>Prompt编辑</td><td>编辑 Prompt</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">prompt:delete</code></td><td>Prompt删除</td><td>删除 Prompt</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">prompt:publish</code></td><td>Prompt发布/回滚</td><td>发布、版本回滚</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">knowledge:read</code></td><td>知识库查看</td><td>知识库/文档/分段查看、检索测试</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">knowledge:create</code></td><td>知识库创建</td><td>新建知识库</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">knowledge:update</code></td><td>知识库编辑</td><td>编辑配置、文档上传/重试/重新索引</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">knowledge:delete</code></td><td>知识库删除</td><td>删除知识库/文档</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">tool:read</code></td><td>工具查看</td><td>工具列表/详情、工具测试</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">tool:create</code></td><td>工具创建</td><td>注册工具</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">tool:update</code></td><td>工具编辑</td><td>编辑工具、启用/禁用</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">tool:delete</code></td><td>工具删除</td><td>删除工具</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">conversation:read</code></td><td>对话日志查看</td><td>对话列表/详情/标注查看</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">analytics:read</code></td><td>数据统计查看</td><td>用量/费用/评估报表</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+
+              <tr class="section-row"><td colspan="4">系统模块 · 23 条</td></tr>
+              <tr><td><code class="code-chip">user:read</code></td><td>用户查看</td><td>用户列表/详情</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">user:create</code></td><td>用户创建</td><td>新建用户</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">user:update</code></td><td>用户编辑</td><td>编辑用户(本期无重置密码)</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">user:delete</code></td><td>用户删除</td><td>删除用户</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">user:assign_roles</code></td><td>分配角色</td><td>给用户分配角色</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">role:read</code></td><td>角色查看</td><td>角色列表/详情</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">role:create</code></td><td>角色创建</td><td>新建角色</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">role:update</code></td><td>角色编辑</td><td>编辑角色</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">role:delete</code></td><td>角色删除</td><td>删除角色</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">role:assign_permissions</code></td><td>分配权限</td><td>给角色分配权限</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">permission:read</code></td><td>权限查看</td><td>权限列表</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">permission:create</code></td><td>权限创建</td><td>新建权限</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">permission:update</code></td><td>权限编辑</td><td>编辑权限(编码不可改)</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">permission:delete</code></td><td>权限删除</td><td>删除权限</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">api_key:read</code> <span class="badge warning-bg">预留</span></td><td>API密钥查看</td><td>密钥列表(后端未实现)</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">api_key:create</code> <span class="badge warning-bg">预留</span></td><td>API密钥创建</td><td>同上</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">api_key:update</code> <span class="badge warning-bg">预留</span></td><td>API密钥编辑</td><td>同上</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">api_key:delete</code> <span class="badge warning-bg">预留</span></td><td>API密钥删除</td><td>同上</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">audit:read</code> <span class="badge warning-bg">预留</span></td><td>审计日志查看</td><td>审计日志(后端未实现)</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">alert:read</code> <span class="badge warning-bg">预留</span></td><td>告警查看</td><td>告警规则列表(后端未实现)</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">alert:manage</code> <span class="badge warning-bg">预留</span></td><td>告警管理</td><td>新建/编辑/删除告警规则</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">settings:read</code> <span class="badge warning-bg">预留</span></td><td>系统配置查看</td><td>系统配置</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+              <tr><td><code class="code-chip">settings:update</code> <span class="badge warning-bg">预留</span></td><td>系统配置编辑</td><td>系统配置</td><td class="row-actions"><a>编辑 🔒</a><a class="danger">删除</a></td></tr>
+            </tbody>
+          </table>
+          <div class="pagination">
+            <span>共 51 条(业务 28 · 系统 23)</span>
+            <div class="right"><button disabled>上一页</button><button class="active">1</button><button disabled>下一页</button></div>
+          </div>
+        </div>
+
+        <div class="proto-note">
+          <strong>PRD 挂接标注(V2.1 §5.3 / §5.8):</strong>
+          「新建权限」→ <code class="code-chip">permission:create</code> · 「编辑」→ <code class="code-chip">permission:update</code>(🔒 编码字段锁定,仅名称/描述可改) ·
+          「删除」→ <code class="code-chip">permission:delete</code>。命名约定:小写 <code class="code-chip">模块:操作</code>,无通配符;
+          <span class="badge warning-bg">预留</span> = 后端未实现模块的编码,前端菜单过滤先行。
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+</body>
+</html>

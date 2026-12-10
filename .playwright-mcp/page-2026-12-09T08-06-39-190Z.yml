@@ -1,0 +1,145 @@
+- generic [ref=f11e2]:
+  - complementary [ref=f11e3]:
+    - generic [ref=f11e4]: 辰光 Agent
+    - navigation [ref=f11e9]:
+      - generic [ref=f11e10]: 工作台
+      - link "工作台" [ref=f11e11] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - generic [ref=f11e15]: Agent 管理
+      - link "Agent 管理" [ref=f11e16] [cursor=pointer]:
+        - /url: v2_agents.html
+      - generic [ref=f11e20]: 模型管理
+      - link "模型管理" [ref=f11e21] [cursor=pointer]:
+        - /url: v3_models.html
+      - generic [ref=f11e25]: Prompt 管理
+      - link "Prompt 管理" [ref=f11e26] [cursor=pointer]:
+        - /url: v4_prompts.html
+      - generic [ref=f11e30]: 知识库
+      - link "知识库管理" [ref=f11e31] [cursor=pointer]:
+        - /url: v5_kb.html
+      - generic [ref=f11e35]: 工具管理
+      - link "工具管理" [ref=f11e36] [cursor=pointer]:
+        - /url: v6_tools.html
+      - generic [ref=f11e40]: 对话日志
+      - link "对话日志" [ref=f11e41] [cursor=pointer]:
+        - /url: v7_conversations.html
+      - generic [ref=f11e45]: 数据统计
+      - link "数据统计" [ref=f11e46] [cursor=pointer]:
+        - /url: v8_analytics.html
+      - generic [ref=f11e50]: 系统管理
+      - link "系统管理" [ref=f11e51] [cursor=pointer]:
+        - /url: v9_system.html
+    - generic [ref=f11e55]:
+      - generic [ref=f11e56]: 管
+      - generic [ref=f11e57]:
+        - generic [ref=f11e58]: 管理员
+        - generic [ref=f11e59]: admin@example.com
+  - generic [ref=f11e60]:
+    - navigation "breadcrumb" [ref=f11e62]:
+      - link "首页/" [ref=f11e63] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - link "首页/" [ref=f11e64] [cursor=pointer]:
+        - /url: "#"
+      - link "工作台" [ref=f11e65] [cursor=pointer]:
+        - /url: "#"
+    - main [ref=f11e66]:
+      - generic [ref=f11e67]:
+        - heading "工作台" [level=1] [ref=f11e68]
+        - paragraph [ref=f11e69]: 欢迎回来，查看平台运行状态
+        - generic [ref=f11e70]:
+          - generic [ref=f11e71]:
+            - generic [ref=f11e72]: 今日调用量
+            - generic [ref=f11e73]: 12,487
+            - generic [ref=f11e74]: 较昨日 +12.5%
+          - generic [ref=f11e75]:
+            - generic [ref=f11e76]: Token消耗
+            - generic [ref=f11e77]: 2,345,678
+            - generic [ref=f11e78]: 较昨日 +8.3%
+          - generic [ref=f11e79]:
+            - generic [ref=f11e80]: 费用估算
+            - generic [ref=f11e81]: ¥1,234
+            - generic [ref=f11e82]: 较昨日 +5.2%
+          - generic [ref=f11e83]:
+            - generic [ref=f11e84]: 活跃Agent
+            - generic [ref=f11e85]: 8/12
+            - generic [ref=f11e86]: 较昨日 0
+        - generic [ref=f11e87]:
+          - heading "Agent管理" [level=2] [ref=f11e88]
+          - generic [ref=f11e89]:
+            - textbox "搜索Agent名称、类型..." [ref=f11e91]
+            - button "创建Agent" [ref=f11e92] [cursor=pointer]
+          - table [ref=f11e94]:
+            - rowgroup [ref=f11e95]:
+              - row [ref=f11e96]:
+                - columnheader "名称" [ref=f11e97]
+                - columnheader "类型" [ref=f11e98]
+                - columnheader "状态" [ref=f11e99]
+                - columnheader "成功率" [ref=f11e100]
+                - columnheader "调用量(7天)" [ref=f11e101]
+                - columnheader "版本" [ref=f11e102]
+                - columnheader "操作" [ref=f11e103]
+            - rowgroup [ref=f11e104]:
+              - row [ref=f11e105]:
+                - cell "智能客服Agent" [ref=f11e106]
+                - cell "对话型" [ref=f11e107]
+                - cell "运行中" [ref=f11e108]
+                - cell "98.5%" [ref=f11e110]
+                - cell "12,847" [ref=f11e111]
+                - cell "v1.3" [ref=f11e112]
+                - cell [ref=f11e113]:
+                  - button "⏸" [ref=f11e114] [cursor=pointer]
+                  - button "✏" [ref=f11e115] [cursor=pointer]
+                  - button "🔍" [ref=f11e116] [cursor=pointer]
+              - row [ref=f11e117]:
+                - cell "代码审查Agent" [ref=f11e118]
+                - cell "工具型" [ref=f11e119]
+                - cell "运行中" [ref=f11e120]
+                - cell "97.1%" [ref=f11e122]
+                - cell "8,234" [ref=f11e123]
+                - cell "v1.2" [ref=f11e124]
+                - cell [ref=f11e125]:
+                  - button "⏸" [ref=f11e126] [cursor=pointer]
+                  - button "✏" [ref=f11e127] [cursor=pointer]
+                  - button "🔍" [ref=f11e128] [cursor=pointer]
+              - row [ref=f11e129]:
+                - cell "数据分析Agent" [ref=f11e130]
+                - cell "分析型" [ref=f11e131]
+                - cell "已停止" [ref=f11e132]
+                - cell "95.2%" [ref=f11e134]
+                - cell "5,632" [ref=f11e135]
+                - cell "v1.1" [ref=f11e136]
+                - cell [ref=f11e137]:
+                  - button "▶" [ref=f11e138] [cursor=pointer]
+                  - button "✏" [ref=f11e139] [cursor=pointer]
+                  - button "🔍" [ref=f11e140] [cursor=pointer]
+              - row [ref=f11e141]:
+                - cell "翻译助手Agent" [ref=f11e142]
+                - cell "创作型" [ref=f11e143]
+                - cell "异常" [ref=f11e144]
+                - cell "99.1%" [ref=f11e146]
+                - cell "4,521" [ref=f11e147]
+                - cell "v1.0" [ref=f11e148]
+                - cell [ref=f11e149]:
+                  - button "▶" [ref=f11e150] [cursor=pointer]
+                  - button "✏" [ref=f11e151] [cursor=pointer]
+                  - button "🔍" [ref=f11e152] [cursor=pointer]
+              - row [ref=f11e153]:
+                - cell "内容生成Agent" [ref=f11e154]
+                - cell "创作型" [ref=f11e155]
+                - cell "运行中" [ref=f11e156]
+                - cell "92.8%" [ref=f11e158]
+                - cell "3,876" [ref=f11e159]
+                - cell "v0.9" [ref=f11e160]
+                - cell [ref=f11e161]:
+                  - button "⏸" [ref=f11e162] [cursor=pointer]
+                  - button "✏" [ref=f11e163] [cursor=pointer]
+                  - button "🔍" [ref=f11e164] [cursor=pointer]
+          - generic [ref=f11e165]:
+            - generic [ref=f11e167]:
+              - text: 共
+              - strong [ref=f11e168]: "5"
+              - text: 条
+            - generic [ref=f11e169]:
+              - generic [ref=f11e170]: 1 / 1
+              - button "<" [disabled] [ref=f11e171]
+              - button ">" [disabled] [ref=f11e172]

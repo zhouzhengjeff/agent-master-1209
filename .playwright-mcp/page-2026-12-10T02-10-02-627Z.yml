@@ -1,0 +1,324 @@
+- generic [ref=f6e2]:
+  - complementary [ref=f6e3]:
+    - generic [ref=f6e4]: 辰光 Agent
+    - navigation [ref=f6e9]:
+      - generic [ref=f6e10]: 总览
+      - link "工作台" [ref=f6e11] [cursor=pointer]:
+        - /url: "#"
+      - generic [ref=f6e15]: 业务管理
+      - link "Agent 管理" [ref=f6e16] [cursor=pointer]:
+        - /url: "#"
+      - link "模型管理" [ref=f6e20] [cursor=pointer]:
+        - /url: "#"
+      - link "Prompt 管理" [ref=f6e24] [cursor=pointer]:
+        - /url: "#"
+      - link "知识库" [ref=f6e28] [cursor=pointer]:
+        - /url: "#"
+      - link "工具管理" [ref=f6e32] [cursor=pointer]:
+        - /url: "#"
+      - link "对话日志" [ref=f6e36] [cursor=pointer]:
+        - /url: "#"
+      - link "数据统计" [ref=f6e40] [cursor=pointer]:
+        - /url: "#"
+      - generic [ref=f6e44]: 系统管理
+      - link "用户管理" [ref=f6e45] [cursor=pointer]:
+        - /url: 02_system_users.html
+      - link "角色管理" [ref=f6e48] [cursor=pointer]:
+        - /url: 03_system_roles.html
+      - link "权限管理" [ref=f6e51] [cursor=pointer]:
+        - /url: 04_system_permissions.html
+      - link "API 密钥" [ref=f6e54] [cursor=pointer]:
+        - /url: "#"
+      - link "审计日志" [ref=f6e57] [cursor=pointer]:
+        - /url: "#"
+      - link "告警规则" [ref=f6e60] [cursor=pointer]:
+        - /url: "#"
+      - link "系统配置" [ref=f6e63] [cursor=pointer]:
+        - /url: "#"
+    - generic [ref=f6e66]:
+      - generic [ref=f6e67]: 管
+      - generic [ref=f6e68]:
+        - generic [ref=f6e69]: admin(管理员)
+        - generic [ref=f6e70]: 超级管理员 · is_superuser
+  - generic [ref=f6e71]:
+    - navigation "breadcrumb" [ref=f6e73]:
+      - link "首页>" [ref=f6e74] [cursor=pointer]:
+        - /url: "#"
+      - link "系统管理>" [ref=f6e75] [cursor=pointer]:
+        - /url: "#"
+      - link "角色管理" [ref=f6e76] [cursor=pointer]:
+        - /url: "#"
+    - main [ref=f6e77]:
+      - generic [ref=f6e78]:
+        - heading "角色管理" [level=1] [ref=f6e79]
+        - paragraph [ref=f6e80]:
+          - text: 内置角色与自定义角色定义、成员与权限配置(本页菜单需
+          - code [ref=f6e81]: role:read
+          - text: )
+        - generic [ref=f6e82]:
+          - textbox "搜索角色名称 / 编码…" [ref=f6e83]
+          - button "＋ 新建角色" [ref=f6e84] [cursor=pointer]
+        - generic [ref=f6e85]:
+          - table [ref=f6e86]:
+            - rowgroup [ref=f6e87]:
+              - row [ref=f6e88]:
+                - columnheader "角色" [ref=f6e89]
+                - columnheader "描述" [ref=f6e90]
+                - columnheader "成员数" [ref=f6e91]
+                - columnheader "权限数" [ref=f6e92]
+                - columnheader "内置" [ref=f6e93]
+                - columnheader "更新时间" [ref=f6e94]
+                - columnheader "操作" [ref=f6e95]
+            - rowgroup [ref=f6e96]:
+              - row [ref=f6e97]:
+                - cell [ref=f6e98]:
+                  - code [ref=f6e99]: admin
+                  - strong [ref=f6e100]: 管理员
+                - cell "系统全部功能与接口权限" [ref=f6e101]
+                - cell "1" [ref=f6e102]
+                - cell "51" [ref=f6e103]
+                - cell "内置" [ref=f6e104]
+                - cell "2026-12-09 09:41" [ref=f6e106]
+                - cell "编辑 分配权限 删除" [ref=f6e107]:
+                  - generic [ref=f6e108]: 编辑
+                  - generic [ref=f6e109]: 分配权限
+                  - generic "内置角色不可删除" [ref=f6e110]: 删除
+              - row [ref=f6e111]:
+                - cell [ref=f6e112]:
+                  - code [ref=f6e113]: operator
+                  - strong [ref=f6e114]: 运营人员
+                - cell "业务模块增改,不含删除与发布,无系统管理" [ref=f6e115]
+                - cell "2" [ref=f6e116]
+                - cell "20" [ref=f6e117]
+                - cell "内置" [ref=f6e118]
+                - cell "2026-12-09 09:41" [ref=f6e120]
+                - cell "编辑 分配权限 删除" [ref=f6e121]:
+                  - generic [ref=f6e122]: 编辑
+                  - generic [ref=f6e123]: 分配权限
+                  - generic "内置角色不可删除" [ref=f6e124]: 删除
+              - row [ref=f6e125]:
+                - cell [ref=f6e126]:
+                  - code [ref=f6e127]: viewer
+                  - strong [ref=f6e128]: 只读访客
+                - cell "业务模块只读,无任何写操作" [ref=f6e129]
+                - cell "2" [ref=f6e130]
+                - cell "8" [ref=f6e131]
+                - cell "内置" [ref=f6e132]
+                - cell "2026-12-09 09:41" [ref=f6e134]
+                - cell "编辑 分配权限 删除" [ref=f6e135]:
+                  - generic [ref=f6e136]: 编辑
+                  - generic [ref=f6e137]: 分配权限
+                  - generic "内置角色不可删除" [ref=f6e138]: 删除
+              - row [ref=f6e139]:
+                - cell [ref=f6e140]:
+                  - code [ref=f6e141]: kb_editor
+                  - strong [ref=f6e142]: 知识库编辑
+                - cell "自定义角色:仅知识库模块增改" [ref=f6e143]
+                - cell "3" [ref=f6e144]
+                - cell "3" [ref=f6e145]
+                - cell "自定义" [ref=f6e146]
+                - cell "2026-12-08 16:05" [ref=f6e148]
+                - cell "编辑 分配权限 删除" [ref=f6e149]:
+                  - generic [ref=f6e150]: 编辑
+                  - generic [ref=f6e151]: 分配权限
+                  - generic [ref=f6e152]: 删除
+          - generic [ref=f6e153]:
+            - generic [ref=f6e154]: 共 4 条
+            - generic [ref=f6e155]:
+              - button "上一页" [disabled] [ref=f6e156]
+              - button "1" [ref=f6e157] [cursor=pointer]
+              - button "下一页" [disabled] [ref=f6e158]
+        - generic [ref=f6e159]:
+          - strong [ref=f6e160]: "PRD 挂接标注(V2.1 §5.4 / §5.8 / §5.3):"
+          - text: 「新建角色」→
+          - code [ref=f6e161]: role:create
+          - text: · 「编辑」→
+          - code [ref=f6e162]: role:update
+          - text: · 「分配权限」→
+          - code [ref=f6e163]: role:assign_permissions
+          - text: · 「删除」→
+          - code [ref=f6e164]: role:delete
+          - text: 。 内置三角色来自种子数据:admin 51 条 / operator 20 条 / viewer 8 条;保存权限后,该角色用户的接口权限
+          - strong [ref=f6e165]: 下一次请求即生效
+          - text: ",刷新页面即见菜单按钮变化(§5.5/§5.6)。"
+  - dialog "分配权限" [ref=f6e167]:
+    - generic [ref=f6e168]:
+      - heading "分配权限 — 运营人员(operator)" [level=3] [ref=f6e169]
+      - button "✕" [ref=f6e170] [cursor=pointer]
+    - generic [ref=f6e171]:
+      - generic [ref=f6e172]:
+        - generic [ref=f6e173]:
+          - heading "Agent 管理" [level=4] [ref=f6e174]
+          - generic [ref=f6e175]: 已选 3 / 5
+        - generic [ref=f6e176]:
+          - generic [ref=f6e177]:
+            - checkbox "查看 agent:read" [checked] [ref=f6e178]
+            - generic [ref=f6e179]: 查看
+            - code [ref=f6e180]: agent:read
+          - generic [ref=f6e181]:
+            - checkbox "创建 agent:create" [checked] [ref=f6e182]
+            - generic [ref=f6e183]: 创建
+            - code [ref=f6e184]: agent:create
+          - generic [ref=f6e185]:
+            - checkbox "编辑 agent:update" [checked] [ref=f6e186]
+            - generic [ref=f6e187]: 编辑
+            - code [ref=f6e188]: agent:update
+          - generic [ref=f6e189]:
+            - checkbox "删除 agent:delete" [ref=f6e190]
+            - generic [ref=f6e191]: 删除
+            - code [ref=f6e192]: agent:delete
+          - generic [ref=f6e193]:
+            - checkbox "发布/回滚 agent:publish" [ref=f6e194]
+            - generic [ref=f6e195]: 发布/回滚
+            - code [ref=f6e196]: agent:publish
+      - generic [ref=f6e197]:
+        - generic [ref=f6e198]:
+          - heading "模型供应商" [level=4] [ref=f6e199]
+          - generic [ref=f6e200]: 已选 3 / 4
+        - generic [ref=f6e201]:
+          - generic [ref=f6e202]:
+            - checkbox "查看 provider:read" [checked] [ref=f6e203]
+            - generic [ref=f6e204]: 查看
+            - code [ref=f6e205]: provider:read
+          - generic [ref=f6e206]:
+            - checkbox "创建 provider:create" [checked] [ref=f6e207]
+            - generic [ref=f6e208]: 创建
+            - code [ref=f6e209]: provider:create
+          - generic [ref=f6e210]:
+            - checkbox "编辑 provider:update" [checked] [ref=f6e211]
+            - generic [ref=f6e212]: 编辑
+            - code [ref=f6e213]: provider:update
+          - generic [ref=f6e214]:
+            - checkbox "删除 provider:delete" [ref=f6e215]
+            - generic [ref=f6e216]: 删除
+            - code [ref=f6e217]: provider:delete
+      - generic [ref=f6e218]:
+        - generic [ref=f6e219]:
+          - heading "模型" [level=4] [ref=f6e220]
+          - generic [ref=f6e221]: 已选 3 / 4
+        - generic [ref=f6e222]:
+          - generic [ref=f6e223]:
+            - checkbox "查看 model:read" [checked] [ref=f6e224]
+            - generic [ref=f6e225]: 查看
+            - code [ref=f6e226]: model:read
+          - generic [ref=f6e227]:
+            - checkbox "创建 model:create" [checked] [ref=f6e228]
+            - generic [ref=f6e229]: 创建
+            - code [ref=f6e230]: model:create
+          - generic [ref=f6e231]:
+            - checkbox "编辑 model:update" [checked] [ref=f6e232]
+            - generic [ref=f6e233]: 编辑
+            - code [ref=f6e234]: model:update
+          - generic [ref=f6e235]:
+            - checkbox "删除 model:delete" [ref=f6e236]
+            - generic [ref=f6e237]: 删除
+            - code [ref=f6e238]: model:delete
+      - generic [ref=f6e239]:
+        - generic [ref=f6e240]:
+          - heading "Prompt 管理" [level=4] [ref=f6e241]
+          - generic [ref=f6e242]: 已选 3 / 5
+        - generic [ref=f6e243]:
+          - generic [ref=f6e244]:
+            - checkbox "查看 prompt:read" [checked] [ref=f6e245]
+            - generic [ref=f6e246]: 查看
+            - code [ref=f6e247]: prompt:read
+          - generic [ref=f6e248]:
+            - checkbox "创建 prompt:create" [checked] [ref=f6e249]
+            - generic [ref=f6e250]: 创建
+            - code [ref=f6e251]: prompt:create
+          - generic [ref=f6e252]:
+            - checkbox "编辑 prompt:update" [checked] [ref=f6e253]
+            - generic [ref=f6e254]: 编辑
+            - code [ref=f6e255]: prompt:update
+          - generic [ref=f6e256]:
+            - checkbox "删除 prompt:delete" [ref=f6e257]
+            - generic [ref=f6e258]: 删除
+            - code [ref=f6e259]: prompt:delete
+          - generic [ref=f6e260]:
+            - checkbox "发布/回滚 prompt:publish" [ref=f6e261]
+            - generic [ref=f6e262]: 发布/回滚
+            - code [ref=f6e263]: prompt:publish
+      - generic [ref=f6e264]:
+        - generic [ref=f6e265]:
+          - heading "知识库" [level=4] [ref=f6e266]
+          - generic [ref=f6e267]: 已选 3 / 4
+        - generic [ref=f6e268]:
+          - generic [ref=f6e269]:
+            - checkbox "查看 knowledge:read" [checked] [ref=f6e270]
+            - generic [ref=f6e271]: 查看
+            - code [ref=f6e272]: knowledge:read
+          - generic [ref=f6e273]:
+            - checkbox "创建 knowledge:create" [checked] [ref=f6e274]
+            - generic [ref=f6e275]: 创建
+            - code [ref=f6e276]: knowledge:create
+          - generic [ref=f6e277]:
+            - checkbox "编辑/文档处理 knowledge:update" [checked] [ref=f6e278]
+            - generic [ref=f6e279]: 编辑/文档处理
+            - code [ref=f6e280]: knowledge:update
+          - generic [ref=f6e281]:
+            - checkbox "删除 knowledge:delete" [ref=f6e282]
+            - generic [ref=f6e283]: 删除
+            - code [ref=f6e284]: knowledge:delete
+      - generic [ref=f6e285]:
+        - generic [ref=f6e286]:
+          - heading "工具管理" [level=4] [ref=f6e287]
+          - generic [ref=f6e288]: 已选 3 / 4
+        - generic [ref=f6e289]:
+          - generic [ref=f6e290]:
+            - checkbox "查看 tool:read" [checked] [ref=f6e291]
+            - generic [ref=f6e292]: 查看
+            - code [ref=f6e293]: tool:read
+          - generic [ref=f6e294]:
+            - checkbox "创建 tool:create" [checked] [ref=f6e295]
+            - generic [ref=f6e296]: 创建
+            - code [ref=f6e297]: tool:create
+          - generic [ref=f6e298]:
+            - checkbox "编辑 tool:update" [checked] [ref=f6e299]
+            - generic [ref=f6e300]: 编辑
+            - code [ref=f6e301]: tool:update
+          - generic [ref=f6e302]:
+            - checkbox "删除 tool:delete" [ref=f6e303]
+            - generic [ref=f6e304]: 删除
+            - code [ref=f6e305]: tool:delete
+      - generic [ref=f6e306]:
+        - generic [ref=f6e307]:
+          - heading "对话日志 / 数据统计" [level=4] [ref=f6e308]
+          - generic [ref=f6e309]: 已选 2 / 2
+        - generic [ref=f6e310]:
+          - generic [ref=f6e311]:
+            - checkbox "对话查看 conversation:read" [checked] [ref=f6e312]
+            - generic [ref=f6e313]: 对话查看
+            - code [ref=f6e314]: conversation:read
+          - generic [ref=f6e315]:
+            - checkbox "统计查看 analytics:read" [checked] [ref=f6e316]
+            - generic [ref=f6e317]: 统计查看
+            - code [ref=f6e318]: analytics:read
+      - generic [ref=f6e319]:
+        - generic [ref=f6e320]:
+          - heading "系统模块" [level=4] [ref=f6e321]
+          - generic [ref=f6e322]: 已选 0 / 23 · 该角色全无
+        - generic [ref=f6e323]:
+          - generic [ref=f6e324]:
+            - checkbox "用户 user:read · create · update · delete · assign_roles" [disabled] [ref=f6e325]
+            - generic [ref=f6e326]: 用户
+            - code [ref=f6e327]: user:read · create · update · delete · assign_roles
+          - generic [ref=f6e328]:
+            - checkbox "角色 role:read · create · update · delete · assign_permissions" [disabled] [ref=f6e329]
+            - generic [ref=f6e330]: 角色
+            - code [ref=f6e331]: role:read · create · update · delete · assign_permissions
+          - generic [ref=f6e332]:
+            - checkbox "权限 permission:read · create · update · delete" [disabled] [ref=f6e333]
+            - generic [ref=f6e334]: 权限
+            - code [ref=f6e335]: permission:read · create · update · delete
+          - generic [ref=f6e336]:
+            - checkbox "API 密钥 api_key:read · create · update · delete" [disabled] [ref=f6e337]
+            - generic [ref=f6e338]: API 密钥
+            - code [ref=f6e339]: api_key:read · create · update · delete
+          - generic [ref=f6e340]:
+            - checkbox "审计 / 告警 / 配置 audit:read · alert:read · alert:manage · settings:read · settings:update" [disabled] [ref=f6e341]
+            - generic [ref=f6e342]: 审计 / 告警 / 配置
+            - code [ref=f6e343]: audit:read · alert:read · alert:manage · settings:read · settings:update
+        - generic [ref=f6e344]: 示意行:实际弹窗逐条列出 23 个系统模块编码(见原型 04 全目录),均不勾选;编码本身不含通配符。
+    - generic [ref=f6e345]:
+      - button "取消" [ref=f6e346] [cursor=pointer]
+      - button "保存(20 条)" [ref=f6e347] [cursor=pointer]

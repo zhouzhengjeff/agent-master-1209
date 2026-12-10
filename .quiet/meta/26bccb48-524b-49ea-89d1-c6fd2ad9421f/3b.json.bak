@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "items": {
+    "4e8fe6c4-cc47-5c6c-a8dd-0f8663ab97fb": {
+      "created": [
+        1796806525,
+        1796806526534
+      ],
+      "modified": [
+        1796806525,
+        1796806526534
+      ],
+      "path": [
+        "docs/design/ui/stitch/stitch_skill_rbac/prompts/03_system_roles.md",
+        1796806526534
+      ]
+    }
+  }
+}

@@ -209,11 +209,11 @@ export default function AnalyticsEvaluation() {
                   </TableCell>
                   <TableCell>{agent.evaluations.toLocaleString()}</TableCell>
                   <TableCell>
-                    <Badge variant={agent.needsOptimization > 10 ? 'destructive' : 'secondary'}>
-                      {agent.needsOptimization}
+                    <Badge variant={(agent.needsOptimization ?? 0) > 10 ? 'destructive' : 'secondary'}>
+                      {agent.needsOptimization ?? 0}
                     </Badge>
                   </TableCell>
-                  <TableCell>{getTrendIcon(agent.trend)}</TableCell>
+                  <TableCell>{getTrendIcon(agent.trend ?? 'stable')}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

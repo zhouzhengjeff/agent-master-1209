@@ -1,0 +1,167 @@
+- generic [ref=f16e2]:
+  - complementary [ref=f16e3]:
+    - generic [ref=f16e4]: 辰光 Agent
+    - navigation [ref=f16e9]:
+      - generic [ref=f16e10]: 工作台
+      - link "工作台" [ref=f16e11] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - generic [ref=f16e15]: Agent 管理
+      - link "Agent 管理" [ref=f16e16] [cursor=pointer]:
+        - /url: v2_agents.html
+      - generic [ref=f16e20]: 模型管理
+      - link "模型管理" [ref=f16e21] [cursor=pointer]:
+        - /url: v3_models.html
+      - generic [ref=f16e25]: Prompt 管理
+      - link "Prompt 管理" [ref=f16e26] [cursor=pointer]:
+        - /url: v4_prompts.html
+      - generic [ref=f16e30]: 知识库
+      - link "知识库管理" [ref=f16e31] [cursor=pointer]:
+        - /url: v5_kb.html
+      - generic [ref=f16e35]: 工具管理
+      - link "工具管理" [ref=f16e36] [cursor=pointer]:
+        - /url: v6_tools.html
+      - generic [ref=f16e40]: 对话日志
+      - link "对话日志" [ref=f16e41] [cursor=pointer]:
+        - /url: v7_conversations.html
+      - generic [ref=f16e45]: 数据统计
+      - link "数据统计" [ref=f16e46] [cursor=pointer]:
+        - /url: v8_analytics.html
+      - generic [ref=f16e50]: 系统管理
+      - link "系统管理" [ref=f16e51] [cursor=pointer]:
+        - /url: v9_system.html
+    - generic [ref=f16e55]:
+      - generic [ref=f16e56]: 管
+      - generic [ref=f16e57]:
+        - generic [ref=f16e58]: 管理员
+        - generic [ref=f16e59]: admin@example.com
+  - generic [ref=f16e60]:
+    - navigation "breadcrumb" [ref=f16e62]:
+      - link "首页/" [ref=f16e63] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - link "知识库/" [ref=f16e64] [cursor=pointer]:
+        - /url: "#"
+      - link "知识库管理" [ref=f16e65] [cursor=pointer]:
+        - /url: "#"
+    - main [ref=f16e66]:
+      - generic [ref=f16e67]:
+        - heading "知识库管理" [level=1] [ref=f16e68]
+        - paragraph [ref=f16e69]: 管理RAG知识库、文档和向量索引
+        - generic [ref=f16e70]:
+          - generic [ref=f16e71]:
+            - generic [ref=f16e72]: 知识库总数
+            - generic [ref=f16e73]: "8"
+            - generic [ref=f16e74]: 全部知识库
+          - generic [ref=f16e75]:
+            - generic [ref=f16e76]: 文档总数
+            - generic [ref=f16e77]: 3,456
+            - generic [ref=f16e78]: 累计文档数
+          - generic [ref=f16e79]:
+            - generic [ref=f16e80]: 向量总数
+            - generic [ref=f16e81]: 156K
+            - generic [ref=f16e82]: 索引总量
+          - generic [ref=f16e83]:
+            - generic [ref=f16e84]: 存储空间
+            - generic [ref=f16e85]: 12.3 GB
+            - generic [ref=f16e86]: 总占用
+        - generic [ref=f16e87]:
+          - heading "知识库列表" [level=2] [ref=f16e88]
+          - generic [ref=f16e89]:
+            - textbox "搜索知识库名称..." [ref=f16e91]
+            - button "创建知识库" [ref=f16e92] [cursor=pointer]
+          - table [ref=f16e94]:
+            - rowgroup [ref=f16e95]:
+              - row [ref=f16e96]:
+                - columnheader "名称" [ref=f16e97]
+                - columnheader "描述" [ref=f16e98]
+                - columnheader "Embedding模型" [ref=f16e99]
+                - columnheader "文档数" [ref=f16e100]
+                - columnheader "向量数" [ref=f16e101]
+                - columnheader "存储大小" [ref=f16e102]
+                - columnheader "状态" [ref=f16e103]
+                - columnheader "最后更新" [ref=f16e104]
+                - columnheader "操作" [ref=f16e105]
+            - rowgroup [ref=f16e106]:
+              - row [ref=f16e107]:
+                - cell [ref=f16e108]:
+                  - strong [ref=f16e109]: 产品知识库
+                - cell "公司产品信息和特性文档" [ref=f16e110]
+                - cell "text-embedding-3-small" [ref=f16e111]
+                - cell "1,247" [ref=f16e113]
+                - cell "45,678" [ref=f16e114]
+                - cell "2.3 GB" [ref=f16e115]
+                - cell "就绪" [ref=f16e116]
+                - cell "2026-02-07" [ref=f16e118]
+                - cell [ref=f16e119]:
+                  - button "🔍" [ref=f16e120] [cursor=pointer]
+                  - button "✏" [ref=f16e121] [cursor=pointer]
+                  - button "⚙" [ref=f16e122] [cursor=pointer]
+                  - button "✕" [ref=f16e123] [cursor=pointer]
+              - row [ref=f16e124]:
+                - cell [ref=f16e125]:
+                  - strong [ref=f16e126]: 客服FAQ
+                - cell "常见问题和标准答案库" [ref=f16e127]
+                - cell "text-embedding-3-small" [ref=f16e128]
+                - cell "856" [ref=f16e130]
+                - cell "12,340" [ref=f16e131]
+                - cell "156 MB" [ref=f16e132]
+                - cell "就绪" [ref=f16e133]
+                - cell "2026-02-06" [ref=f16e135]
+                - cell [ref=f16e136]:
+                  - button "🔍" [ref=f16e137] [cursor=pointer]
+                  - button "✏" [ref=f16e138] [cursor=pointer]
+                  - button "⚙" [ref=f16e139] [cursor=pointer]
+                  - button "✕" [ref=f16e140] [cursor=pointer]
+              - row [ref=f16e141]:
+                - cell [ref=f16e142]:
+                  - strong [ref=f16e143]: 技术文档
+                - cell "系统架构和技术规范文档" [ref=f16e144]
+                - cell "text-embedding-3-large" [ref=f16e145]
+                - cell "634" [ref=f16e147]
+                - cell "28,901" [ref=f16e148]
+                - cell "1.8 GB" [ref=f16e149]
+                - cell "索引中" [ref=f16e150]
+                - cell "2026-02-07" [ref=f16e152]
+                - cell [ref=f16e153]:
+                  - button "🔍" [ref=f16e154] [cursor=pointer]
+                  - button "✏" [ref=f16e155] [cursor=pointer]
+                  - button "⚙" [ref=f16e156] [cursor=pointer]
+                  - button "✕" [ref=f16e157] [cursor=pointer]
+              - row [ref=f16e158]:
+                - cell [ref=f16e159]:
+                  - strong [ref=f16e160]: 营销素材
+                - cell "营销文案和素材库" [ref=f16e161]
+                - cell "text-embedding-3-small" [ref=f16e162]
+                - cell "423" [ref=f16e164]
+                - cell "19,234" [ref=f16e165]
+                - cell "5.6 GB" [ref=f16e166]
+                - cell "就绪" [ref=f16e167]
+                - cell "2026-02-05" [ref=f16e169]
+                - cell [ref=f16e170]:
+                  - button "🔍" [ref=f16e171] [cursor=pointer]
+                  - button "✏" [ref=f16e172] [cursor=pointer]
+                  - button "⚙" [ref=f16e173] [cursor=pointer]
+                  - button "✕" [ref=f16e174] [cursor=pointer]
+              - row [ref=f16e175]:
+                - cell [ref=f16e176]:
+                  - strong [ref=f16e177]: 法律条款
+                - cell "合同条款和法律文档" [ref=f16e178]
+                - cell "text-embedding-3-small" [ref=f16e179]
+                - cell "234" [ref=f16e181]
+                - cell "8,765" [ref=f16e182]
+                - cell "89 MB" [ref=f16e183]
+                - cell "错误" [ref=f16e184]
+                - cell "2026-02-04" [ref=f16e186]
+                - cell [ref=f16e187]:
+                  - button "🔍" [ref=f16e188] [cursor=pointer]
+                  - button "✏" [ref=f16e189] [cursor=pointer]
+                  - button "⚙" [ref=f16e190] [cursor=pointer]
+                  - button "✕" [ref=f16e191] [cursor=pointer]
+          - generic [ref=f16e192]:
+            - generic [ref=f16e194]:
+              - text: 共
+              - strong [ref=f16e195]: "8"
+              - text: 条
+            - generic [ref=f16e196]:
+              - generic [ref=f16e197]: 1 / 2
+              - button "<" [disabled] [ref=f16e198]
+              - button ">" [ref=f16e199] [cursor=pointer]

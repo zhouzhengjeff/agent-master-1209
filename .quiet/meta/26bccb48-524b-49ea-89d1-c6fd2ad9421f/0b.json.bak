@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "items": {
+    "925c771f-70ba-5a79-9f60-09e919367acf": {
+      "created": [
+        1796806527,
+        1796806527656
+      ],
+      "modified": [
+        1796806527,
+        1796806527656
+      ],
+      "path": [
+        "docs/design/ui/stitch/stitch_skill_rbac/prompts/06_role_views_comparison.md",
+        1796806527656
+      ]
+    },
+    "d0ab525a-3413-5b65-bec0-8112acf63c07": {
+      "created": [
+        1796798953,
+        1796798954386
+      ],
+      "modified": [
+        1796798953,
+        1796798954386
+      ],
+      "path": [
+        "docs/design/plans/frontend-button-controls-plan.md",
+        1796798954386
+      ]
+    }
+  }
+}

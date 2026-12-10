@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent - 对话日志</title>
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="conversations" data-crumb="首页 / 对话日志">
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <section class="main">
+    <header class="header">
+      <nav class="path" id="crumb" aria-label="breadcrumb"></nav>
+    </header>
+
+    <main class="content">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <h1>对话日志</h1>
+            <p class="subtitle">查看和分析对话记录</p>
+          </div>
+          <button class="btn-outline" id="exportBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/><path d="M4 21h16"/></svg>
+            导出
+          </button>
+        </div>
+
+        <!-- 统计卡片（数值由 js/v7_conversations.js 从数据动态计算） -->
+        <div class="stats">
+          <div class="stat">
+            <div class="label">对话总数</div>
+            <div class="value" id="stat-total">--</div>
+            <div class="trend">今日 1,247</div>
+          </div>
+          <div class="stat">
+            <div class="label">平均轮数</div>
+            <div class="value" id="stat-turns">--</div>
+            <div class="trend">4.2轮</div>
+          </div>
+          <div class="stat">
+            <div class="label">平均耗时</div>
+            <div class="value" id="stat-duration">--</div>
+            <div class="trend">3.5s</div>
+          </div>
+          <div class="stat">
+            <div class="label">满意度</div>
+            <div class="value" id="stat-satisfaction">--</div>
+            <div class="trend up">92%</div>
+          </div>
+        </div>
+
+        <!-- 对话列表 -->
+        <div class="table-card">
+          <h2>对话列表</h2>
+          <div class="toolbar-filters">
+            <div class="left">
+              <input type="text" id="search" placeholder="搜索Agent或用户ID..." style="width:220px">
+              <select id="agentFilter" class="filter">
+                <option value="all">全部Agent</option>
+                <option value="智能客服Agent">智能客服Agent</option>
+                <option value="代码审查Agent">代码审查Agent</option>
+                <option value="数据分析Agent">数据分析Agent</option>
+                <option value="翻译助手Agent">翻译助手Agent</option>
+                <option value="内容生成Agent">内容生成Agent</option>
+              </select>
+              <select id="statusFilter" class="filter">
+                <option value="all">全部状态</option>
+                <option value="completed">已完成</option>
+                <option value="active">进行中</option>
+                <option value="error">异常</option>
+              </select>
+              <select id="satisfactionFilter" class="filter">
+                <option value="all">全部满意度</option>
+                <option value="positive">满意</option>
+                <option value="negative">不满意</option>
+                <option value="none">未评价</option>
+              </select>
+            </div>
+          </div>
+          <table id="conv-table">
+            <thead>
+              <tr>
+                <th>会话ID</th>
+                <th>Agent</th>
+                <th>用户</th>
+                <th>对话轮数</th>
+                <th>状态</th>
+                <th>Token消耗</th>
+                <th>耗时</th>
+                <th>满意度</th>
+                <th>标注状态</th>
+                <th>开始时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="pagination">
+            <div class="left"><span>共 <strong id="total-count">0</strong> 条</span></div>
+            <div class="right">
+              <span id="page-info">1 / 1</span>
+              <button id="prev" disabled>&lt;</button>
+              <button id="next" disabled>&gt;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+
+<script src="js/sidebar.js"></script>
+<script src="js/v7_conversations.js"></script>
+</body>
+</html>

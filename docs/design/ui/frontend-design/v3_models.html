@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent - 模型管理</title>
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="models" data-crumb="首页 / 模型管理">
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <section class="main">
+    <header class="header">
+      <nav class="path" id="crumb" aria-label="breadcrumb"></nav>
+    </header>
+
+    <main class="content">
+      <div class="page">
+        <h1>模型管理</h1>
+        <p class="subtitle">管理和配置AI模型</p>
+
+        <!-- 统计卡片 -->
+        <div class="stats">
+          <div class="stat">
+            <div class="label">模型总数</div>
+            <div class="value">8</div>
+          </div>
+          <div class="stat">
+            <div class="label">可用模型</div>
+            <div class="value success">6</div>
+          </div>
+          <div class="stat">
+            <div class="label">总调用量(7天)</div>
+            <div class="value">45.2K</div>
+          </div>
+          <div class="stat">
+            <div class="label">本月费用</div>
+            <div class="value">¥8,234</div>
+          </div>
+        </div>
+
+        <!-- 模型列表 -->
+        <div class="table-card">
+          <div class="toolbar">
+            <div class="left">
+              <input type="text" id="search" placeholder="搜索模型名称...">
+              <button class="btn-outline">供应商管理</button>
+            </div>
+            <button class="btn-primary" id="addModelBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              添加模型
+            </button>
+          </div>
+          <table id="model-table">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>Model ID</th>
+                <th>供应商</th>
+                <th>能力</th>
+                <th>上下文长度</th>
+                <th>价格(输入/输出)</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="pagination">
+            <div class="left"><span>共 <strong id="total-count">0</strong> 条</span></div>
+            <div class="right">
+              <span id="page-info">1 / 1</span>
+              <button id="prev" disabled>&lt;</button>
+              <button id="next" disabled>&gt;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+
+<script src="js/sidebar.js"></script>
+<script src="js/v3_models.js"></script>
+</body>
+</html>

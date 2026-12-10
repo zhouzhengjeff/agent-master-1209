@@ -1,0 +1,54 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]: 辰光 Agent
+    - generic [ref=e8]:
+      - heading "企业级智能 Agent 管理平台" [level=2] [ref=e9]: 企业级智能 Agent管理平台
+      - paragraph [ref=e10]: 基于角色的访问控制,让每位成员只看到该看到的功能,只操作可操作的按钮。
+      - generic [ref=e11]:
+        - generic [ref=e16]:
+          - heading "RBAC 授权体系" [level=4] [ref=e17]
+          - paragraph [ref=e18]: 用户 → 角色 → 权限三级模型,登录即绑定角色视角
+        - generic [ref=e23]:
+          - heading "51 条细粒度权限目录" [level=4] [ref=e24]
+          - paragraph [ref=e25]: 前后端共用同一套「模块:操作」编码,无通配符
+        - generic [ref=e30]:
+          - heading "菜单与按钮按权限过滤" [level=4] [ref=e31]
+          - paragraph [ref=e32]: 无权限的菜单整项隐藏,越权接口后端强制拒绝
+    - generic [ref=e33]: © 2026 辰光 Agent · RBAC 原型 01 · PRD V2.1 §5.1
+  - generic [ref=e35]:
+    - heading "登录" [level=3] [ref=e36]
+    - paragraph [ref=e37]: 使用账号密码与图形验证码登录
+    - generic [ref=e38]:
+      - generic [ref=e39]: 用户名
+      - textbox "用户名 / 邮箱" [ref=e40]: admin
+    - generic [ref=e41]:
+      - generic [ref=e42]: 密码
+      - textbox [ref=e43]: ••••••
+    - generic [ref=e44]:
+      - generic [ref=e45]: 图形验证码
+      - generic [ref=e46]:
+        - textbox "4 位字符" [ref=e47]
+        - img "验证码图片" [ref=e48] [cursor=pointer]:
+          - generic [ref=e51]: A
+          - generic [ref=e52]: "7"
+          - generic [ref=e53]: K
+          - generic [ref=e54]: "2"
+        - generic [ref=e55]: 看不清?换一张
+    - generic [ref=e56]: 验证码错误,请重新输入(演示错误态 · 业务码 40002)
+    - button "登 录" [ref=e59] [cursor=pointer]
+    - generic [ref=e60]:
+      - heading "演示账号(种子数据)" [level=5] [ref=e61]
+      - table [ref=e62]:
+        - rowgroup [ref=e63]:
+          - row [ref=e64]:
+            - cell [ref=e65]:
+              - code [ref=e66]: admin
+            - cell "管理员 · 密码 123456 · 超级管理员" [ref=e67]
+          - row [ref=e68]:
+            - cell [ref=e69]:
+              - code [ref=e70]: operator
+            - cell "运营人员 · 密码 111111 · 20 条权限" [ref=e71]
+          - row [ref=e72]:
+            - cell [ref=e73]:
+              - code [ref=e74]: viewer
+            - cell "只读访客 · 密码 111111 · 8 条权限" [ref=e75]

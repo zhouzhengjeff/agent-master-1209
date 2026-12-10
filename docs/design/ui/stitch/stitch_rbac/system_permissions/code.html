@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>权威权限目录 — 辰光 Agent 平台</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#525C87',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C3CCFE',
+        'light-on-secondary-container': '#4C5680',
+        'light-tertiary': '#5A2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7D3600',
+        'light-on-tertiary-container': '#FFA673',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0D1C2E',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CCDBF3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E6EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D5E3FC',
+        'light-on-surface': '#0D1C2E',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#233144',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#BBC4F6',
+        'dark-on-secondary': '#242E56',
+        'dark-secondary-container': '#3B446E',
+        'dark-on-secondary-container': '#A9B3E3',
+        'dark-tertiary': '#FFB68E',
+        'dark-on-tertiary': '#532200',
+        'dark-tertiary-container': '#7D3600',
+        'dark-on-tertiary-container': '#FFA673',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#051425',
+        'dark-on-background': '#D5E3FC',
+        'dark-surface': '#051425',
+        'dark-surface-dim': '#051425',
+        'dark-surface-bright': '#2C3A4D',
+        'dark-surface-container-lowest': '#010F20',
+        'dark-surface-container-low': '#0D1C2E',
+        'dark-surface-container': '#122032',
+        'dark-surface-container-high': '#1D2B3D',
+        'dark-surface-container-highest': '#283648',
+        'dark-on-surface': '#D5E3FC',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#D5E3FC',
+        'dark-inverse-on-surface': '#233144',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="h-14 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md shrink-0">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_lock</span>
+        </div>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">辰光 Agent 平台</span>
+        <span class="text-light-outline-variant">/</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">RBAC 权限中心</span>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary bg-light-secondary-container px-gutter-sm py-gutter-xs rounded-sm">admin (is_superuser=True)</span>
+        <a href="../forbidden-403/Forbidden403.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">gpp_maybe</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">403 拦截页</span>
+        </a>
+        <a href="../login/Login.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">退出登录</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="flex-1 flex">
+      <aside class="w-60 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-md flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <nav aria-label="业务模块导航" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm py-gutter-xs">业务功能</span>
+          <a href="../agent-console/AgentConsole.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">工作台</span>
+          </a>
+          <a href="../agent-console/AgentConsole.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Agent管理</span>
+          </a>
+          <a href="../agent-console/AgentConsole.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">model_training</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">模型管理</span>
+          </a>
+          <a href="../agent-console/AgentConsole.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Prompt管理</span>
+          </a>
+          <a href="../agent-console/AgentConsole.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">library_books</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">知识库</span>
+          </a>
+          <a href="../agent-console/AgentConsole.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">build</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">工具管理</span>
+          </a>
+        </nav>
+
+        <nav aria-label="系统管理导航" class="flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-gutter-sm py-gutter-xs">系统管理</span>
+          <a href="../user-management/UserManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">用户管理</span>
+          </a>
+          <a href="../role-permissions/RolePermissions.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">角色管理</span>
+          </a>
+          <a href="../permission-catalog/PermissionCatalog.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">权限管理</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-6xl">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">权威权限目录（51 项）</h1>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant">/system/permissions</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Permission 表仅含 code / name / description 三字段；禁止通配符（如 agent:*），编辑时编码不可修改。</p>
+          </div>
+          <button type="button" onclick="alert(&#39;触发新建权限弹窗 (permission:create)&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">新建权限</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" onclick="filterScope(&#39;all&#39;)" id="f-all" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">全部 (51)</span></button>
+            <button type="button" onclick="filterScope(&#39;biz&#39;)" id="f-biz" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">业务模块 (28)</span></button>
+            <button type="button" onclick="filterScope(&#39;sys&#39;)" id="f-sys" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">系统模块 (23)</span></button>
+            <button type="button" onclick="filterScope(&#39;reserved&#39;)" id="f-reserved" class="px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">编码预留 (9)</span></button>
+          </div>
+          <input id="perm-search" oninput="renderTable()" type="text" placeholder="搜索编码或名称，如 agent:publish..." class="w-64 rounded border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">权限编码 (code)</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">权限名称 (name)</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">说明 (description)</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">归属分类</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">操作</span></th>
+              </tr>
+            </thead>
+            <tbody id="perm-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const PERMS = [
+      ['agent:read','Agent查看','Agent 列表/详情/版本查看','biz'],
+      ['agent:create','Agent创建','新建 Agent','biz'],
+      ['agent:update','Agent编辑','编辑 Agent 配置','biz'],
+      ['agent:delete','Agent删除','删除 Agent','biz'],
+      ['agent:publish','Agent发布/回滚','发布、下线、版本回滚','biz'],
+      ['provider:read','供应商查看','模型供应商列表/详情','biz'],
+      ['provider:create','供应商创建','新增供应商','biz'],
+      ['provider:update','供应商编辑','编辑供应商、连接测试','biz'],
+      ['provider:delete','供应商删除','删除供应商','biz'],
+      ['model:read','模型查看','模型列表/详情','biz'],
+      ['model:create','模型创建','添加模型','biz'],
+      ['model:update','模型编辑','编辑模型配置、设为默认','biz'],
+      ['model:delete','模型删除','删除模型','biz'],
+      ['prompt:read','Prompt查看','Prompt 列表/详情/版本','biz'],
+      ['prompt:create','Prompt创建','新建 Prompt','biz'],
+      ['prompt:update','Prompt编辑','编辑 Prompt','biz'],
+      ['prompt:delete','Prompt删除','删除 Prompt','biz'],
+      ['prompt:publish','Prompt发布/回滚','发布、版本回滚','biz'],
+      ['knowledge:read','知识库查看','知识库/文档/分段查看、检索测试','biz'],
+      ['knowledge:create','知识库创建','新建知识库','biz'],
+      ['knowledge:update','知识库编辑','编辑配置、文档上传/重试/重新索引','biz'],
+      ['knowledge:delete','知识库删除','删除知识库/文档','biz'],
+      ['tool:read','工具查看','工具列表/详情、工具测试','biz'],
+      ['tool:create','工具创建','注册工具','biz'],
+      ['tool:update','工具编辑','编辑工具、启用/禁用','biz'],
+      ['tool:delete','工具删除','删除工具','biz'],
+      ['conversation:read','对话日志查看','对话列表/详情/标注查看','biz'],
+      ['analytics:read','数据统计查看','用量/费用/评估报表','biz'],
+      ['user:read','用户查看','用户列表/详情','sys'],
+      ['user:create','用户创建','新建用户','sys'],
+      ['user:update','用户编辑','编辑用户（不含重置密码）','sys'],
+      ['user:delete','用户删除','删除用户','sys'],
+      ['user:assign_roles','分配角色','给用户分配角色','sys'],
+      ['role:read','角色查看','角色列表/详情','sys'],
+      ['role:create','角色创建','新建角色','sys'],
+      ['role:update','角色编辑','编辑角色','sys'],
+      ['role:delete','角色删除','删除角色','sys'],
+      ['role:assign_permissions','分配权限','给角色分配权限','sys'],
+      ['permission:read','权限查看','权限列表','sys'],
+      ['permission:create','权限创建','新建权限','sys'],
+      ['permission:update','权限编辑','编辑权限（编码不可改）','sys'],
+      ['permission:delete','权限删除','删除权限','sys'],
+      ['api_key:read','API密钥查看','密钥列表（编码预留）','reserved'],
+      ['api_key:create','API密钥创建','新建密钥（编码预留）','reserved'],
+      ['api_key:update','API密钥编辑','编辑密钥（编码预留）','reserved'],
+      ['api_key:delete','API密钥删除','删除密钥（编码预留）','reserved'],
+      ['audit:read','审计日志查看','审计日志（编码预留）','reserved'],
+      ['alert:read','告警查看','告警规则列表（编码预留）','reserved'],
+      ['alert:manage','告警管理','新建/编辑/删除告警规则（编码预留）','reserved'],
+      ['settings:read','系统配置查看','系统配置（编码预留）','reserved'],
+      ['settings:update','系统配置编辑','系统配置（编码预留）','reserved']
+    ];
+
+    let activeScope = 'all';
+
+    function filterScope(s) {
+      activeScope = s;
+      ['all','biz','sys','reserved'].forEach(k => {
+        const el = document.getElementById('f-' + k);
+        el.className = (k === s)
+          ? 'px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary'
+          : 'px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant text-light-on-surface-variant';
+      });
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('perm-search').value || '').trim().toLowerCase();
+      const rows = PERMS.filter(r => {
+        const matchScope = activeScope === 'all' || (activeScope === 'sys' ? (r[3] === 'sys' || r[3] === 'reserved') : r[3] === activeScope);
+        const matchQ = !q || r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q) || r[2].toLowerCase().includes(q);
+        return matchScope && matchQ;
+      });
+      document.getElementById('perm-tbody').innerHTML = rows.map(r => {
+        const tag = r[3] === 'biz'
+          ? '<span class="px-gutter-sm py-gutter-xs rounded-sm bg-info-container text-on-info-container font-label text-label-md">业务模块</span>'
+          : r[3] === 'reserved'
+            ? '<span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-md">编码预留</span>'
+            : '<span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">系统模块</span>';
+        return '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">' + r[0] + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">' + r[1] + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + r[2] + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm w-28 whitespace-nowrap">' + tag + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm"><div class="flex items-center gap-gutter-xs">' +
+            '<button type="button" onclick="alert(\'编辑权限名称/说明（code ' + r[0] + ' 不可改）\')" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low"><span data-design-text-token="label-md" class="font-label text-label-md">编辑</span></button>' +
+            '<button type="button" onclick="alert(\'删除权限 ' + r[0] + ' (permission:delete)\')" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-error hover:bg-light-error-container"><span data-design-text-token="label-md" class="font-label text-label-md">删除</span></button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    renderTable();
+  </script>
+
+
+</body></html>

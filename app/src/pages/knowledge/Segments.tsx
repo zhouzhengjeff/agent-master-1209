@@ -10,6 +10,7 @@ import { Loader2 } from 'lucide-react';
 import { knowledgeService } from '@/services/knowledge';
 import type { SegmentRead, DocumentRead } from '@/services/knowledge';
 import Pagination from '@/components/Pagination';
+import Authorized from '@/components/Authorized';
 
 const PAGE_SIZE = 5;
 
@@ -105,16 +106,18 @@ export default function KnowledgeSegments() {
                       <span>命中: {seg.hit_count}次</span>
                       <span>文档ID: {seg.document_id}</span>
                     </div>
-                    <div className="flex gap-2">
-                      {editingId === seg.id ? (
-                        <>
-                          <Button size="sm" onClick={() => handleSave(seg)}>保存</Button>
-                          <Button variant="outline" size="sm" onClick={() => setEditingId(null)}>取消</Button>
-                        </>
-                      ) : (
-                        <Button variant="ghost" size="sm" onClick={() => handleEdit(seg)}>编辑</Button>
-                      )}
-                    </div>
+                    <Authorized code="knowledge:update">
+                      <div className="flex gap-2">
+                        {editingId === seg.id ? (
+                          <>
+                            <Button size="sm" onClick={() => handleSave(seg)}>保存</Button>
+                            <Button variant="outline" size="sm" onClick={() => setEditingId(null)}>取消</Button>
+                          </>
+                        ) : (
+                          <Button variant="ghost" size="sm" onClick={() => handleEdit(seg)}>编辑</Button>
+                        )}
+                      </div>
+                    </Authorized>
                   </div>
                 </CardHeader>
                 <CardContent>

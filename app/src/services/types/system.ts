@@ -9,12 +9,14 @@ export interface User {
   status: 'active' | 'disabled'
   lastLoginAt: string
   createdAt: string
-  updatedAt: string
+  updatedAt?: string
 }
 
 export interface Role {
   id: string
   name: string
+  /** 展示名称（Mock 数据/旧页面使用；后端以 name 为准） */
+  displayName?: string
   description: string
   permissions: Permission[]
   userCount: number
@@ -35,8 +37,10 @@ export interface ApiKey {
   permissions: 'all' | 'readonly' | 'agent_only'
   status: 'active' | 'disabled' | 'expired'
   rateLimit: number
-  callCount: number
+  usageCount: number
   lastUsedAt: string
+  /** 过期时间，null/undefined 表示永不过期 */
+  expiresAt?: string | null
   createdBy: string
   createdAt: string
 }
@@ -51,6 +55,8 @@ export interface AuditLog {
   targetName?: string
   detail: string
   ipAddress: string
+  userAgent?: string
+  status?: 'success' | 'failure'
   createdAt: string
 }
 

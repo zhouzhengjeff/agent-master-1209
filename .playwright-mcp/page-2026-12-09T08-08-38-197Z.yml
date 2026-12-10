@@ -1,0 +1,411 @@
+- generic [ref=f18e2]:
+  - complementary [ref=f18e3]:
+    - generic [ref=f18e4]: 辰光 Agent
+    - navigation [ref=f18e9]:
+      - generic [ref=f18e10]: 工作台
+      - link "工作台" [ref=f18e11] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - generic [ref=f18e15]: Agent 管理
+      - link "Agent 管理" [ref=f18e16] [cursor=pointer]:
+        - /url: v2_agents.html
+      - generic [ref=f18e20]: 模型管理
+      - link "模型管理" [ref=f18e21] [cursor=pointer]:
+        - /url: v3_models.html
+      - generic [ref=f18e25]: Prompt 管理
+      - link "Prompt 管理" [ref=f18e26] [cursor=pointer]:
+        - /url: v4_prompts.html
+      - generic [ref=f18e30]: 知识库
+      - link "知识库管理" [ref=f18e31] [cursor=pointer]:
+        - /url: v5_kb.html
+      - generic [ref=f18e35]: 工具管理
+      - link "工具管理" [ref=f18e36] [cursor=pointer]:
+        - /url: v6_tools.html
+      - generic [ref=f18e40]: 对话日志
+      - link "对话日志" [ref=f18e41] [cursor=pointer]:
+        - /url: v7_conversations.html
+      - generic [ref=f18e45]: 数据统计
+      - link "数据统计" [ref=f18e46] [cursor=pointer]:
+        - /url: v8_analytics.html
+      - generic [ref=f18e50]: 系统管理
+      - link "系统管理" [ref=f18e51] [cursor=pointer]:
+        - /url: v9_system.html
+    - generic [ref=f18e55]:
+      - generic [ref=f18e56]: 管
+      - generic [ref=f18e57]:
+        - generic [ref=f18e58]: 管理员
+        - generic [ref=f18e59]: admin@example.com
+  - generic [ref=f18e60]:
+    - navigation "breadcrumb" [ref=f18e62]:
+      - link "首页/" [ref=f18e63] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - link "对话日志" [ref=f18e64] [cursor=pointer]:
+        - /url: "#"
+    - main [ref=f18e65]:
+      - generic [ref=f18e66]:
+        - generic [ref=f18e67]:
+          - generic [ref=f18e68]:
+            - heading "对话日志" [level=1] [ref=f18e69]
+            - paragraph [ref=f18e70]: 查看和分析对话记录
+          - button "导出" [ref=f18e71] [cursor=pointer]
+        - generic [ref=f18e74]:
+          - generic [ref=f18e75]:
+            - generic [ref=f18e76]: 对话总数
+            - generic [ref=f18e77]: "40"
+            - generic [ref=f18e78]: 今日 1,247
+          - generic [ref=f18e79]:
+            - generic [ref=f18e80]: 平均轮数
+            - generic [ref=f18e81]: 4.5轮
+            - generic [ref=f18e82]: 4.2轮
+          - generic [ref=f18e83]:
+            - generic [ref=f18e84]: 平均耗时
+            - generic [ref=f18e85]: 35.0s
+            - generic [ref=f18e86]: 3.5s
+          - generic [ref=f18e87]:
+            - generic [ref=f18e88]: 满意度
+            - generic [ref=f18e89]: 73%
+            - generic [ref=f18e90]: 92%
+        - generic [ref=f18e91]:
+          - heading "对话列表" [level=2] [ref=f18e92]
+          - generic [ref=f18e94]:
+            - textbox "搜索Agent或用户ID..." [ref=f18e95]
+            - combobox [ref=f18e96] [cursor=pointer]:
+              - option "全部Agent" [selected]
+              - option "智能客服Agent"
+              - option "代码审查Agent"
+              - option "数据分析Agent"
+              - option "翻译助手Agent"
+              - option "内容生成Agent"
+            - combobox [ref=f18e97] [cursor=pointer]:
+              - option "全部状态" [selected]
+              - option "已完成"
+              - option "进行中"
+              - option "异常"
+            - combobox [ref=f18e98] [cursor=pointer]:
+              - option "全部满意度" [selected]
+              - option "满意"
+              - option "不满意"
+              - option "未评价"
+          - table [ref=f18e99]:
+            - rowgroup [ref=f18e100]:
+              - row [ref=f18e101]:
+                - columnheader "会话ID" [ref=f18e102]
+                - columnheader "Agent" [ref=f18e103]
+                - columnheader "用户" [ref=f18e104]
+                - columnheader "对话轮数" [ref=f18e105]
+                - columnheader "状态" [ref=f18e106]
+                - columnheader "Token消耗" [ref=f18e107]
+                - columnheader "耗时" [ref=f18e108]
+                - columnheader "满意度" [ref=f18e109]
+                - columnheader "标注状态" [ref=f18e110]
+                - columnheader "开始时间" [ref=f18e111]
+                - columnheader "操作" [ref=f18e112]
+            - rowgroup [ref=f18e113]:
+              - row [ref=f18e114]:
+                - cell "#12847" [ref=f18e115]
+                - cell "智能客服Agent" [ref=f18e116]
+                - cell "user_1" [ref=f18e117]
+                - cell "4" [ref=f18e118]
+                - cell "已完成" [ref=f18e119]
+                - cell "800" [ref=f18e121]
+                - cell "32s" [ref=f18e122]
+                - cell "满意" [ref=f18e123]
+                - cell "未标注" [ref=f18e125]
+                - cell "2026-09-29 10:12" [ref=f18e127]
+                - cell [ref=f18e128]:
+                  - button "🔍" [ref=f18e129] [cursor=pointer]
+                  - button "🏷" [ref=f18e130] [cursor=pointer]
+                  - button "📤" [ref=f18e131] [cursor=pointer]
+              - row [ref=f18e132]:
+                - cell "#12846" [ref=f18e133]
+                - cell "代码审查Agent" [ref=f18e134]
+                - cell "user_2" [ref=f18e135]
+                - cell "6" [ref=f18e136]
+                - cell "已完成" [ref=f18e137]
+                - cell "1,230" [ref=f18e139]
+                - cell "48s" [ref=f18e140]
+                - cell "不满意" [ref=f18e141]
+                - cell "已标注" [ref=f18e143]
+                - cell "2026-09-29 11:03" [ref=f18e145]
+                - cell [ref=f18e146]:
+                  - button "🔍" [ref=f18e147] [cursor=pointer]
+                  - button "🏷" [ref=f18e148] [cursor=pointer]
+                  - button "📤" [ref=f18e149] [cursor=pointer]
+              - row [ref=f18e150]:
+                - cell "#12845" [ref=f18e151]
+                - cell "数据分析Agent" [ref=f18e152]
+                - cell "user_3" [ref=f18e153]
+                - cell "3" [ref=f18e154]
+                - cell "进行中" [ref=f18e155]
+                - cell "420" [ref=f18e157]
+                - cell "24s" [ref=f18e158]
+                - cell "满意" [ref=f18e159]
+                - cell "未标注" [ref=f18e161]
+                - cell "2026-09-29 12:20" [ref=f18e163]
+                - cell [ref=f18e164]:
+                  - button "🔍" [ref=f18e165] [cursor=pointer]
+                  - button "🏷" [ref=f18e166] [cursor=pointer]
+                  - button "📤" [ref=f18e167] [cursor=pointer]
+              - row [ref=f18e168]:
+                - cell "#12844" [ref=f18e169]
+                - cell "智能客服Agent" [ref=f18e170]
+                - cell "user_4" [ref=f18e171]
+                - cell "2" [ref=f18e172]
+                - cell "异常" [ref=f18e173]
+                - cell "320" [ref=f18e175]
+                - cell "18s" [ref=f18e176]
+                - cell "不满意" [ref=f18e177]
+                - cell "未标注" [ref=f18e179]
+                - cell "2026-09-29 13:45" [ref=f18e181]
+                - cell [ref=f18e182]:
+                  - button "🔍" [ref=f18e183] [cursor=pointer]
+                  - button "🏷" [ref=f18e184] [cursor=pointer]
+                  - button "📤" [ref=f18e185] [cursor=pointer]
+              - row [ref=f18e186]:
+                - cell "#12843" [ref=f18e187]
+                - cell "翻译助手Agent" [ref=f18e188]
+                - cell "user_1" [ref=f18e189]
+                - cell "1" [ref=f18e190]
+                - cell "已完成" [ref=f18e191]
+                - cell "180" [ref=f18e193]
+                - cell "12s" [ref=f18e194]
+                - cell "未评价" [ref=f18e195]
+                - cell "未标注" [ref=f18e197]
+                - cell "2026-09-29 13:30" [ref=f18e199]
+                - cell [ref=f18e200]:
+                  - button "🔍" [ref=f18e201] [cursor=pointer]
+                  - button "🏷" [ref=f18e202] [cursor=pointer]
+                  - button "📤" [ref=f18e203] [cursor=pointer]
+              - row [ref=f18e204]:
+                - cell "#12842" [ref=f18e205]
+                - cell "内容生成Agent" [ref=f18e206]
+                - cell "user_5" [ref=f18e207]
+                - cell "8" [ref=f18e208]
+                - cell "已完成" [ref=f18e209]
+                - cell "2,100" [ref=f18e211]
+                - cell "56s" [ref=f18e212]
+                - cell "满意" [ref=f18e213]
+                - cell "已标注" [ref=f18e215]
+                - cell "2026-09-29 14:15" [ref=f18e217]
+                - cell [ref=f18e218]:
+                  - button "🔍" [ref=f18e219] [cursor=pointer]
+                  - button "🏷" [ref=f18e220] [cursor=pointer]
+                  - button "📤" [ref=f18e221] [cursor=pointer]
+              - row [ref=f18e222]:
+                - cell "#12841" [ref=f18e223]
+                - cell "智能客服Agent" [ref=f18e224]
+                - cell "user_6" [ref=f18e225]
+                - cell "5" [ref=f18e226]
+                - cell "已完成" [ref=f18e227]
+                - cell "950" [ref=f18e229]
+                - cell "41s" [ref=f18e230]
+                - cell "满意" [ref=f18e231]
+                - cell "未标注" [ref=f18e233]
+                - cell "2026-09-29 14:32" [ref=f18e235]
+                - cell [ref=f18e236]:
+                  - button "🔍" [ref=f18e237] [cursor=pointer]
+                  - button "🏷" [ref=f18e238] [cursor=pointer]
+                  - button "📤" [ref=f18e239] [cursor=pointer]
+              - row [ref=f18e240]:
+                - cell "#12840" [ref=f18e241]
+                - cell "代码审查Agent" [ref=f18e242]
+                - cell "user_7" [ref=f18e243]
+                - cell "4" [ref=f18e244]
+                - cell "进行中" [ref=f18e245]
+                - cell "780" [ref=f18e247]
+                - cell "35s" [ref=f18e248]
+                - cell "未评价" [ref=f18e249]
+                - cell "未标注" [ref=f18e251]
+                - cell "2026-09-29 14:45" [ref=f18e253]
+                - cell [ref=f18e254]:
+                  - button "🔍" [ref=f18e255] [cursor=pointer]
+                  - button "🏷" [ref=f18e256] [cursor=pointer]
+                  - button "📤" [ref=f18e257] [cursor=pointer]
+              - row [ref=f18e258]:
+                - cell "#12839" [ref=f18e259]
+                - cell "数据分析Agent" [ref=f18e260]
+                - cell "user_2" [ref=f18e261]
+                - cell "6" [ref=f18e262]
+                - cell "已完成" [ref=f18e263]
+                - cell "1,450" [ref=f18e265]
+                - cell "52s" [ref=f18e266]
+                - cell "满意" [ref=f18e267]
+                - cell "已标注" [ref=f18e269]
+                - cell "2026-09-29 15:10" [ref=f18e271]
+                - cell [ref=f18e272]:
+                  - button "🔍" [ref=f18e273] [cursor=pointer]
+                  - button "🏷" [ref=f18e274] [cursor=pointer]
+                  - button "📤" [ref=f18e275] [cursor=pointer]
+              - row [ref=f18e276]:
+                - cell "#12838" [ref=f18e277]
+                - cell "翻译助手Agent" [ref=f18e278]
+                - cell "user_8" [ref=f18e279]
+                - cell "2" [ref=f18e280]
+                - cell "已完成" [ref=f18e281]
+                - cell "280" [ref=f18e283]
+                - cell "15s" [ref=f18e284]
+                - cell "未评价" [ref=f18e285]
+                - cell "未标注" [ref=f18e287]
+                - cell "2026-09-29 15:25" [ref=f18e289]
+                - cell [ref=f18e290]:
+                  - button "🔍" [ref=f18e291] [cursor=pointer]
+                  - button "🏷" [ref=f18e292] [cursor=pointer]
+                  - button "📤" [ref=f18e293] [cursor=pointer]
+              - row [ref=f18e294]:
+                - cell "#12837" [ref=f18e295]
+                - cell "内容生成Agent" [ref=f18e296]
+                - cell "user_3" [ref=f18e297]
+                - cell "7" [ref=f18e298]
+                - cell "异常" [ref=f18e299]
+                - cell "1,890" [ref=f18e301]
+                - cell "48s" [ref=f18e302]
+                - cell "不满意" [ref=f18e303]
+                - cell "已标注" [ref=f18e305]
+                - cell "2026-09-29 15:40" [ref=f18e307]
+                - cell [ref=f18e308]:
+                  - button "🔍" [ref=f18e309] [cursor=pointer]
+                  - button "🏷" [ref=f18e310] [cursor=pointer]
+                  - button "📤" [ref=f18e311] [cursor=pointer]
+              - row [ref=f18e312]:
+                - cell "#12836" [ref=f18e313]
+                - cell "智能客服Agent" [ref=f18e314]
+                - cell "user_9" [ref=f18e315]
+                - cell "3" [ref=f18e316]
+                - cell "已完成" [ref=f18e317]
+                - cell "560" [ref=f18e319]
+                - cell "28s" [ref=f18e320]
+                - cell "满意" [ref=f18e321]
+                - cell "未标注" [ref=f18e323]
+                - cell "2026-09-29 15:55" [ref=f18e325]
+                - cell [ref=f18e326]:
+                  - button "🔍" [ref=f18e327] [cursor=pointer]
+                  - button "🏷" [ref=f18e328] [cursor=pointer]
+                  - button "📤" [ref=f18e329] [cursor=pointer]
+              - row [ref=f18e330]:
+                - cell "#12835" [ref=f18e331]
+                - cell "代码审查Agent" [ref=f18e332]
+                - cell "user_1" [ref=f18e333]
+                - cell "5" [ref=f18e334]
+                - cell "已完成" [ref=f18e335]
+                - cell "1,120" [ref=f18e337]
+                - cell "45s" [ref=f18e338]
+                - cell "未评价" [ref=f18e339]
+                - cell "未标注" [ref=f18e341]
+                - cell "2026-09-29 16:10" [ref=f18e343]
+                - cell [ref=f18e344]:
+                  - button "🔍" [ref=f18e345] [cursor=pointer]
+                  - button "🏷" [ref=f18e346] [cursor=pointer]
+                  - button "📤" [ref=f18e347] [cursor=pointer]
+              - row [ref=f18e348]:
+                - cell "#12834" [ref=f18e349]
+                - cell "数据分析Agent" [ref=f18e350]
+                - cell "user_4" [ref=f18e351]
+                - cell "9" [ref=f18e352]
+                - cell "已完成" [ref=f18e353]
+                - cell "2,340" [ref=f18e355]
+                - cell "62s" [ref=f18e356]
+                - cell "满意" [ref=f18e357]
+                - cell "未标注" [ref=f18e359]
+                - cell "2026-09-29 16:25" [ref=f18e361]
+                - cell [ref=f18e362]:
+                  - button "🔍" [ref=f18e363] [cursor=pointer]
+                  - button "🏷" [ref=f18e364] [cursor=pointer]
+                  - button "📤" [ref=f18e365] [cursor=pointer]
+              - row [ref=f18e366]:
+                - cell "#12833" [ref=f18e367]
+                - cell "翻译助手Agent" [ref=f18e368]
+                - cell "user_5" [ref=f18e369]
+                - cell "1" [ref=f18e370]
+                - cell "已完成" [ref=f18e371]
+                - cell "150" [ref=f18e373]
+                - cell "10s" [ref=f18e374]
+                - cell "满意" [ref=f18e375]
+                - cell "未标注" [ref=f18e377]
+                - cell "2026-09-29 16:40" [ref=f18e379]
+                - cell [ref=f18e380]:
+                  - button "🔍" [ref=f18e381] [cursor=pointer]
+                  - button "🏷" [ref=f18e382] [cursor=pointer]
+                  - button "📤" [ref=f18e383] [cursor=pointer]
+              - row [ref=f18e384]:
+                - cell "#12832" [ref=f18e385]
+                - cell "内容生成Agent" [ref=f18e386]
+                - cell "user_6" [ref=f18e387]
+                - cell "6" [ref=f18e388]
+                - cell "已完成" [ref=f18e389]
+                - cell "1,670" [ref=f18e391]
+                - cell "50s" [ref=f18e392]
+                - cell "不满意" [ref=f18e393]
+                - cell "已标注" [ref=f18e395]
+                - cell "2026-09-29 16:55" [ref=f18e397]
+                - cell [ref=f18e398]:
+                  - button "🔍" [ref=f18e399] [cursor=pointer]
+                  - button "🏷" [ref=f18e400] [cursor=pointer]
+                  - button "📤" [ref=f18e401] [cursor=pointer]
+              - row [ref=f18e402]:
+                - cell "#12831" [ref=f18e403]
+                - cell "智能客服Agent" [ref=f18e404]
+                - cell "user_7" [ref=f18e405]
+                - cell "4" [ref=f18e406]
+                - cell "进行中" [ref=f18e407]
+                - cell "890" [ref=f18e409]
+                - cell "38s" [ref=f18e410]
+                - cell "未评价" [ref=f18e411]
+                - cell "未标注" [ref=f18e413]
+                - cell "2026-09-29 17:10" [ref=f18e415]
+                - cell [ref=f18e416]:
+                  - button "🔍" [ref=f18e417] [cursor=pointer]
+                  - button "🏷" [ref=f18e418] [cursor=pointer]
+                  - button "📤" [ref=f18e419] [cursor=pointer]
+              - row [ref=f18e420]:
+                - cell "#12830" [ref=f18e421]
+                - cell "代码审查Agent" [ref=f18e422]
+                - cell "user_8" [ref=f18e423]
+                - cell "5" [ref=f18e424]
+                - cell "已完成" [ref=f18e425]
+                - cell "1,020" [ref=f18e427]
+                - cell "42s" [ref=f18e428]
+                - cell "满意" [ref=f18e429]
+                - cell "未标注" [ref=f18e431]
+                - cell "2026-09-29 17:25" [ref=f18e433]
+                - cell [ref=f18e434]:
+                  - button "🔍" [ref=f18e435] [cursor=pointer]
+                  - button "🏷" [ref=f18e436] [cursor=pointer]
+                  - button "📤" [ref=f18e437] [cursor=pointer]
+              - row [ref=f18e438]:
+                - cell "#12829" [ref=f18e439]
+                - cell "数据分析Agent" [ref=f18e440]
+                - cell "user_9" [ref=f18e441]
+                - cell "3" [ref=f18e442]
+                - cell "已完成" [ref=f18e443]
+                - cell "480" [ref=f18e445]
+                - cell "22s" [ref=f18e446]
+                - cell "未评价" [ref=f18e447]
+                - cell "未标注" [ref=f18e449]
+                - cell "2026-09-29 17:40" [ref=f18e451]
+                - cell [ref=f18e452]:
+                  - button "🔍" [ref=f18e453] [cursor=pointer]
+                  - button "🏷" [ref=f18e454] [cursor=pointer]
+                  - button "📤" [ref=f18e455] [cursor=pointer]
+              - row [ref=f18e456]:
+                - cell "#12828" [ref=f18e457]
+                - cell "翻译助手Agent" [ref=f18e458]
+                - cell "user_2" [ref=f18e459]
+                - cell "2" [ref=f18e460]
+                - cell "已完成" [ref=f18e461]
+                - cell "320" [ref=f18e463]
+                - cell "14s" [ref=f18e464]
+                - cell "满意" [ref=f18e465]
+                - cell "已标注" [ref=f18e467]
+                - cell "2026-09-29 17:55" [ref=f18e469]
+                - cell [ref=f18e470]:
+                  - button "🔍" [ref=f18e471] [cursor=pointer]
+                  - button "🏷" [ref=f18e472] [cursor=pointer]
+                  - button "📤" [ref=f18e473] [cursor=pointer]
+          - generic [ref=f18e474]:
+            - generic [ref=f18e476]:
+              - text: 共
+              - strong [ref=f18e477]: "40"
+              - text: 条
+            - generic [ref=f18e478]:
+              - generic [ref=f18e479]: 1 / 2
+              - button "<" [disabled] [ref=f18e480]
+              - button ">" [ref=f18e481] [cursor=pointer]

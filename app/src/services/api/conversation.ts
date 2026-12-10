@@ -1,9 +1,21 @@
 import { apiClient } from './client';
-import type { Conversation, ConversationTurn, TraceStep, PaginatedResponse } from '../types/common';
+import type { PaginatedResponse } from '../types/common';
+import type { Conversation, ConversationTurn, TraceStep } from '../types/conversation';
+
+export interface ConversationQueryParams {
+  page?: number;
+  pageSize?: number;
+  search?: string;
+  agentId?: string;
+  userId?: string;
+  status?: Conversation['status'];
+  startDate?: string;
+  endDate?: string;
+}
 
 export const apiConversationService = {
-  async getConversations(params?: any): Promise<PaginatedResponse<Conversation>> {
-    return apiClient.get('/conversations', { params });
+  async getConversations(params?: ConversationQueryParams): Promise<PaginatedResponse<Conversation>> {
+    return apiClient.get('/conversations', { params: params as Record<string, unknown> });
   },
 
   async getConversation(id: string): Promise<Conversation> {
@@ -19,9 +31,8 @@ export const apiConversationService = {
   },
 
   async exportConversation(id: string, format: 'json' | 'txt'): Promise<Blob> {
-    return apiClient.get(`/conversations/${id}/export`, {
-      params: { format },
-      responseType: 'blob',
-    });
+    void id;
+    void format;
+    throw new Error('后端未实现对话导出');
   },
 };

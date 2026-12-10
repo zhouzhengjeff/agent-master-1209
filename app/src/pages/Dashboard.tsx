@@ -3,11 +3,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Activity, TrendingUp, DollarSign, Bot, AlertCircle, CheckCircle2, Info } from 'lucide-react'
 import { dashboardService } from '@/services/dashboard'
-import type { DashboardStats, TrendData, AgentRanking, Alert, ResourceUsage } from '@/services/types/dashboard'
+import type { DashboardStats, AgentRanking, Alert, ResourceUsage } from '@/services/types/dashboard'
 
 export default function Dashboard() {
   const [stats, setStats] = useState<DashboardStats | null>(null)
-  const [trends, setTrends] = useState<TrendData[]>([])
   const [topAgents, setTopAgents] = useState<AgentRanking[]>([])
   const [alerts, setAlerts] = useState<Alert[]>([])
   const [resources, setResources] = useState<ResourceUsage[]>([])
@@ -19,15 +18,13 @@ export default function Dashboard() {
 
   const loadData = async () => {
     try {
-      const [statsData, trendsData, agentsData, alertsData, resourcesData] = await Promise.all([
+      const [statsData, agentsData, alertsData, resourcesData] = await Promise.all([
         dashboardService.getDashboardStats(),
-        dashboardService.getTrendData(),
         dashboardService.getTopAgents(),
         dashboardService.getRecentAlerts(),
         dashboardService.getResourceUsage()
       ])
       setStats(statsData)
-      setTrends(trendsData)
       setTopAgents(agentsData)
       setAlerts(alertsData)
       setResources(resourcesData)
@@ -90,7 +87,7 @@ export default function Dashboard() {
             <div className="text-2xl font-bold">{stats?.todayCalls.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground flex items-center mt-1">
               {getTrendIcon(stats?.todayCallsTrend || 0)}
-              <span className="ml-1">较昨日 {stats?.todayCallsTrend > 0 ? '+' : ''}{stats?.todayCallsTrend}%</span>
+              <span className="ml-1">较昨日 {(stats?.todayCallsTrend ?? 0) > 0 ? '+' : ''}{stats?.todayCallsTrend ?? 0}%</span>
             </p>
           </CardContent>
         </Card>
@@ -104,7 +101,7 @@ export default function Dashboard() {
             <div className="text-2xl font-bold">{formatNumber(stats?.tokenUsage || 0)}</div>
             <p className="text-xs text-muted-foreground flex items-center mt-1">
               {getTrendIcon(stats?.tokenUsageTrend || 0)}
-              <span className="ml-1">较昨日 {stats?.tokenUsageTrend > 0 ? '+' : ''}{stats?.tokenUsageTrend}%</span>
+              <span className="ml-1">较昨日 {(stats?.tokenUsageTrend ?? 0) > 0 ? '+' : ''}{stats?.tokenUsageTrend ?? 0}%</span>
             </p>
           </CardContent>
         </Card>
@@ -118,7 +115,7 @@ export default function Dashboard() {
             <div className="text-2xl font-bold">¥{stats?.cost.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground flex items-center mt-1">
               {getTrendIcon(stats?.costTrend || 0)}
-              <span className="ml-1">较昨日 {stats?.costTrend > 0 ? '+' : ''}{stats?.costTrend}%</span>
+              <span className="ml-1">较昨日 {(stats?.costTrend ?? 0) > 0 ? '+' : ''}{stats?.costTrend ?? 0}%</span>
             </p>
           </CardContent>
         </Card>

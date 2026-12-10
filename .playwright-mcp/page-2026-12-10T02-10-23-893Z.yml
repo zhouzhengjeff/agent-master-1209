@@ -1,0 +1,57 @@
+- generic [ref=f7e2]:
+  - complementary [ref=f7e3]:
+    - generic [ref=f7e4]: 辰光 Agent
+    - navigation [ref=f7e9]:
+      - generic [ref=f7e10]: 总览
+      - link "工作台" [ref=f7e11] [cursor=pointer]:
+        - /url: "#"
+      - generic [ref=f7e15]: 业务管理
+      - link "Agent 管理" [ref=f7e16] [cursor=pointer]:
+        - /url: "#"
+      - link "模型管理" [ref=f7e20] [cursor=pointer]:
+        - /url: "#"
+      - link "Prompt 管理" [ref=f7e24] [cursor=pointer]:
+        - /url: "#"
+      - link "知识库" [ref=f7e28] [cursor=pointer]:
+        - /url: "#"
+      - link "工具管理" [ref=f7e32] [cursor=pointer]:
+        - /url: "#"
+      - link "对话日志" [ref=f7e36] [cursor=pointer]:
+        - /url: "#"
+      - link "数据统计" [ref=f7e40] [cursor=pointer]:
+        - /url: "#"
+    - generic [ref=f7e44]:
+      - generic [ref=f7e45]: 运
+      - generic [ref=f7e46]:
+        - generic [ref=f7e47]: operator(运营人员)
+        - generic [ref=f7e48]: 20 条权限 · 非超管
+  - generic [ref=f7e49]:
+    - navigation "breadcrumb" [ref=f7e51]:
+      - link "首页>" [ref=f7e52] [cursor=pointer]:
+        - /url: "#"
+      - link "系统管理>" [ref=f7e53] [cursor=pointer]:
+        - /url: "#"
+      - link "用户管理" [ref=f7e54] [cursor=pointer]:
+        - /url: "#"
+    - main [ref=f7e55]:
+      - generic [ref=f7e57]:
+        - generic [ref=f7e63]: "403"
+        - heading "无权限访问该页面" [level=2] [ref=f7e64]
+        - paragraph [ref=f7e65]: 您没有权限访问该页面,请联系管理员为您的角色开通所需权限。
+        - generic [ref=f7e66]:
+          - text: 当前账号
+          - code [ref=f7e67]: operator
+          - text: 缺少权限
+          - code [ref=f7e68]: user:read
+          - text: · 路由
+          - code [ref=f7e69]: /system/users
+        - generic [ref=f7e70]:
+          - button "返回工作台" [ref=f7e71] [cursor=pointer]
+          - button "刷新重试" [ref=f7e72] [cursor=pointer]
+      - generic [ref=f7e73]:
+        - strong [ref=f7e74]: "PRD 挂接标注(V2.1 §5.9 / 验收 4):"
+        - text: 已登录但路由守卫判定权限缺失 →
+        - strong [ref=f7e75]: 就地渲染 403 组件
+        - text: ",不重定向、不闪跳;侧栏同步呈现 operator 的过滤结果(系统管理整组不渲染,分组标题也不出现)。 未登录直达该 URL 的行为不同 → 重定向"
+        - code [ref=f7e76]: /login
+        - text: (§5.9 规则 1)。

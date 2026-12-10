@@ -53,6 +53,7 @@ export const mockPromptService = {
   },
 
   async publishPrompt(id: number, changelog?: string): Promise<PromptRead> {
+    void changelog; // Mock 模式忽略变更说明（与 api 服务保持同签名）
     await delay(400);
     const prompt = mockPrompts.find(p => p.id === id);
     if (!prompt) throw new Error('Prompt not found');

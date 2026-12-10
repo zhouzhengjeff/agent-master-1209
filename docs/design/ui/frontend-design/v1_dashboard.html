@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent - 工作台</title>
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="dashboard" data-crumb="首页 / 工作台">
+
+<div class="app">
+  <!-- 侧边导航（由 js/sidebar.js 注入） -->
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <!-- 主内容区 -->
+  <section class="main">
+    <header class="header">
+      <nav class="path" id="crumb" aria-label="breadcrumb"></nav>
+    </header>
+
+    <main class="content">
+      <div class="page">
+        <h1>工作台</h1>
+        <p class="subtitle">欢迎回来，查看平台运行状态</p>
+
+        <!-- 统计卡片 -->
+        <div class="stats">
+          <div class="stat">
+            <div class="label">今日调用量</div>
+            <div class="value" id="stat-calls">--</div>
+            <div class="trend up" id="callsTrend"></div>
+          </div>
+          <div class="stat">
+            <div class="label">Token消耗</div>
+            <div class="value" id="stat-tokens">--</div>
+            <div class="trend up" id="tokensTrend"></div>
+          </div>
+          <div class="stat">
+            <div class="label">费用估算</div>
+            <div class="value" id="stat-cost">--</div>
+            <div class="trend up" id="costTrend"></div>
+          </div>
+          <div class="stat">
+            <div class="label">活跃Agent</div>
+            <div class="value" id="stat-agents">--</div>
+            <div class="trend" id="agentsTrend"></div>
+          </div>
+        </div>
+
+        <!-- Agent 概览表 -->
+        <div class="table-card">
+          <h2>Agent管理</h2>
+          <div class="toolbar">
+            <div class="left">
+              <input type="text" id="search" placeholder="搜索Agent名称、类型...">
+            </div>
+            <button class="btn-primary" id="createAgentBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              创建Agent
+            </button>
+          </div>
+          <table id="agent-table">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>类型</th>
+                <th>状态</th>
+                <th>成功率</th>
+                <th>调用量(7天)</th>
+                <th>版本</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="pagination">
+            <div class="left"><span>共 <strong id="total-count">0</strong> 条</span></div>
+            <div class="right">
+              <span id="page-info">1 / 1</span>
+              <button id="prev" disabled>&lt;</button>
+              <button id="next" disabled>&gt;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+
+<script src="js/sidebar.js"></script>
+<script src="js/v1_dashboard.js"></script>
+</body>
+</html>

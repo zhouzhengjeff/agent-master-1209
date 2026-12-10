@@ -13,6 +13,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import Pagination from '@/components/Pagination'
+import Authorized from '@/components/Authorized'
 import { USE_MOCK } from '@/services/config'
 import { apiSystemService } from '@/services/api/system'
 import type { BackendUser, BackendRole } from '@/services/api/system'
@@ -78,7 +79,11 @@ function CreateUserDialog({ open, onClose, onCreated }: { open: boolean; onClose
             {error && <p className="text-sm text-red-500">{error}</p>}
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="outline" onClick={onClose} disabled={loading}>取消</Button>
-              <Button type="submit" disabled={loading}>{loading ? '创建中...' : '创建'}</Button>
+              <Button type="submit" disabled={loading}>
+                <Authorized code="user:create">
+                  {loading ? '创建中...' : '创建'}
+                </Authorized>
+              </Button>
             </div>
           </form>
         </CardContent>
@@ -128,7 +133,9 @@ function AssignRolesDialog({ open, userId, onClose, onSaved }: {
           </div>
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={onClose} disabled={loading}>取消</Button>
-            <Button onClick={handleSave} disabled={loading}>{loading ? '保存中...' : '保存'}</Button>
+            <Authorized code="user:assign_roles">
+              <Button onClick={handleSave} disabled={loading}>{loading ? '保存中...' : '保存'}</Button>
+            </Authorized>
           </div>
         </CardContent>
       </Card>
@@ -155,8 +162,8 @@ export default function SystemUsers() {
     try {
       if (USE_MOCK) {
         const res = await mockSystemService.getUsers({ page, pageSize: PAGE_SIZE, search: search || undefined })
-        setUsers((res.data as unknown as User[]).map(toRowMock))
-        setTotal((res as unknown as { total: number }).total)
+        setUsers(res.items.map(toRowMock))
+        setTotal(res.total)
       } else {
         const res = await apiSystemService.getUsers({ page, page_size: PAGE_SIZE, keyword: search || undefined })
         setUsers(res.items.map(toRow))
@@ -190,9 +197,11 @@ export default function SystemUsers() {
           <h1 className="text-3xl font-bold">用户管理</h1>
           <p className="text-muted-foreground mt-1">管理系统用户账号</p>
         </div>
-        <Button onClick={() => setCreateOpen(true)}>
-          <Plus className="h-4 w-4 mr-2" />添加用户
-        </Button>
+        <Authorized code="user:create">
+          <Button onClick={() => setCreateOpen(true)}>
+            <Plus className="h-4 w-4 mr-2" />添加用户
+          </Button>
+        </Authorized>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -247,15 +256,19 @@ export default function SystemUsers() {
                   <TableCell>
                     <div className="flex items-center gap-1">
                       {!USE_MOCK && (
-                        <Button variant="ghost" size="sm" title="分配角色"
-                          onClick={() => { setAssignUserId(u.id as number); setAssignOpen(true) }}>
-                          <ShieldCheck className="h-4 w-4" />
-                        </Button>
+                        <Authorized code="user:assign_roles">
+                          <Button variant="ghost" size="sm" title="分配角色"
+                            onClick={() => { setAssignUserId(u.id as number); setAssignOpen(true) }}>
+                            <ShieldCheck className="h-4 w-4" />
+                          </Button>
+                        </Authorized>
                       )}
-                      <Button variant="ghost" size="sm" title="删除"
-                        onClick={() => { setDeleteTarget(u); setDeleteOpen(true) }}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                      </Button>
+                      <Authorized code="user:delete">
+                        <Button variant="ghost" size="sm" title="删除"
+                          onClick={() => { setDeleteTarget(u); setDeleteOpen(true) }}>
+                          <Trash2 className="h-4 w-4 text-red-500" />
+                        </Button>
+                      </Authorized>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -280,7 +293,9 @@ export default function SystemUsers() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>取消</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-red-600 text-white hover:bg-red-700">删除</AlertDialogAction>
+            <Authorized code="user:delete">
+              <AlertDialogAction onClick={handleDelete} className="bg-red-600 text-white hover:bg-red-700">删除</AlertDialogAction>
+            </Authorized>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

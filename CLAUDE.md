@@ -17,6 +17,8 @@
 
 **引导脚本** (根目录)：`start.bat` 一键启动、`bootstrap_db.py` 建库/迁移/损坏时备份重建、`init_data.py` 演示数据 (幂等)。演示账号 `admin` / `123456`。`start.bat` 必须保持 **GBK 编码 + CRLF 换行**，否则 CMD 解析错乱。
 
+**文档** (docs/)：`PROJECT_SPEC.md`、`openapi.json`、`prd/`，以及 `ui/` 下各模块静态 HTML 原型（`v1_dashboard.html` 是其余页面的样式基准）。
+
 ### 构建、测试与开发命令
 
 | 任务 | 命令 |
@@ -52,10 +54,16 @@
 
 提交为单行中文摘要（如 "知识库文件上传完成"、"rbac 模块基础功能完成"）。分支命名 `Feat_xxx`；PR 流程：Fork → 功能分支 → 提交 → 创建 PR。
 
+### 工作流约定 (强制)
+
+1. **PRD 自动 Review**：PRD 文档 (docs/prd/) 新建或修改后，必须先进行自动 Review（完整性、一致性、歧义检查），通过后交由用户终审。
+2. **本地提交**：用户审核通过后方可提交到本地 git 仓库；提交消息必须交由用户指定，不得自行撰写。
+3. **远程推送**：本地提交完成后推送到 `origin`（`https://github.com/zhouzhengjeff/agent-master-1209.git`）。
+
 ### 环境与配置
 
 - 复制 `.env.example` → `.env`；设置经 `BaseSettings` 加载，`core/config.py:get_settings()` 为 `lru_cache` 单例
-- 前端：`app/.env.local` 当前设 `VITE_API_BASE=http://localhost:8080/api/v1`、`VITE_USE_MOCK=false`（代码默认值为 `/api`，且 USE_MOCK 仅在显式为 `'false'` 时关闭）
+- 前端：`app/.env.local` 当前设 `VITE_API_BASE=http://localhost:8080/api/v1`、`VITE_USE_MOCK=false`（代码默认值为 `http://localhost:8080/api`，且 USE_MOCK 仅在显式为 `'false'` 时关闭）
 
 ### 关键模式
 

@@ -1,6 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import DashboardLayout from './layouts/DashboardLayout'
 import AuthGuard from './components/AuthGuard'
+import { PermissionProvider } from './contexts/PermissionProvider'
+import RoutePermissionGate from './components/RoutePermissionGate'
+import NotFound from './components/NotFound'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import Profile from './pages/Profile'
@@ -22,7 +25,18 @@ function App() {
         <Route path="/login" element={<Login />} />
         
         {/* Main App Routes - Inside DashboardLayout, protected by AuthGuard */}
-        <Route path="/" element={<AuthGuard><DashboardLayout /></AuthGuard>}>
+        <Route
+          path="/"
+          element={
+            <AuthGuard>
+              <PermissionProvider>
+                <RoutePermissionGate>
+                  <DashboardLayout />
+                </RoutePermissionGate>
+              </PermissionProvider>
+            </AuthGuard>
+          }
+        >
           <Route index element={<Dashboard />} />
           
           {/* User Routes */}
@@ -81,7 +95,7 @@ function App() {
           <Route path="system/audit" element={<SystemAudit />} />
           <Route path="system/alerts" element={<SystemAlerts />} />
           <Route path="system/settings" element={<SystemSettings />} />
-          <Route path="*" element={<div className="p-6 text-center text-muted-foreground">页面开发中...</div>} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

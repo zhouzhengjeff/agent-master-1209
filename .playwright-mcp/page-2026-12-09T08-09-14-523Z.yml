@@ -1,0 +1,162 @@
+- generic [ref=f20e2]:
+  - complementary [ref=f20e3]:
+    - generic [ref=f20e4]: 辰光 Agent
+    - navigation [ref=f20e9]:
+      - generic [ref=f20e10]: 工作台
+      - link "工作台" [ref=f20e11] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - generic [ref=f20e15]: Agent 管理
+      - link "Agent 管理" [ref=f20e16] [cursor=pointer]:
+        - /url: v2_agents.html
+      - generic [ref=f20e20]: 模型管理
+      - link "模型管理" [ref=f20e21] [cursor=pointer]:
+        - /url: v3_models.html
+      - generic [ref=f20e25]: Prompt 管理
+      - link "Prompt 管理" [ref=f20e26] [cursor=pointer]:
+        - /url: v4_prompts.html
+      - generic [ref=f20e30]: 知识库
+      - link "知识库管理" [ref=f20e31] [cursor=pointer]:
+        - /url: v5_kb.html
+      - generic [ref=f20e35]: 工具管理
+      - link "工具管理" [ref=f20e36] [cursor=pointer]:
+        - /url: v6_tools.html
+      - generic [ref=f20e40]: 对话日志
+      - link "对话日志" [ref=f20e41] [cursor=pointer]:
+        - /url: v7_conversations.html
+      - generic [ref=f20e45]: 数据统计
+      - link "数据统计" [ref=f20e46] [cursor=pointer]:
+        - /url: v8_analytics.html
+      - generic [ref=f20e50]: 系统管理
+      - link "系统管理" [ref=f20e51] [cursor=pointer]:
+        - /url: v9_system.html
+    - generic [ref=f20e55]:
+      - generic [ref=f20e56]: 管
+      - generic [ref=f20e57]:
+        - generic [ref=f20e58]: 管理员
+        - generic [ref=f20e59]: admin@example.com
+  - generic [ref=f20e60]:
+    - navigation "breadcrumb" [ref=f20e62]:
+      - link "首页/" [ref=f20e63] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - link "系统管理" [ref=f20e64] [cursor=pointer]:
+        - /url: "#"
+    - main [ref=f20e65]:
+      - generic [ref=f20e66]:
+        - heading "系统管理" [level=1] [ref=f20e67]
+        - paragraph [ref=f20e68]: 管理系统配置、用户、角色和权限
+        - generic [ref=f20e69]:
+          - generic [ref=f20e70]:
+            - heading "用户管理" [level=3] [ref=f20e71]
+            - paragraph [ref=f20e72]: 管理系统用户账号、角色分配和权限设置
+            - button "管理" [ref=f20e73] [cursor=pointer]
+          - generic [ref=f20e74]:
+            - heading "角色权限" [level=3] [ref=f20e75]
+            - paragraph [ref=f20e76]: 管理角色定义、权限矩阵和访问控制
+            - button "管理" [ref=f20e77] [cursor=pointer]
+          - generic [ref=f20e78]:
+            - heading "API密钥" [level=3] [ref=f20e79]
+            - paragraph [ref=f20e80]: 管理API密钥、权限范围和调用限制
+            - button "管理" [ref=f20e81] [cursor=pointer]
+          - generic [ref=f20e82]:
+            - heading "审计日志" [level=3] [ref=f20e83]
+            - paragraph [ref=f20e84]: 查看所有操作日志、追踪用户行为
+            - button "查看" [ref=f20e85] [cursor=pointer]
+          - generic [ref=f20e86]:
+            - heading "告警规则" [level=3] [ref=f20e87]
+            - paragraph [ref=f20e88]: 配置告警阈值、通知方式和触发条件
+            - button "管理" [ref=f20e89] [cursor=pointer]
+          - generic [ref=f20e90]:
+            - heading "系统配置" [level=3] [ref=f20e91]
+            - paragraph [ref=f20e92]: 基本设置、API配置、安全策略
+            - button "管理" [ref=f20e93] [cursor=pointer]
+        - generic [ref=f20e94]:
+          - heading "活跃告警" [level=2] [ref=f20e95]
+          - table [ref=f20e96]:
+            - rowgroup [ref=f20e97]:
+              - row [ref=f20e98]:
+                - columnheader "级别" [ref=f20e99]
+                - columnheader "告警内容" [ref=f20e100]
+                - columnheader "触发时间" [ref=f20e101]
+                - columnheader "持续时间" [ref=f20e102]
+                - columnheader "状态" [ref=f20e103]
+                - columnheader "操作" [ref=f20e104]
+            - rowgroup [ref=f20e105]:
+              - row [ref=f20e106]:
+                - cell "严重" [ref=f20e107]
+                - cell "邮件处理Agent错误率超过10%，当前错误率15.3%" [ref=f20e109]
+                - cell "2026-09-30 14:32" [ref=f20e110]
+                - cell "2小时" [ref=f20e111]
+                - cell "活跃" [ref=f20e112]
+                - cell [ref=f20e114]:
+                  - button "✓" [ref=f20e115] [cursor=pointer]
+                  - button "🔇" [ref=f20e116] [cursor=pointer]
+              - row [ref=f20e117]:
+                - cell "警告" [ref=f20e118]
+                - cell "Token月度配额已使用78%，预计月底超出预算" [ref=f20e120]
+                - cell "2026-09-30 12:00" [ref=f20e121]
+                - cell "5小时" [ref=f20e122]
+                - cell "活跃" [ref=f20e123]
+                - cell [ref=f20e125]:
+                  - button "✓" [ref=f20e126] [cursor=pointer]
+                  - button "🔇" [ref=f20e127] [cursor=pointer]
+              - row [ref=f20e128]:
+                - cell "信息" [ref=f20e129]
+                - cell "知识库「技术文档」索引进度达到90%" [ref=f20e131]
+                - cell "2026-09-30 10:15" [ref=f20e132]
+                - cell "7小时" [ref=f20e133]
+                - cell "提示中" [ref=f20e134]
+                - cell [ref=f20e136]:
+                  - button "🔍" [ref=f20e137] [cursor=pointer]
+        - generic [ref=f20e138]:
+          - heading "最近操作记录" [level=2] [ref=f20e139]
+          - table [ref=f20e140]:
+            - rowgroup [ref=f20e141]:
+              - row [ref=f20e142]:
+                - columnheader "时间" [ref=f20e143]
+                - columnheader "用户" [ref=f20e144]
+                - columnheader "操作" [ref=f20e145]
+                - columnheader "模块" [ref=f20e146]
+                - columnheader "详情" [ref=f20e147]
+            - rowgroup [ref=f20e148]:
+              - row [ref=f20e149]:
+                - cell "14:32:15" [ref=f20e150]
+                - cell "admin" [ref=f20e151]
+                - cell "创建" [ref=f20e152]
+                - cell "Agent" [ref=f20e154]
+                - cell "创建智能客服Agent v1.4" [ref=f20e155]
+              - row [ref=f20e156]:
+                - cell "14:30:22" [ref=f20e157]
+                - cell "张三" [ref=f20e158]
+                - cell "编辑" [ref=f20e159]
+                - cell "Prompt" [ref=f20e161]
+                - cell "修改客服问候模板" [ref=f20e162]
+              - row [ref=f20e163]:
+                - cell "14:28:10" [ref=f20e164]
+                - cell "admin" [ref=f20e165]
+                - cell "删除" [ref=f20e166]
+                - cell "知识库" [ref=f20e168]
+                - cell "删除测试知识库" [ref=f20e169]
+              - row [ref=f20e170]:
+                - cell "14:25:33" [ref=f20e171]
+                - cell "李四" [ref=f20e172]
+                - cell "发布" [ref=f20e173]
+                - cell "Agent" [ref=f20e175]
+                - cell "发布数据分析Agent v2.1" [ref=f20e176]
+              - row [ref=f20e177]:
+                - cell "14:20:45" [ref=f20e178]
+                - cell "admin" [ref=f20e179]
+                - cell "配置" [ref=f20e180]
+                - cell "系统" [ref=f20e182]
+                - cell "修改API Key权限" [ref=f20e183]
+              - row [ref=f20e184]:
+                - cell "14:15:00" [ref=f20e185]
+                - cell "张三" [ref=f20e186]
+                - cell "上传" [ref=f20e187]
+                - cell "知识库" [ref=f20e189]
+                - cell "上传3个文档到产品知识库" [ref=f20e190]
+              - row [ref=f20e191]:
+                - cell "13:45:22" [ref=f20e192]
+                - cell "admin" [ref=f20e193]
+                - cell "登录" [ref=f20e194]
+                - cell "系统" [ref=f20e196]
+                - 'cell "IP: 10.0.1.15" [ref=f20e197]'

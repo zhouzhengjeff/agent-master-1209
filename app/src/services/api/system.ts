@@ -1,4 +1,5 @@
 import { apiClient } from './client'
+import type { ApiKey, AuditLog, SystemAlert, SystemSettings } from '../types/system'
 
 // ---- 后端真实类型 ----
 export interface BackendUser {
@@ -108,5 +109,38 @@ export const apiSystemService = {
 
   async deletePermission(id: number): Promise<void> {
     return apiClient.delete(`/permissions/${id}`)
+  },
+
+  // 以下系统管理接口尚未由后端模块提供，保留与 Mock 服务一致的方法契约（参数签名对齐）。
+  async getApiKeys(params?: { page?: number; pageSize?: number; status?: string }): Promise<PageResult<ApiKey>> {
+    throw new Error(`后端未实现 API Key 管理 (params=${JSON.stringify(params ?? {})})`)
+  },
+
+  async deleteApiKey(id: string): Promise<void> {
+    throw new Error(`后端未实现 API Key 删除 (id=${id})`)
+  },
+
+  async getAuditLogs(params?: { page?: number; pageSize?: number; userId?: string; action?: string; startDate?: string; endDate?: string }): Promise<PageResult<AuditLog>> {
+    throw new Error(`后端未实现审计日志 (params=${JSON.stringify(params ?? {})})`)
+  },
+
+  async getSystemAlerts(params?: { status?: string; severity?: string }): Promise<SystemAlert[]> {
+    throw new Error(`后端未实现系统告警 (params=${JSON.stringify(params ?? {})})`)
+  },
+
+  async acknowledgeAlert(id: string): Promise<void> {
+    throw new Error(`后端未实现系统告警确认 (id=${id})`)
+  },
+
+  async resolveAlert(id: string): Promise<void> {
+    throw new Error(`后端未实现系统告警解决 (id=${id})`)
+  },
+
+  async getSettings(): Promise<SystemSettings> {
+    throw new Error('后端未实现系统设置')
+  },
+
+  async updateSettings(data: Partial<SystemSettings>): Promise<SystemSettings> {
+    throw new Error(`后端未实现系统设置保存 (data=${JSON.stringify(data)})`)
   },
 }

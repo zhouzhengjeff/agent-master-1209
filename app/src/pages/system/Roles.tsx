@@ -13,6 +13,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import Pagination from '@/components/Pagination'
+import Authorized from '@/components/Authorized'
 import { USE_MOCK } from '@/services/config'
 import { apiSystemService } from '@/services/api/system'
 import type { BackendRole, BackendPermission } from '@/services/api/system'
@@ -34,9 +35,9 @@ function toRow(r: BackendRole): RoleRow {
   return { id: r.id, code: r.code, name: r.name, description: r.description, permissions: r.permissions }
 }
 function toRowMock(r: Role): RoleRow {
-  const mr = r as unknown as { name: string; displayName?: string; permissions: string[]; userCount?: number }
+  const mr = r
   return {
-    id: r.id, code: mr.name, name: mr.displayName || mr.name,
+    id: r.id, code: r.name, name: r.displayName || r.name,
     description: r.description || null, permissions: [], userCount: mr.userCount,
   }
 }
@@ -99,7 +100,9 @@ function RoleFormDialog({ open, role, onClose, onSaved }: {
             {error && <p className="text-sm text-red-500">{error}</p>}
             <div className="flex justify-end gap-2 pt-2">
               <Button type="button" variant="outline" onClick={onClose} disabled={loading}>取消</Button>
-              <Button type="submit" disabled={loading}>{loading ? '保存中...' : '保存'}</Button>
+              <Authorized code={role ? 'role:update' : 'role:create'}>
+                <Button type="submit" disabled={loading}>{loading ? '保存中...' : '保存'}</Button>
+              </Authorized>
             </div>
           </form>
         </CardContent>
@@ -150,7 +153,9 @@ function AssignPermissionsDialog({ open, role, onClose, onSaved }: {
           </div>
           <div className="flex justify-end gap-2">
             <Button variant="outline" onClick={onClose} disabled={loading}>取消</Button>
-            <Button onClick={handleSave} disabled={loading}>{loading ? '保存中...' : '保存'}</Button>
+            <Authorized code="role:assign_permissions">
+              <Button onClick={handleSave} disabled={loading}>{loading ? '保存中...' : '保存'}</Button>
+            </Authorized>
           </div>
         </CardContent>
       </Card>
@@ -178,7 +183,7 @@ export default function SystemRoles() {
     try {
       if (USE_MOCK) {
         const res = await mockSystemService.getRolesPaged({ page, pageSize: PAGE_SIZE, keyword: search || undefined })
-        setRoles((res.data as Role[]).map(toRowMock))
+        setRoles(res.items.map(toRowMock))
         setTotal(res.total)
       } else {
         const res = await apiSystemService.searchRoles({ page, page_size: PAGE_SIZE, keyword: search || undefined })
@@ -210,9 +215,11 @@ export default function SystemRoles() {
           <h1 className="text-3xl font-bold">角色管理</h1>
           <p className="text-muted-foreground mt-1">管理系统角色和权限分配</p>
         </div>
-        <Button onClick={() => { setEditRole(null); setFormOpen(true) }}>
-          <Plus className="h-4 w-4 mr-2" />创建角色
-        </Button>
+        <Authorized code="role:create">
+          <Button onClick={() => { setEditRole(null); setFormOpen(true) }}>
+            <Plus className="h-4 w-4 mr-2" />创建角色
+          </Button>
+        </Authorized>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -262,20 +269,26 @@ export default function SystemRoles() {
                   <TableCell>{r.permissions.length}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-1">
-                      <Button variant="ghost" size="sm" title="编辑"
-                        onClick={() => { setEditRole(r); setFormOpen(true) }}>
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      {!USE_MOCK && (
-                        <Button variant="ghost" size="sm" title="分配权限"
-                          onClick={() => { setAssignRole(r); setAssignOpen(true) }}>
-                          分配权限
+                      <Authorized code="role:update">
+                        <Button variant="ghost" size="sm" title="编辑"
+                          onClick={() => { setEditRole(r); setFormOpen(true) }}>
+                          <Edit className="h-4 w-4" />
                         </Button>
+                      </Authorized>
+                      {!USE_MOCK && (
+                        <Authorized code="role:assign_permissions">
+                          <Button variant="ghost" size="sm" title="分配权限"
+                            onClick={() => { setAssignRole(r); setAssignOpen(true) }}>
+                            分配权限
+                          </Button>
+                        </Authorized>
                       )}
-                      <Button variant="ghost" size="sm" title="删除"
-                        onClick={() => { setDeleteTarget(r); setDeleteOpen(true) }}>
-                        <Trash2 className="h-4 w-4 text-red-500" />
-                      </Button>
+                      <Authorized code="role:delete">
+                        <Button variant="ghost" size="sm" title="删除"
+                          onClick={() => { setDeleteTarget(r); setDeleteOpen(true) }}>
+                          <Trash2 className="h-4 w-4 text-red-500" />
+                        </Button>
+                      </Authorized>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -300,7 +313,9 @@ export default function SystemRoles() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>取消</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-red-600 text-white hover:bg-red-700">删除</AlertDialogAction>
+            <Authorized code="role:delete">
+              <AlertDialogAction onClick={handleDelete} className="bg-red-600 text-white hover:bg-red-700">删除</AlertDialogAction>
+            </Authorized>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

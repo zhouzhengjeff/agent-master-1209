@@ -28,6 +28,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import Authorized from '@/components/Authorized';
 import { systemService } from '@/services/system';
 import type { ApiKey } from '@/services/types/system';
 
@@ -46,11 +47,11 @@ export default function SystemApiKeys() {
   const loadApiKeys = async () => {
     try {
       setLoading(true);
-      const params: any = { pageSize: 20 };
+      const params: { pageSize?: number; status?: string } = { pageSize: 20 };
       if (status !== 'all') params.status = status;
-      
+
       const response = await systemService.getApiKeys(params);
-      setApiKeys(response.data);
+      setApiKeys(response.items);
     } catch (error) {
       console.error('加载API Key列表失败:', error);
     } finally {
@@ -116,10 +117,12 @@ export default function SystemApiKeys() {
           <h1 className="text-3xl font-bold">API Key管理</h1>
           <p className="text-muted-foreground mt-1">管理API访问密钥</p>
         </div>
-        <Button>
-          <Plus className="h-4 w-4 mr-2" />
-          创建API Key
-        </Button>
+        <Authorized code="api_key:create">
+          <Button>
+            <Plus className="h-4 w-4 mr-2" />
+            创建API Key
+          </Button>
+        </Authorized>
       </div>
 
       <div className="grid gap-4 md:grid-cols-4">
@@ -263,16 +266,18 @@ export default function SystemApiKeys() {
                         : '永不过期'}
                     </TableCell>
                     <TableCell>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => {
-                          setKeyToDelete(apiKey.id);
-                          setDeleteDialogOpen(true);
-                        }}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      <Authorized code="api_key:delete">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            setKeyToDelete(apiKey.id);
+                            setDeleteDialogOpen(true);
+                          }}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </Authorized>
                     </TableCell>
                   </TableRow>
                 ))
@@ -319,9 +324,11 @@ export default function SystemApiKeys() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>取消</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-red-600 text-white hover:bg-red-700">
-              删除
-            </AlertDialogAction>
+            <Authorized code="api_key:delete">
+              <AlertDialogAction onClick={handleDelete} className="bg-red-600 text-white hover:bg-red-700">
+                删除
+              </AlertDialogAction>
+            </Authorized>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

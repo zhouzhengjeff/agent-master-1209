@@ -11,6 +11,11 @@ import { Switch } from '@/components/ui/switch';
 import { agentService } from '@/services/agent';
 import type { AgentRead } from '@/services/agent';
 
+/** AgentRead.config 为 Record<string, unknown>，取配置值需类型收窄（不可信则回落默认值） */
+const cfgNum = (v: unknown, d: number): number => (typeof v === 'number' ? v : d)
+const cfgStr = (v: unknown, d: string): string => (typeof v === 'string' ? v : d)
+const cfgBool = (v: unknown, d: boolean): boolean => (typeof v === 'boolean' ? v : d)
+
 export default function AgentCreate() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -47,18 +52,18 @@ export default function AgentCreate() {
         type: agent.type,
         model_id: agent.model_id ?? undefined,
         config: {
-          temperature: agent.config?.temperature ?? 0.7,
-          max_tokens: agent.config?.max_tokens ?? 4096,
-          top_p: agent.config?.top_p ?? 1.0,
-          system_prompt: agent.config?.system_prompt ?? '',
-          rag_enabled: agent.config?.rag_enabled ?? false,
-          retrieval_strategy: agent.config?.retrieval_strategy ?? 'hybrid',
-          top_k: agent.config?.top_k ?? 5,
-          similarity_threshold: agent.config?.similarity_threshold ?? 0.7,
-          tools_enabled: agent.config?.tools_enabled ?? false,
-          welcome_message: agent.config?.welcome_message ?? '',
-          max_turns: agent.config?.max_turns ?? 20,
-          timeout: agent.config?.timeout ?? 30,
+          temperature: cfgNum(agent.config?.temperature, 0.7),
+          max_tokens: cfgNum(agent.config?.max_tokens, 4096),
+          top_p: cfgNum(agent.config?.top_p, 1.0),
+          system_prompt: cfgStr(agent.config?.system_prompt, ''),
+          rag_enabled: cfgBool(agent.config?.rag_enabled, false),
+          retrieval_strategy: cfgStr(agent.config?.retrieval_strategy, 'hybrid'),
+          top_k: cfgNum(agent.config?.top_k, 5),
+          similarity_threshold: cfgNum(agent.config?.similarity_threshold, 0.7),
+          tools_enabled: cfgBool(agent.config?.tools_enabled, false),
+          welcome_message: cfgStr(agent.config?.welcome_message, ''),
+          max_turns: cfgNum(agent.config?.max_turns, 20),
+          timeout: cfgNum(agent.config?.timeout, 30),
         },
       });
     } catch (error) {

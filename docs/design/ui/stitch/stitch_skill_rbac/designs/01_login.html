@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent - 登录(RBAC 原型 01)</title>
+<link rel="stylesheet" href="../partials/_shell.css">
+<style>
+.auth { display: flex; min-height: 100vh; }
+.brand { flex: 1.15; background: var(--sidebar-dark); color: white; display: flex; flex-direction: column; justify-content: space-between; padding: 48px 56px; }
+.brand .logo { display: flex; align-items: center; font-size: 22px; font-weight: 700; }
+.brand .logo svg { width: 24px; height: 24px; fill: var(--accent); margin-right: 10px; }
+.brand .hero h2 { font-size: 34px; line-height: 1.3; margin-bottom: 12px; }
+.brand .hero p { color: var(--sidebar-text); font-size: 15px; max-width: 420px; }
+.features { display: flex; flex-direction: column; gap: 18px; margin-top: 40px; }
+.feature { display: flex; align-items: flex-start; gap: 14px; }
+.feature .ficon { width: 40px; height: 40px; border-radius: var(--radius-md); background: rgba(37,99,235,.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.feature .ficon svg { width: 20px; height: 20px; fill: #60A5FA; }
+.feature h4 { font-size: 15px; margin-bottom: 2px; }
+.feature p { font-size: 13px; color: var(--sidebar-text); }
+.brand .copyright { font-size: 12px; color: #475569; }
+.signin { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; }
+.login-card { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+.login-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.login-card .sub { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+.field input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 14px; }
+.field input:focus { outline: 2px solid var(--accent-light); border-color: var(--accent); }
+.captcha-row { display: flex; gap: 10px; align-items: center; }
+.captcha-row input { flex: 1; }
+.captcha-img { width: 110px; height: 40px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #F8FAFC; flex-shrink: 0; cursor: pointer; }
+.captcha-refresh { font-size: 12px; color: var(--accent); white-space: nowrap; }
+.error-banner { display: flex; gap: 8px; align-items: center; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; margin-bottom: 18px; }
+.error-banner svg { width: 16px; height: 16px; fill: var(--danger); flex-shrink: 0; }
+.btn-login { width: 100%; justify-content: center; padding: 10px; font-size: 15px; }
+.demo-accounts { margin-top: 24px; border-top: 1px dashed var(--border); padding-top: 16px; }
+.demo-accounts h5 { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.demo-accounts table { font-size: 12.5px; }
+.demo-accounts td { padding: 5px 8px; border-bottom: none; }
+@media (max-width: 900px) { .brand { display: none; } }
+</style>
+</head>
+<body>
+<div class="auth">
+  <section class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2L3 7v10c0 4.4 3.6 8 9 9s9-3.6 9-9V7l-9-5z"/></svg>
+      <span>辰光 Agent</span>
+    </div>
+    <div class="hero">
+      <h2>企业级智能 Agent<br>管理平台</h2>
+      <p>基于角色的访问控制,让每位成员只看到该看到的功能,只操作可操作的按钮。</p>
+      <div class="features">
+        <div class="feature">
+          <div class="ficon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+          <div><h4>RBAC 授权体系</h4><p>用户 → 角色 → 权限三级模型,登录即绑定角色视角</p></div>
+        </div>
+        <div class="feature">
+          <div class="ficon"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></div>
+          <div><h4>51 条细粒度权限目录</h4><p>前后端共用同一套「模块:操作」编码,无通配符</p></div>
+        </div>
+        <div class="feature">
+          <div class="ficon"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h10v2H3zm0 6h14v2H3z"/></svg></div>
+          <div><h4>菜单与按钮按权限过滤</h4><p>无权限的菜单整项隐藏,越权接口后端强制拒绝</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 辰光 Agent · RBAC 原型 01 · PRD V2.1 §5.1</div>
+  </section>
+
+  <section class="signin">
+    <div class="login-card">
+      <h3>登录</h3>
+      <p class="sub">使用账号密码与图形验证码登录</p>
+
+      <div class="field">
+        <label>用户名</label>
+        <input type="text" value="admin" placeholder="用户名 / 邮箱">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input type="password" value="••••••">
+      </div>
+      <div class="field">
+        <label>图形验证码</label>
+        <div class="captcha-row">
+          <input type="text" placeholder="4 位字符">
+          <svg class="captcha-img" viewBox="0 0 110 40" role="img" aria-label="验证码图片">
+            <line x1="0" y1="28" x2="110" y2="12" stroke="#CBD5E1"/>
+            <line x1="10" y1="4" x2="90" y2="38" stroke="#E2E8F0"/>
+            <text x="18" y="27" font-size="20" font-family="Georgia,serif" fill="#334155" transform="rotate(-6 18 27)">A</text>
+            <text x="42" y="24" font-size="20" font-family="Georgia,serif" fill="#1E293B" transform="rotate(8 42 24)">7</text>
+            <text x="64" y="28" font-size="20" font-family="Georgia,serif" fill="#334155" transform="rotate(-4 64 28)">K</text>
+            <text x="86" y="25" font-size="20" font-family="Georgia,serif" fill="#1E293B" transform="rotate(10 86 25)">2</text>
+          </svg>
+          <a class="captcha-refresh">看不清?<br>换一张</a>
+        </div>
+      </div>
+
+      <div class="error-banner">
+        <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 6v6m0 3v2" stroke="#EF4444" stroke-width="2" fill="none"/></svg>
+        验证码错误,请重新输入(演示错误态 · 业务码 40002)
+      </div>
+
+      <button class="btn-primary btn-login">登 录</button>
+
+      <div class="demo-accounts">
+        <h5>演示账号(种子数据)</h5>
+        <table>
+          <tr><td><code>admin</code></td><td>管理员 · 密码 123456 · 超级管理员</td></tr>
+          <tr><td><code>operator</code></td><td>运营人员 · 密码 111111 · 20 条权限</td></tr>
+          <tr><td><code>viewer</code></td><td>只读访客 · 密码 111111 · 8 条权限</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

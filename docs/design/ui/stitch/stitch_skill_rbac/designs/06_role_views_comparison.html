@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent - 角色视角对比(RBAC 原型 06)</title>
+<link rel="stylesheet" href="../partials/_shell.css">
+<style>
+.compare { max-width: 1240px; margin: 0 auto; }
+.frame { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 28px; overflow: hidden; box-shadow: 0 4px 12px rgba(15,23,42,.06); }
+.frame-caption { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: #F8FAFC; border-bottom: 1px solid var(--border); }
+.frame-caption h3 { font-size: 16px; font-weight: 700; }
+.frame-caption .scope { font-size: 12.5px; color: var(--text-muted); }
+.mini { display: flex; height: 520px; }
+.mini .sidebar { width: 190px; position: static; height: auto; }
+.mini .sidebar-nav { padding: 10px 8px; overflow: hidden; }
+.mini .sidebar-nav a { padding: 6px 12px; font-size: 12px; margin: 1px 4px; }
+.mini .group-title { font-size: 10px; margin-top: 10px; padding: 4px 10px; }
+.mini .sidebar-user { height: 44px; padding: 0 12px; }
+.mini .sidebar-user .avatar { width: 24px; height: 24px; font-size: 11px; }
+.mini .sidebar-user .name { font-size: 12px; }
+.mini .sidebar-user .email { font-size: 10.5px; }
+.mini .main { overflow: hidden; }
+.mini .header { height: 40px; }
+.mini .content { padding: 14px 18px; }
+.mini table { font-size: 12.5px; }
+.mini th, .mini td { padding: 7px 10px; }
+.mini .toolbar { margin-bottom: 10px; }
+.mini .search { padding: 5px 10px; font-size: 12.5px; max-width: 220px; }
+.mini .btn-primary { padding: 5px 12px; font-size: 12.5px; }
+.verdicts { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); background: #FCFDFE; }
+.verdict { font-size: 12.5px; padding: 4px 12px; border-radius: 12px; font-weight: 600; }
+.verdict.ok { background: #DCFCE7; color: #166534; }
+.verdict.no { background: #FEE2E2; color: #991B1B; }
+.muted-hint { font-size: 12px; color: var(--text-muted); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="main" style="min-height:100vh; display:flex; flex-direction:column;">
+  <header class="header">
+    <nav class="path" aria-label="breadcrumb"><a href="#">首页</a><a href="#">原型</a><a href="#">角色视角对比</a></nav>
+  </header>
+  <main class="content">
+    <div class="compare">
+      <h1 style="font-size:24px; font-weight:700; margin-bottom:4px;">角色视角 · 菜单与按钮过滤对比</h1>
+      <p class="subtitle" style="color:var(--text-muted); font-size:14px; margin-bottom:24px;">
+        同一「Agent 管理」列表页,在三个内置角色登录后的实际渲染结果 · PRD V2.1 §5.4 / §5.7 / §5.8 · 验收 2·5·6
+      </p>
+
+      <!-- Frame 1: admin -->
+      <div class="frame">
+        <div class="frame-caption">
+          <h3>① 管理员 admin</h3>
+          <span class="badge warning-bg">超级管理员 is_superuser</span>
+          <span class="scope">全部 51 条权限 · 超管绕过校验(§5.2)</span>
+        </div>
+        <div class="mini">
+          <aside class="sidebar">
+            <nav class="sidebar-nav">
+              <div class="group-title">总览</div>
+              <a href="#">工作台</a>
+              <div class="group-title">业务管理</div>
+              <a class="active">Agent 管理</a>
+              <a>模型管理</a><a>Prompt 管理</a><a>知识库</a><a>工具管理</a><a>对话日志</a><a>数据统计</a>
+              <div class="group-title">系统管理</div>
+              <a>用户管理</a><a>角色管理</a><a>权限管理</a><a>API 密钥</a><a>审计日志</a><a>告警规则</a><a>系统配置</a>
+            </nav>
+            <div class="sidebar-user"><div class="avatar">管</div><div class="meta"><div class="name">admin</div><div class="email">管理员</div></div></div>
+          </aside>
+          <section class="main">
+            <div class="header"><nav class="path"><a>首页</a><a>Agent 管理</a></nav></div>
+            <div class="content">
+              <div class="toolbar"><input class="search" placeholder="搜索 Agent…"><button class="btn-primary">＋ 新建 Agent</button></div>
+              <table>
+                <thead><tr><th>Agent</th><th>版本</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody>
+                  <tr><td>智能客服 Agent</td><td>v2.1</td><td><span class="badge success-bg">已发布</span></td><td class="row-actions"><a>编辑</a><a>发布</a><a class="danger">删除</a></td></tr>
+                  <tr><td>邮件处理 Agent</td><td>v1.4</td><td><span class="badge default-bg">草稿</span></td><td class="row-actions"><a>编辑</a><a>发布</a><a class="danger">删除</a></td></tr>
+                  <tr><td>数据分析 Agent</td><td>v3.0</td><td><span class="badge success-bg">已发布</span></td><td class="row-actions"><a>编辑</a><a>发布</a><a class="danger">删除</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <div class="verdicts">
+          <span class="verdict ok">菜单全量可见 ✓</span>
+          <span class="verdict ok">新建 ✓ agent:create</span>
+          <span class="verdict ok">编辑 ✓ agent:update</span>
+          <span class="verdict ok">发布 ✓ agent:publish</span>
+          <span class="verdict ok">删除 ✓ agent:delete</span>
+        </div>
+      </div>
+
+      <!-- Frame 2: operator -->
+      <div class="frame">
+        <div class="frame-caption">
+          <h3>② 运营人员 operator</h3>
+          <span class="badge accent-bg">20 条权限</span>
+          <span class="scope">业务 read/create/update + conversation/analytics · 无 delete / publish / 系统管理</span>
+        </div>
+        <div class="mini">
+          <aside class="sidebar">
+            <nav class="sidebar-nav">
+              <div class="group-title">总览</div>
+              <a href="#">工作台</a>
+              <div class="group-title">业务管理</div>
+              <a class="active">Agent 管理</a>
+              <a>模型管理</a><a>Prompt 管理</a><a>知识库</a><a>工具管理</a><a>对话日志</a><a>数据统计</a>
+              <!-- 系统管理组:无权限 → 分组标题与子项全部不渲染 -->
+            </nav>
+            <div class="sidebar-user"><div class="avatar" style="background:#FEF3C7;color:#92400E">运</div><div class="meta"><div class="name">operator</div><div class="email">运营人员</div></div></div>
+          </aside>
+          <section class="main">
+            <div class="header"><nav class="path"><a>首页</a><a>Agent 管理</a></nav></div>
+            <div class="content">
+              <div class="toolbar"><input class="search" placeholder="搜索 Agent…"><button class="btn-primary">＋ 新建 Agent</button></div>
+              <table>
+                <thead><tr><th>Agent</th><th>版本</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody>
+                  <tr><td>智能客服 Agent</td><td>v2.1</td><td><span class="badge success-bg">已发布</span></td><td class="row-actions"><a>编辑</a><span class="muted-hint">发布 ✗ 删除 ✗ 不渲染</span></td></tr>
+                  <tr><td>邮件处理 Agent</td><td>v1.4</td><td><span class="badge default-bg">草稿</span></td><td class="row-actions"><a>编辑</a><span class="muted-hint">发布 ✗ 删除 ✗ 不渲染</span></td></tr>
+                  <tr><td>数据分析 Agent</td><td>v3.0</td><td><span class="badge success-bg">已发布</span></td><td class="row-actions"><a>编辑</a><span class="muted-hint">发布 ✗ 删除 ✗ 不渲染</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <div class="verdicts">
+          <span class="verdict no">系统管理整组 ✗ 不渲染</span>
+          <span class="verdict ok">新建 ✓ agent:create</span>
+          <span class="verdict ok">编辑 ✓ agent:update</span>
+          <span class="verdict no">发布 ✗ 无 agent:publish</span>
+          <span class="verdict no">删除 ✗ 无 agent:delete</span>
+        </div>
+      </div>
+
+      <!-- Frame 3: viewer -->
+      <div class="frame">
+        <div class="frame-caption">
+          <h3>③ 只读访客 viewer</h3>
+          <span class="badge default-bg">8 条权限</span>
+          <span class="scope">业务模块 read 8 条 · 无任何写操作权限</span>
+        </div>
+        <div class="mini">
+          <aside class="sidebar">
+            <nav class="sidebar-nav">
+              <div class="group-title">总览</div>
+              <a href="#">工作台</a>
+              <div class="group-title">业务管理</div>
+              <a class="active">Agent 管理</a>
+              <a>模型管理</a><a>Prompt 管理</a><a>知识库</a><a>工具管理</a><a>对话日志</a><a>数据统计</a>
+              <!-- 系统管理组:同样不渲染 -->
+            </nav>
+            <div class="sidebar-user"><div class="avatar" style="background:#E2E8F0;color:#475569">读</div><div class="meta"><div class="name">viewer</div><div class="email">只读访客</div></div></div>
+          </aside>
+          <section class="main">
+            <div class="header"><nav class="path"><a>首页</a><a>Agent 管理</a></nav></div>
+            <div class="content">
+              <div class="toolbar"><input class="search" placeholder="搜索 Agent…"><span class="muted-hint">新建按钮 ✗ 不渲染(agent:create 缺失)</span></div>
+              <table>
+                <thead><tr><th>Agent</th><th>版本</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody>
+                  <tr><td>智能客服 Agent</td><td>v2.1</td><td><span class="badge success-bg">已发布</span></td><td class="row-actions"><a>查看</a></td></tr>
+                  <tr><td>邮件处理 Agent</td><td>v1.4</td><td><span class="badge default-bg">草稿</span></td><td class="row-actions"><a>查看</a></td></tr>
+                  <tr><td>数据分析 Agent</td><td>v3.0</td><td><span class="badge success-bg">已发布</span></td><td class="row-actions"><a>查看</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <div class="verdicts">
+          <span class="verdict no">系统管理整组 ✗ 不渲染</span>
+          <span class="verdict no">新建 ✗</span>
+          <span class="verdict no">编辑 ✗</span>
+          <span class="verdict no">发布 ✗</span>
+          <span class="verdict no">删除 ✗</span>
+          <span class="verdict ok">仅「查看」✓ agent:read</span>
+        </div>
+      </div>
+
+      <div class="proto-note">
+        <strong>PRD 挂接标注(V2.1 §5.7 / §5.8 / 反目标):</strong>
+        三帧共用同一份演示数据,差异全部来自权限判定 —— 菜单整项<strong>不渲染</strong>(非置灰)、按钮<strong>隐藏</strong>(非禁用);
+        后端对同一请求分别返回 200 / 403(§5.10),前端显隐只是镜像,真正拦截在接口层。
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -25,11 +25,14 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useState } from 'react'
+import { usePermissions } from '@/contexts/PermissionContext'
+import { requiredPermissionFor } from '@/config/routePermissions'
 
 export default function DashboardLayout() {
   const location = useLocation()
   const navigate = useNavigate()
   const [systemMenuOpen, setSystemMenuOpen] = useState(false)
+  const { permissions } = usePermissions()
 
   const menuItems = [
     { path: '/', icon: LayoutDashboard, label: '工作台' },
@@ -52,19 +55,27 @@ export default function DashboardLayout() {
     { path: '/system/settings', label: '系统配置' },
   ]
 
+  // 菜单可见性由路由权限映射单一来源推导（无权限 → 整项不渲染）
+  const canSee = (path: string) => {
+    const code = requiredPermissionFor(path)
+    return !code || permissions.has(code)
+  }
+  const visibleMenuItems = menuItems.filter((item) => canSee(item.path))
+  const visibleSystemMenuItems = systemMenuItems.filter((item) => canSee(item.path))
+
   const isSystemPath = location.pathname.startsWith('/system')
 
-  // 生成面包屑
+  // 生成面包屑（只在过滤后的菜单上查找，避免出现不可达项）
   const getBreadcrumbs = () => {
     const paths = location.pathname.split('/').filter(Boolean)
     const breadcrumbs = [{ label: '首页', path: '/' }]
-    
+
     let currentPath = ''
     paths.forEach((path, index) => {
       currentPath += `/${path}`
-      const menuItem = menuItems.find(item => item.path === currentPath)
-      const systemItem = systemMenuItems.find(item => item.path === currentPath)
-      
+      const menuItem = visibleMenuItems.find(item => item.path === currentPath)
+      const systemItem = visibleSystemMenuItems.find(item => item.path === currentPath)
+
       if (menuItem) {
         breadcrumbs.push({ label: menuItem.label, path: currentPath })
       } else if (systemItem) {
@@ -77,7 +88,7 @@ export default function DashboardLayout() {
         breadcrumbs.push({ label: path, path: currentPath })
       }
     })
-    
+
     return breadcrumbs
   }
 
@@ -104,7 +115,7 @@ export default function DashboardLayout() {
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           <div className="text-xs font-semibold text-gray-400 px-3 mb-2">平台功能</div>
           
-          {menuItems.map((item) => {
+          {visibleMenuItems.map((item) => {
             const Icon = item.icon
             const isActive = location.pathname === item.path || 
               (item.path !== '/' && location.pathname.startsWith(item.path))
@@ -129,7 +140,8 @@ export default function DashboardLayout() {
             )
           })}
           
-          {/* System Menu with Submenu */}
+          {/* System Menu with Submenu —— 子项全部无权限时分组标题整块不渲染（PRD §5.7） */}
+          {visibleSystemMenuItems.length > 0 && (
           <div className="pt-4">
             <div className="text-xs font-semibold text-gray-400 px-3 mb-2">系统设置</div>
             <div>
@@ -157,7 +169,7 @@ export default function DashboardLayout() {
               
               {systemMenuOpen && (
                 <div className="mt-1 ml-8 space-y-1">
-                  {systemMenuItems.map((item) => {
+                  {visibleSystemMenuItems.map((item) => {
                     const isActive = location.pathname === item.path
                     return (
                       <Link key={item.path} to={item.path}>
@@ -179,6 +191,7 @@ export default function DashboardLayout() {
               )}
             </div>
           </div>
+          )}
         </nav>
 
         {/* User Area at Bottom */}

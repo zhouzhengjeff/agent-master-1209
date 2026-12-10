@@ -1,0 +1,170 @@
+- generic [ref=f19e2]:
+  - complementary [ref=f19e3]:
+    - generic [ref=f19e4]: 辰光 Agent
+    - navigation [ref=f19e9]:
+      - generic [ref=f19e10]: 工作台
+      - link "工作台" [ref=f19e11] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - generic [ref=f19e15]: Agent 管理
+      - link "Agent 管理" [ref=f19e16] [cursor=pointer]:
+        - /url: v2_agents.html
+      - generic [ref=f19e20]: 模型管理
+      - link "模型管理" [ref=f19e21] [cursor=pointer]:
+        - /url: v3_models.html
+      - generic [ref=f19e25]: Prompt 管理
+      - link "Prompt 管理" [ref=f19e26] [cursor=pointer]:
+        - /url: v4_prompts.html
+      - generic [ref=f19e30]: 知识库
+      - link "知识库管理" [ref=f19e31] [cursor=pointer]:
+        - /url: v5_kb.html
+      - generic [ref=f19e35]: 工具管理
+      - link "工具管理" [ref=f19e36] [cursor=pointer]:
+        - /url: v6_tools.html
+      - generic [ref=f19e40]: 对话日志
+      - link "对话日志" [ref=f19e41] [cursor=pointer]:
+        - /url: v7_conversations.html
+      - generic [ref=f19e45]: 数据统计
+      - link "数据统计" [ref=f19e46] [cursor=pointer]:
+        - /url: v8_analytics.html
+      - generic [ref=f19e50]: 系统管理
+      - link "系统管理" [ref=f19e51] [cursor=pointer]:
+        - /url: v9_system.html
+    - generic [ref=f19e55]:
+      - generic [ref=f19e56]: 管
+      - generic [ref=f19e57]:
+        - generic [ref=f19e58]: 管理员
+        - generic [ref=f19e59]: admin@example.com
+  - generic [ref=f19e60]:
+    - navigation "breadcrumb" [ref=f19e62]:
+      - link "首页/" [ref=f19e63] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - link "数据统计" [ref=f19e64] [cursor=pointer]:
+        - /url: "#"
+    - main [ref=f19e65]:
+      - generic [ref=f19e66]:
+        - heading "数据统计" [level=1] [ref=f19e67]
+        - paragraph [ref=f19e68]: 查看系统调用量和Token消耗
+        - group "统计周期" [ref=f19e69]:
+          - button "今天" [ref=f19e70] [cursor=pointer]
+          - button "最近7天" [ref=f19e71] [cursor=pointer]
+          - button "最近30天" [ref=f19e72] [cursor=pointer]
+          - button "自定义" [ref=f19e73] [cursor=pointer]
+        - generic [ref=f19e74]:
+          - generic [ref=f19e75]:
+            - generic [ref=f19e76]: 总调用量
+            - generic [ref=f19e77]: 156,789
+            - generic [ref=f19e78]: ↑ 12.5%
+          - generic [ref=f19e79]:
+            - generic [ref=f19e80]: 总Token消耗
+            - generic [ref=f19e81]: 45.6M
+            - generic [ref=f19e82]: ↑ 8.3%
+          - generic [ref=f19e83]:
+            - generic [ref=f19e84]: 总费用
+            - generic [ref=f19e85]: ¥12,345
+            - generic [ref=f19e86]: ↑ 5.2%
+          - generic [ref=f19e87]:
+            - generic [ref=f19e88]: 平均延迟
+            - generic [ref=f19e89]: 2.3s
+            - generic [ref=f19e90]: ↓ 0.3s
+        - generic [ref=f19e91]:
+          - heading "按Agent统计" [level=2] [ref=f19e92]
+          - table [ref=f19e93]:
+            - rowgroup [ref=f19e94]:
+              - row [ref=f19e95]:
+                - columnheader "Agent" [ref=f19e96]
+                - columnheader "调用量" [ref=f19e97]
+                - columnheader "Token消耗" [ref=f19e98]
+                - columnheader "费用" [ref=f19e99]
+                - columnheader "成功率" [ref=f19e100]
+                - columnheader "平均延迟" [ref=f19e101]
+            - rowgroup [ref=f19e102]:
+              - row [ref=f19e103]:
+                - cell "智能客服Agent" [ref=f19e104]
+                - cell "45,678" [ref=f19e105]
+                - cell "12.3M" [ref=f19e106]
+                - cell "¥3,456" [ref=f19e107]
+                - cell "98.5%" [ref=f19e108]
+                - cell "1.2s" [ref=f19e109]
+              - row [ref=f19e110]:
+                - cell "代码审查Agent" [ref=f19e111]
+                - cell "34,567" [ref=f19e112]
+                - cell "8.9M" [ref=f19e113]
+                - cell "¥2,345" [ref=f19e114]
+                - cell "97.1%" [ref=f19e115]
+                - cell "2.1s" [ref=f19e116]
+              - row [ref=f19e117]:
+                - cell "数据分析Agent" [ref=f19e118]
+                - cell "23,456" [ref=f19e119]
+                - cell "6.7M" [ref=f19e120]
+                - cell "¥1,890" [ref=f19e121]
+                - cell "95.2%" [ref=f19e122]
+                - cell "3.5s" [ref=f19e123]
+              - row [ref=f19e124]:
+                - cell "翻译助手Agent" [ref=f19e125]
+                - cell "18,234" [ref=f19e126]
+                - cell "4.5M" [ref=f19e127]
+                - cell "¥1,234" [ref=f19e128]
+                - cell "99.1%" [ref=f19e129]
+                - cell "0.8s" [ref=f19e130]
+              - row [ref=f19e131]:
+                - cell "内容生成Agent" [ref=f19e132]
+                - cell "15,678" [ref=f19e133]
+                - cell "5.2M" [ref=f19e134]
+                - cell "¥1,567" [ref=f19e135]
+                - cell "92.8%" [ref=f19e136]
+                - cell "4.2s" [ref=f19e137]
+              - row [ref=f19e138]:
+                - cell "工单处理Agent" [ref=f19e139]
+                - cell "12,345" [ref=f19e140]
+                - cell "3.1M" [ref=f19e141]
+                - cell "¥890" [ref=f19e142]
+                - cell "96.3%" [ref=f19e143]
+                - cell "1.8s" [ref=f19e144]
+              - row [ref=f19e145]:
+                - cell "会议纪要Agent" [ref=f19e146]
+                - cell "6,831" [ref=f19e147]
+                - cell "1.9M" [ref=f19e148]
+                - cell "¥963" [ref=f19e149]
+                - cell "94.7%" [ref=f19e150]
+                - cell "2.5s" [ref=f19e151]
+        - generic [ref=f19e152]:
+          - heading "按模型统计" [level=2] [ref=f19e153]
+          - table [ref=f19e154]:
+            - rowgroup [ref=f19e155]:
+              - row [ref=f19e156]:
+                - columnheader "模型" [ref=f19e157]
+                - columnheader "调用量" [ref=f19e158]
+                - columnheader "输入Token" [ref=f19e159]
+                - columnheader "输出Token" [ref=f19e160]
+                - columnheader "费用" [ref=f19e161]
+            - rowgroup [ref=f19e162]:
+              - row [ref=f19e163]:
+                - cell "GPT-4o" [ref=f19e164]
+                - cell "67,890" [ref=f19e165]
+                - cell "12.3M" [ref=f19e166]
+                - cell "4.5M" [ref=f19e167]
+                - cell "¥5,234" [ref=f19e168]
+              - row [ref=f19e169]:
+                - cell "GPT-3.5-turbo" [ref=f19e170]
+                - cell "45,678" [ref=f19e171]
+                - cell "8.9M" [ref=f19e172]
+                - cell "3.2M" [ref=f19e173]
+                - cell "¥1,890" [ref=f19e174]
+              - row [ref=f19e175]:
+                - cell "Claude-3.5-Sonnet" [ref=f19e176]
+                - cell "23,456" [ref=f19e177]
+                - cell "4.5M" [ref=f19e178]
+                - cell "1.8M" [ref=f19e179]
+                - cell "¥2,890" [ref=f19e180]
+              - row [ref=f19e181]:
+                - cell "Qwen-72B-Chat" [ref=f19e182]
+                - cell "12,345" [ref=f19e183]
+                - cell "2.3M" [ref=f19e184]
+                - cell "0.9M" [ref=f19e185]
+                - cell "¥1,234" [ref=f19e186]
+              - row [ref=f19e187]:
+                - cell "Llama-3-70B" [ref=f19e188]
+                - cell "7,420" [ref=f19e189]
+                - cell "1.2M" [ref=f19e190]
+                - cell "0.5M" [ref=f19e191]
+                - cell "免费" [ref=f19e192]

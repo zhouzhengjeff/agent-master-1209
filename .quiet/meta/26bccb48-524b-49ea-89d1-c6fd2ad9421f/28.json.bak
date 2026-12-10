@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "items": {
+    "93e2bddb-0b9e-5951-9d55-e729b620dfa9": {
+      "created": [
+        1796798882,
+        1796798883454
+      ],
+      "modified": [
+        1796798882,
+        1796798883454
+      ],
+      "path": [
+        "docs/design/plans/frontend-menu-guard-plan.md",
+        1796798883454
+      ]
+    }
+  }
+}

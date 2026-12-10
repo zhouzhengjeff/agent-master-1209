@@ -1,0 +1,250 @@
+- generic [ref=f17e2]:
+  - complementary [ref=f17e3]:
+    - generic [ref=f17e4]: 辰光 Agent
+    - navigation [ref=f17e9]:
+      - generic [ref=f17e10]: 工作台
+      - link "工作台" [ref=f17e11] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - generic [ref=f17e15]: Agent 管理
+      - link "Agent 管理" [ref=f17e16] [cursor=pointer]:
+        - /url: v2_agents.html
+      - generic [ref=f17e20]: 模型管理
+      - link "模型管理" [ref=f17e21] [cursor=pointer]:
+        - /url: v3_models.html
+      - generic [ref=f17e25]: Prompt 管理
+      - link "Prompt 管理" [ref=f17e26] [cursor=pointer]:
+        - /url: v4_prompts.html
+      - generic [ref=f17e30]: 知识库
+      - link "知识库管理" [ref=f17e31] [cursor=pointer]:
+        - /url: v5_kb.html
+      - generic [ref=f17e35]: 工具管理
+      - link "工具管理" [ref=f17e36] [cursor=pointer]:
+        - /url: v6_tools.html
+      - generic [ref=f17e40]: 对话日志
+      - link "对话日志" [ref=f17e41] [cursor=pointer]:
+        - /url: v7_conversations.html
+      - generic [ref=f17e45]: 数据统计
+      - link "数据统计" [ref=f17e46] [cursor=pointer]:
+        - /url: v8_analytics.html
+      - generic [ref=f17e50]: 系统管理
+      - link "系统管理" [ref=f17e51] [cursor=pointer]:
+        - /url: v9_system.html
+    - generic [ref=f17e55]:
+      - generic [ref=f17e56]: 管
+      - generic [ref=f17e57]:
+        - generic [ref=f17e58]: 管理员
+        - generic [ref=f17e59]: admin@example.com
+  - generic [ref=f17e60]:
+    - navigation "breadcrumb" [ref=f17e62]:
+      - link "首页/" [ref=f17e63] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - link "工具管理" [ref=f17e64] [cursor=pointer]:
+        - /url: "#"
+    - main [ref=f17e65]:
+      - generic [ref=f17e66]:
+        - heading "工具管理" [level=1] [ref=f17e67]
+        - paragraph [ref=f17e68]: 管理Agent可用的工具和函数
+        - generic [ref=f17e69]:
+          - generic [ref=f17e70]:
+            - generic [ref=f17e71]: 工具总数
+            - generic [ref=f17e72]: "12"
+            - generic [ref=f17e73]: 全部已注册工具
+          - generic [ref=f17e74]:
+            - generic [ref=f17e75]: 已启用
+            - generic [ref=f17e76]: "10"
+            - generic [ref=f17e77]: 占比 75%
+          - generic [ref=f17e78]:
+            - generic [ref=f17e79]: 总调用量(7天)
+            - generic [ref=f17e80]: 36,587
+            - generic [ref=f17e81]: 较上周 +12.5%
+          - generic [ref=f17e82]:
+            - generic [ref=f17e83]: 平均成功率
+            - generic [ref=f17e84]: 95.4%
+            - generic [ref=f17e85]: 较上周 +1.2%
+        - generic [ref=f17e86]:
+          - heading "工具列表" [level=2] [ref=f17e87]
+          - generic [ref=f17e88]:
+            - generic [ref=f17e89]:
+              - textbox "搜索工具名称、类型..." [ref=f17e90]
+              - combobox [ref=f17e91] [cursor=pointer]:
+                - option "全部类型" [selected]
+                - option "内置工具"
+                - option "HTTP API"
+                - option "自定义函数"
+              - combobox [ref=f17e92] [cursor=pointer]:
+                - option "全部状态" [selected]
+                - option "启用"
+                - option "禁用"
+                - option "错误"
+            - button "注册工具" [ref=f17e93] [cursor=pointer]
+          - table [ref=f17e95]:
+            - rowgroup [ref=f17e96]:
+              - row [ref=f17e97]:
+                - columnheader "名称" [ref=f17e98]
+                - columnheader "类型" [ref=f17e99]
+                - columnheader "状态" [ref=f17e100]
+                - columnheader "调用量(7天)" [ref=f17e101]
+                - columnheader "成功率" [ref=f17e102]
+                - columnheader "平均延迟" [ref=f17e103]
+                - columnheader "关联Agent数" [ref=f17e104]
+                - columnheader "操作" [ref=f17e105]
+            - rowgroup [ref=f17e106]:
+              - row [ref=f17e107]:
+                - cell "网页搜索 搜索互联网获取最新信息" [ref=f17e108]:
+                  - generic [ref=f17e109]: 网页搜索
+                  - generic [ref=f17e110]: 搜索互联网获取最新信息
+                - cell "内置工具" [ref=f17e111]
+                - cell "启用" [ref=f17e113]
+                - cell "8,234" [ref=f17e115]
+                - cell "98.2%" [ref=f17e116]
+                - cell "230ms" [ref=f17e117]
+                - cell "8" [ref=f17e118]
+                - cell [ref=f17e119]:
+                  - button "🔍" [ref=f17e120] [cursor=pointer]
+                  - button "✏" [ref=f17e121] [cursor=pointer]
+                  - button "⏸" [ref=f17e122] [cursor=pointer]
+                  - button "🗑" [ref=f17e123] [cursor=pointer]
+              - row [ref=f17e124]:
+                - cell "代码执行 执行Python/JS代码片段" [ref=f17e125]:
+                  - generic [ref=f17e126]: 代码执行
+                  - generic [ref=f17e127]: 执行Python/JS代码片段
+                - cell "内置工具" [ref=f17e128]
+                - cell "启用" [ref=f17e130]
+                - cell "5,678" [ref=f17e132]
+                - cell "95.1%" [ref=f17e133]
+                - cell "850ms" [ref=f17e134]
+                - cell "12" [ref=f17e135]
+                - cell [ref=f17e136]:
+                  - button "🔍" [ref=f17e137] [cursor=pointer]
+                  - button "✏" [ref=f17e138] [cursor=pointer]
+                  - button "⏸" [ref=f17e139] [cursor=pointer]
+                  - button "🗑" [ref=f17e140] [cursor=pointer]
+              - row [ref=f17e141]:
+                - cell "图片生成 调用DALL-E生成图片" [ref=f17e142]:
+                  - generic [ref=f17e143]: 图片生成
+                  - generic [ref=f17e144]: 调用DALL-E生成图片
+                - cell "内置工具" [ref=f17e145]
+                - cell "启用" [ref=f17e147]
+                - cell "3,456" [ref=f17e149]
+                - cell "97.5%" [ref=f17e150]
+                - cell "3200ms" [ref=f17e151]
+                - cell "6" [ref=f17e152]
+                - cell [ref=f17e153]:
+                  - button "🔍" [ref=f17e154] [cursor=pointer]
+                  - button "✏" [ref=f17e155] [cursor=pointer]
+                  - button "⏸" [ref=f17e156] [cursor=pointer]
+                  - button "🗑" [ref=f17e157] [cursor=pointer]
+              - row [ref=f17e158]:
+                - cell "文件读取 读取上传的文件内容" [ref=f17e159]:
+                  - generic [ref=f17e160]: 文件读取
+                  - generic [ref=f17e161]: 读取上传的文件内容
+                - cell "内置工具" [ref=f17e162]
+                - cell "启用" [ref=f17e164]
+                - cell "2,345" [ref=f17e166]
+                - cell "99%" [ref=f17e167]
+                - cell "50ms" [ref=f17e168]
+                - cell "10" [ref=f17e169]
+                - cell [ref=f17e170]:
+                  - button "🔍" [ref=f17e171] [cursor=pointer]
+                  - button "✏" [ref=f17e172] [cursor=pointer]
+                  - button "⏸" [ref=f17e173] [cursor=pointer]
+                  - button "🗑" [ref=f17e174] [cursor=pointer]
+              - row [ref=f17e175]:
+                - cell "天气查询 查询城市天气信息" [ref=f17e176]:
+                  - generic [ref=f17e177]: 天气查询
+                  - generic [ref=f17e178]: 查询城市天气信息
+                - cell "HTTP API" [ref=f17e179]
+                - cell "启用" [ref=f17e181]
+                - cell "3,456" [ref=f17e183]
+                - cell "99.5%" [ref=f17e184]
+                - cell "120ms" [ref=f17e185]
+                - cell "5" [ref=f17e186]
+                - cell [ref=f17e187]:
+                  - button "🔍" [ref=f17e188] [cursor=pointer]
+                  - button "✏" [ref=f17e189] [cursor=pointer]
+                  - button "⏸" [ref=f17e190] [cursor=pointer]
+                  - button "🗑" [ref=f17e191] [cursor=pointer]
+              - row [ref=f17e192]:
+                - cell "汇率转换 实时汇率查询和转换" [ref=f17e193]:
+                  - generic [ref=f17e194]: 汇率转换
+                  - generic [ref=f17e195]: 实时汇率查询和转换
+                - cell "HTTP API" [ref=f17e196]
+                - cell "启用" [ref=f17e198]
+                - cell "1,890" [ref=f17e200]
+                - cell "98.7%" [ref=f17e201]
+                - cell "95ms" [ref=f17e202]
+                - cell "3" [ref=f17e203]
+                - cell [ref=f17e204]:
+                  - button "🔍" [ref=f17e205] [cursor=pointer]
+                  - button "✏" [ref=f17e206] [cursor=pointer]
+                  - button "⏸" [ref=f17e207] [cursor=pointer]
+                  - button "🗑" [ref=f17e208] [cursor=pointer]
+              - row [ref=f17e209]:
+                - cell "数据库查询 查询业务数据库" [ref=f17e210]:
+                  - generic [ref=f17e211]: 数据库查询
+                  - generic [ref=f17e212]: 查询业务数据库
+                - cell "自定义函数" [ref=f17e213]
+                - cell "启用" [ref=f17e215]
+                - cell "2,345" [ref=f17e217]
+                - cell "94.3%" [ref=f17e218]
+                - cell "450ms" [ref=f17e219]
+                - cell "7" [ref=f17e220]
+                - cell [ref=f17e221]:
+                  - button "🔍" [ref=f17e222] [cursor=pointer]
+                  - button "✏" [ref=f17e223] [cursor=pointer]
+                  - button "⏸" [ref=f17e224] [cursor=pointer]
+                  - button "🗑" [ref=f17e225] [cursor=pointer]
+              - row [ref=f17e226]:
+                - cell "邮件发送 发送邮件通知" [ref=f17e227]:
+                  - generic [ref=f17e228]: 邮件发送
+                  - generic [ref=f17e229]: 发送邮件通知
+                - cell "HTTP API" [ref=f17e230]
+                - cell "启用" [ref=f17e232]
+                - cell "1,234" [ref=f17e234]
+                - cell "96.8%" [ref=f17e235]
+                - cell "680ms" [ref=f17e236]
+                - cell "4" [ref=f17e237]
+                - cell [ref=f17e238]:
+                  - button "🔍" [ref=f17e239] [cursor=pointer]
+                  - button "✏" [ref=f17e240] [cursor=pointer]
+                  - button "⏸" [ref=f17e241] [cursor=pointer]
+                  - button "🗑" [ref=f17e242] [cursor=pointer]
+              - row [ref=f17e243]:
+                - cell "日程管理 管理日程和提醒" [ref=f17e244]:
+                  - generic [ref=f17e245]: 日程管理
+                  - generic [ref=f17e246]: 管理日程和提醒
+                - cell "HTTP API" [ref=f17e247]
+                - cell "禁用" [ref=f17e249]
+                - cell "987" [ref=f17e251]
+                - cell "93.5%" [ref=f17e252]
+                - cell "340ms" [ref=f17e253]
+                - cell "2" [ref=f17e254]
+                - cell [ref=f17e255]:
+                  - button "🔍" [ref=f17e256] [cursor=pointer]
+                  - button "✏" [ref=f17e257] [cursor=pointer]
+                  - button "▶" [ref=f17e258] [cursor=pointer]
+                  - button "🗑" [ref=f17e259] [cursor=pointer]
+              - row [ref=f17e260]:
+                - cell "知识图谱 查询知识图谱实体关系" [ref=f17e261]:
+                  - generic [ref=f17e262]: 知识图谱
+                  - generic [ref=f17e263]: 查询知识图谱实体关系
+                - cell "自定义函数" [ref=f17e264]
+                - cell "启用" [ref=f17e266]
+                - cell "876" [ref=f17e268]
+                - cell "91.2%" [ref=f17e269]
+                - cell "1200ms" [ref=f17e270]
+                - cell "3" [ref=f17e271]
+                - cell [ref=f17e272]:
+                  - button "🔍" [ref=f17e273] [cursor=pointer]
+                  - button "✏" [ref=f17e274] [cursor=pointer]
+                  - button "⏸" [ref=f17e275] [cursor=pointer]
+                  - button "🗑" [ref=f17e276] [cursor=pointer]
+          - generic [ref=f17e277]:
+            - generic [ref=f17e279]:
+              - text: 共
+              - strong [ref=f17e280]: "12"
+              - text: 条
+            - generic [ref=f17e281]:
+              - generic [ref=f17e282]: 1 / 2
+              - button "<" [disabled] [ref=f17e283]
+              - button ">" [ref=f17e284] [cursor=pointer]

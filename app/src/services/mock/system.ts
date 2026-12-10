@@ -1,6 +1,40 @@
-import type { PaginatedResponse } from '../types/common';
+import type { PageResult } from '../api/system';
 import type { User, Role, ApiKey, AuditLog, SystemAlert, SystemSettings } from '../types/system';
-import { mockUsers, mockRoles, mockApiKeys, mockAuditLogs, mockSystemAlerts, mockSystemSettings, mockPermissions } from './data/system';
+import { mockUsers, mockRoles, mockApiKeys, mockAuditLogs, mockSystemAlerts, mockSystemSettings, mockPermissions, type MockPermission } from './data/system';
+
+/** 创建/更新用户时的输入（Mock 模式） */
+export interface MockUserInput {
+  username?: string;
+  email?: string;
+  name?: string;
+  avatar?: string;
+  roleId?: string;
+  roleName?: string;
+  status?: User['status'];
+}
+
+/** 创建/更新角色时的输入（Mock 模式，兼容页面的 code + name 表单） */
+export interface MockRoleInput {
+  name?: string;
+  displayName?: string;
+  description?: string;
+  permissions?: Role['permissions'];
+}
+
+/** 创建 API 密钥时的输入（Mock 模式） */
+export interface MockApiKeyInput {
+  name?: string;
+  permissions?: ApiKey['permissions'];
+  rateLimit?: number;
+  expiresAt?: string | null;
+}
+
+/** 创建/更新权限时的输入（Mock 模式） */
+export interface MockPermissionInput {
+  code?: string;
+  name?: string;
+  description?: string;
+}
 
 export const mockSystemService = {
   // 用户管理
@@ -10,7 +44,7 @@ export const mockSystemService = {
     search?: string;
     role?: string;
     status?: string;
-  }): Promise<PaginatedResponse<User>> {
+  }): Promise<PageResult<User>> {
     let filtered = [...mockUsers];
 
     if (params?.search) {
@@ -24,7 +58,7 @@ export const mockSystemService = {
     }
 
     if (params?.role) {
-      filtered = filtered.filter((u) => u.role === params.role);
+      filtered = filtered.filter((u) => u.roleName === params.role || u.roleId === params.role);
     }
 
     if (params?.status) {
@@ -32,16 +66,10 @@ export const mockSystemService = {
     }
 
     const page = params?.page || 1;
-    const pageSize = params?.pageSize || 10;
-    const start = (page - 1) * pageSize;
-    const end = start + pageSize;
+    const page_size = params?.pageSize || 10;
+    const start = (page - 1) * page_size;
 
-    return {
-      data: filtered.slice(start, end),
-      total: filtered.length,
-      page,
-      pageSize,
-    };
+    return { items: filtered.slice(start, start + page_size), total: filtered.length, page, page_size };
   },
 
   async getUser(id: string): Promise<User> {
@@ -50,27 +78,29 @@ export const mockSystemService = {
     return user;
   },
 
-  async createUser(data: Partial<User>): Promise<User> {
+  async createUser(data: MockUserInput): Promise<User> {
     const newUser: User = {
       id: `user-${Date.now()}`,
       username: data.username || '',
       email: data.email || '',
       name: data.name || '',
       avatar: data.avatar || '',
-      role: data.role || 'viewer',
-      status: 'active',
-      department: data.department || '',
+      roleId: data.roleId || '',
+      roleName: data.roleName || '',
+      status: data.status || 'active',
+      lastLoginAt: new Date().toISOString(),
       createdAt: new Date().toISOString(),
     };
     return newUser;
   },
 
-  async updateUser(id: string, data: Partial<User>): Promise<User> {
+  async updateUser(id: string, data: MockUserInput): Promise<User> {
     const user = await this.getUser(id);
     return { ...user, ...data };
   },
 
   async deleteUser(id: string): Promise<void> {
+    void id // Mock 模式为内存演示数据，删除仅模拟耗时
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
@@ -79,20 +109,20 @@ export const mockSystemService = {
     return mockRoles;
   },
 
-  async getRolesPaged(params?: { page?: number; pageSize?: number; keyword?: string }): Promise<PaginatedResponse<Role>> {
+  async getRolesPaged(params?: { page?: number; pageSize?: number; keyword?: string }): Promise<PageResult<Role>> {
     let filtered = [...mockRoles];
     if (params?.keyword) {
       const kw = params.keyword.toLowerCase();
       filtered = filtered.filter(r =>
         r.name.toLowerCase().includes(kw) ||
-        (r as unknown as { displayName?: string }).displayName?.toLowerCase().includes(kw) ||
+        r.displayName?.toLowerCase().includes(kw) ||
         r.description?.toLowerCase().includes(kw)
       );
     }
     const page = params?.page || 1;
-    const pageSize = params?.pageSize || 10;
-    const start = (page - 1) * pageSize;
-    return { data: filtered.slice(start, start + pageSize), total: filtered.length, page, pageSize };
+    const page_size = params?.pageSize || 10;
+    const start = (page - 1) * page_size;
+    return { items: filtered.slice(start, start + page_size), total: filtered.length, page, page_size };
   },
 
   async getRole(id: string): Promise<Role> {
@@ -101,26 +131,28 @@ export const mockSystemService = {
     return role;
   },
 
-  async createRole(data: Partial<Role>): Promise<Role> {
+  async createRole(data: MockRoleInput): Promise<Role> {
     const newRole: Role = {
       id: `role-${Date.now()}`,
       name: data.name || '',
-      displayName: data.displayName || '',
+      displayName: data.displayName || data.name || '',
       description: data.description || '',
       permissions: data.permissions || [],
       userCount: 0,
+      isSystem: false,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
     return newRole;
   },
 
-  async updateRole(id: string, data: Partial<Role>): Promise<Role> {
+  async updateRole(id: string, data: MockRoleInput): Promise<Role> {
     const role = await this.getRole(id);
     return { ...role, ...data, updatedAt: new Date().toISOString() };
   },
 
   async deleteRole(id: string): Promise<void> {
+    void id // Mock 模式为内存演示数据，删除仅模拟耗时
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
@@ -129,7 +161,7 @@ export const mockSystemService = {
     page?: number;
     pageSize?: number;
     status?: string;
-  }): Promise<PaginatedResponse<ApiKey>> {
+  }): Promise<PageResult<ApiKey>> {
     let filtered = [...mockApiKeys];
 
     if (params?.status) {
@@ -137,27 +169,23 @@ export const mockSystemService = {
     }
 
     const page = params?.page || 1;
-    const pageSize = params?.pageSize || 10;
-    const start = (page - 1) * pageSize;
-    const end = start + pageSize;
+    const page_size = params?.pageSize || 10;
+    const start = (page - 1) * page_size;
 
-    return {
-      data: filtered.slice(start, end),
-      total: filtered.length,
-      page,
-      pageSize,
-    };
+    return { items: filtered.slice(start, start + page_size), total: filtered.length, page, page_size };
   },
 
-  async createApiKey(data: Partial<ApiKey>): Promise<ApiKey> {
+  async createApiKey(data: MockApiKeyInput): Promise<ApiKey> {
     const newKey: ApiKey = {
       id: `key-${Date.now()}`,
       name: data.name || '',
       key: `sk-${Math.random().toString(36).substring(2, 15)}`,
       status: 'active',
-      permissions: data.permissions || [],
+      permissions: data.permissions || 'readonly',
       rateLimit: data.rateLimit || 100,
       usageCount: 0,
+      lastUsedAt: '',
+      expiresAt: data.expiresAt ?? null,
       createdAt: new Date().toISOString(),
       createdBy: 'current-user',
     };
@@ -165,6 +193,7 @@ export const mockSystemService = {
   },
 
   async deleteApiKey(id: string): Promise<void> {
+    void id // Mock 模式为内存演示数据，删除仅模拟耗时
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
@@ -176,7 +205,7 @@ export const mockSystemService = {
     action?: string;
     startDate?: string;
     endDate?: string;
-  }): Promise<PaginatedResponse<AuditLog>> {
+  }): Promise<PageResult<AuditLog>> {
     let filtered = [...mockAuditLogs];
 
     if (params?.userId) {
@@ -188,16 +217,10 @@ export const mockSystemService = {
     }
 
     const page = params?.page || 1;
-    const pageSize = params?.pageSize || 10;
-    const start = (page - 1) * pageSize;
-    const end = start + pageSize;
+    const page_size = params?.pageSize || 10;
+    const start = (page - 1) * page_size;
 
-    return {
-      data: filtered.slice(start, end),
-      total: filtered.length,
-      page,
-      pageSize,
-    };
+    return { items: filtered.slice(start, start + page_size), total: filtered.length, page, page_size };
   },
 
   // 系统告警
@@ -219,10 +242,12 @@ export const mockSystemService = {
   },
 
   async acknowledgeAlert(id: string): Promise<void> {
+    void id // Mock 模式不落库，仅模拟耗时
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
   async resolveAlert(id: string): Promise<void> {
+    void id // Mock 模式不落库，仅模拟耗时
     await new Promise((resolve) => setTimeout(resolve, 500));
   },
 
@@ -237,11 +262,11 @@ export const mockSystemService = {
   },
 
   // 权限管理
-  async getPermissions(): Promise<{ id: string; code: string; name: string; description: string | null }[]> {
+  async getPermissions(): Promise<MockPermission[]> {
     return mockPermissions;
   },
 
-  async getPermissionsPaged(params?: { page?: number; pageSize?: number; keyword?: string }) {
+  async getPermissionsPaged(params?: { page?: number; pageSize?: number; keyword?: string }): Promise<PageResult<MockPermission>> {
     let filtered = [...mockPermissions];
     if (params?.keyword) {
       const kw = params.keyword.toLowerCase();
@@ -250,24 +275,25 @@ export const mockSystemService = {
       );
     }
     const page = params?.page || 1;
-    const pageSize = params?.pageSize || 10;
-    const start = (page - 1) * pageSize;
-    return { data: filtered.slice(start, start + pageSize), total: filtered.length, page, pageSize };
+    const page_size = params?.pageSize || 10;
+    const start = (page - 1) * page_size;
+    return { items: filtered.slice(start, start + page_size), total: filtered.length, page, page_size };
   },
 
-  async createPermission(data: { code: string; name: string; description?: string }) {
+  async createPermission(data: MockPermissionInput): Promise<MockPermission> {
     await new Promise(r => setTimeout(r, 300));
-    return { id: `perm-${Date.now()}`, code: data.code, name: data.name, description: data.description || null };
+    return { id: mockPermissions.length + 1, code: data.code || '', name: data.name || '', description: data.description ?? null };
   },
 
-  async updatePermission(id: string, data: { name?: string; description?: string }) {
+  async updatePermission(id: string, data: MockPermissionInput): Promise<MockPermission> {
     await new Promise(r => setTimeout(r, 300));
-    const perm = mockPermissions.find(p => p.id === id);
+    const perm = mockPermissions.find(p => String(p.id) === id);
     if (!perm) throw new Error('权限不存在');
-    return { ...perm, ...data };
+    return { ...perm, ...data, description: data.description ?? perm.description };
   },
 
   async deletePermission(id: string): Promise<void> {
+    void id // Mock 模式不落库，仅模拟耗时
     await new Promise(r => setTimeout(r, 300));
   },
 };

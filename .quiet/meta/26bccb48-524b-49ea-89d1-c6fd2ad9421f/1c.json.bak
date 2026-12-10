@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "items": {
+    "7fbed695-e4cd-5ffd-9fac-4a133363e79e": {
+      "created": [
+        1796805467,
+        1796805468992
+      ],
+      "modified": [
+        1796805467,
+        1796805468992
+      ],
+      "path": [
+        "docs/design/ui/stitch/stitch_skill_rbac/",
+        1796805468992
+      ]
+    }
+  }
+}

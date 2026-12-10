@@ -4,9 +4,9 @@ import jwt
 SECRET_KEY = "12af38e3ab85909849bfe0b89f89075d7677438a0f14c0304a46249ae513558d"
 ALGORITHM = "HS256"
 
-# 配置OAuth2 Bearer 模式
+# 配置OAuth2 Bearer 模式 - auto_error=False 允许无 token 请求进入 get_current_user 自行处理
 from fastapi.security import OAuth2PasswordBearer
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
 
 
 # 编码JWT，创建一个令牌。登录成功后，把用户信息传递过来。 生成的令牌以后发给前端。

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent - 工具管理</title>
+<link rel="stylesheet" href="css/shared.css">
+</head>
+<body data-page="tools" data-crumb="首页 / 工具管理">
+
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <section class="main">
+    <header class="header">
+      <nav class="path" id="crumb" aria-label="breadcrumb"></nav>
+    </header>
+
+    <main class="content">
+      <div class="page">
+        <h1>工具管理</h1>
+        <p class="subtitle">管理Agent可用的工具和函数</p>
+
+        <!-- 统计卡片（数值由 js/v6_tools.js 从数据动态计算） -->
+        <div class="stats">
+          <div class="stat">
+            <div class="label">工具总数</div>
+            <div class="value" id="stat-total">--</div>
+            <div class="trend">全部已注册工具</div>
+          </div>
+          <div class="stat">
+            <div class="label">已启用</div>
+            <div class="value" id="stat-enabled">--</div>
+            <div class="trend">占比 75%</div>
+          </div>
+          <div class="stat">
+            <div class="label">总调用量(7天)</div>
+            <div class="value" id="stat-calls">--</div>
+            <div class="trend up">较上周 +12.5%</div>
+          </div>
+          <div class="stat">
+            <div class="label">平均成功率</div>
+            <div class="value" id="stat-success">--</div>
+            <div class="trend up">较上周 +1.2%</div>
+          </div>
+        </div>
+
+        <!-- 工具列表 -->
+        <div class="table-card">
+          <h2>工具列表</h2>
+          <div class="toolbar">
+            <div class="left">
+              <input type="text" id="search" placeholder="搜索工具名称、类型..." style="width:240px">
+              <select id="typeFilter" class="filter">
+                <option value="all">全部类型</option>
+                <option value="builtin">内置工具</option>
+                <option value="http_api">HTTP API</option>
+                <option value="custom_function">自定义函数</option>
+              </select>
+              <select id="statusFilter" class="filter">
+                <option value="all">全部状态</option>
+                <option value="enabled">启用</option>
+                <option value="disabled">禁用</option>
+                <option value="error">错误</option>
+              </select>
+            </div>
+            <button class="btn-primary" id="createToolBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              注册工具
+            </button>
+          </div>
+          <table id="tool-table">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>类型</th>
+                <th>状态</th>
+                <th>调用量(7天)</th>
+                <th>成功率</th>
+                <th>平均延迟</th>
+                <th>关联Agent数</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="pagination">
+            <div class="left"><span>共 <strong id="total-count">0</strong> 条</span></div>
+            <div class="right">
+              <span id="page-info">1 / 1</span>
+              <button id="prev" disabled>&lt;</button>
+              <button id="next" disabled>&gt;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+
+<script src="js/sidebar.js"></script>
+<script src="js/v6_tools.js"></script>
+</body>
+</html>

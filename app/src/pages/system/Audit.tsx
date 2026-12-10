@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Download, Filter } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -36,16 +36,16 @@ export default function SystemAudit() {
   const loadLogs = async () => {
     try {
       setLoading(true);
-      const params: any = { pageSize: 50 };
+      const params: { pageSize?: number; action?: string } = { pageSize: 50 };
       if (action !== 'all') params.action = action;
-      
+
       const response = await systemService.getAuditLogs(params);
-      let filtered = response.data;
+      let filtered = response.items;
       
       if (search) {
         filtered = filtered.filter(
           (log) =>
-            log.userName.toLowerCase().includes(search.toLowerCase()) ||
+            log.username.toLowerCase().includes(search.toLowerCase()) ||
             log.detail.toLowerCase().includes(search.toLowerCase())
         );
       }
@@ -104,8 +104,8 @@ export default function SystemAudit() {
       ['时间', '用户', '操作', '模块', '详情', 'IP地址'].join(','),
       ...logs.map((log) =>
         [
-          log.timestamp,
-          log.userName,
+          log.createdAt,
+          log.username,
           log.action,
           log.module,
           log.detail,
@@ -144,7 +144,7 @@ export default function SystemAudit() {
             <div className="text-2xl font-bold">
               {logs.filter((log) => {
                 const today = new Date().toDateString();
-                return new Date(log.timestamp).toDateString() === today;
+                return new Date(log.createdAt).toDateString() === today;
               }).length}
             </div>
           </CardContent>
@@ -251,12 +251,12 @@ export default function SystemAudit() {
                 logs.map((log) => (
                   <TableRow key={log.id}>
                     <TableCell className="text-sm">
-                      {new Date(log.timestamp).toLocaleString('zh-CN')}
+                      {new Date(log.createdAt).toLocaleString('zh-CN')}
                     </TableCell>
-                    <TableCell className="font-medium">{log.userName}</TableCell>
+                    <TableCell className="font-medium">{log.username}</TableCell>
                     <TableCell>{getActionBadge(log.action)}</TableCell>
                     <TableCell>{getModuleBadge(log.module)}</TableCell>
-                    <TableCell className="text-sm">{log.resourceName || '-'}</TableCell>
+                    <TableCell className="text-sm">{log.targetName || '-'}</TableCell>
                     <TableCell className="text-sm max-w-xs truncate">{log.detail}</TableCell>
                     <TableCell className="text-sm font-mono">{log.ipAddress}</TableCell>
                     <TableCell>

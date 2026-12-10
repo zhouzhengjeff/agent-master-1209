@@ -1,0 +1,162 @@
+- generic [ref=f14e2]:
+  - complementary [ref=f14e3]:
+    - generic [ref=f14e4]: 辰光 Agent
+    - navigation [ref=f14e9]:
+      - generic [ref=f14e10]: 工作台
+      - link "工作台" [ref=f14e11] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - generic [ref=f14e15]: Agent 管理
+      - link "Agent 管理" [ref=f14e16] [cursor=pointer]:
+        - /url: v2_agents.html
+      - generic [ref=f14e20]: 模型管理
+      - link "模型管理" [ref=f14e21] [cursor=pointer]:
+        - /url: v3_models.html
+      - generic [ref=f14e25]: Prompt 管理
+      - link "Prompt 管理" [ref=f14e26] [cursor=pointer]:
+        - /url: v4_prompts.html
+      - generic [ref=f14e30]: 知识库
+      - link "知识库管理" [ref=f14e31] [cursor=pointer]:
+        - /url: v5_kb.html
+      - generic [ref=f14e35]: 工具管理
+      - link "工具管理" [ref=f14e36] [cursor=pointer]:
+        - /url: v6_tools.html
+      - generic [ref=f14e40]: 对话日志
+      - link "对话日志" [ref=f14e41] [cursor=pointer]:
+        - /url: v7_conversations.html
+      - generic [ref=f14e45]: 数据统计
+      - link "数据统计" [ref=f14e46] [cursor=pointer]:
+        - /url: v8_analytics.html
+      - generic [ref=f14e50]: 系统管理
+      - link "系统管理" [ref=f14e51] [cursor=pointer]:
+        - /url: v9_system.html
+    - generic [ref=f14e55]:
+      - generic [ref=f14e56]: 管
+      - generic [ref=f14e57]:
+        - generic [ref=f14e58]: 管理员
+        - generic [ref=f14e59]: admin@example.com
+  - generic [ref=f14e60]:
+    - navigation "breadcrumb" [ref=f14e62]:
+      - link "首页/" [ref=f14e63] [cursor=pointer]:
+        - /url: v1_dashboard.html
+      - link "模型管理" [ref=f14e64] [cursor=pointer]:
+        - /url: "#"
+    - main [ref=f14e65]:
+      - generic [ref=f14e66]:
+        - heading "模型管理" [level=1] [ref=f14e67]
+        - paragraph [ref=f14e68]: 管理和配置AI模型
+        - generic [ref=f14e69]:
+          - generic [ref=f14e70]:
+            - generic [ref=f14e71]: 模型总数
+            - generic [ref=f14e72]: "8"
+          - generic [ref=f14e73]:
+            - generic [ref=f14e74]: 可用模型
+            - generic [ref=f14e75]: "6"
+          - generic [ref=f14e76]:
+            - generic [ref=f14e77]: 总调用量(7天)
+            - generic [ref=f14e78]: 45.2K
+          - generic [ref=f14e79]:
+            - generic [ref=f14e80]: 本月费用
+            - generic [ref=f14e81]: ¥8,234
+        - generic [ref=f14e82]:
+          - generic [ref=f14e83]:
+            - generic [ref=f14e84]:
+              - textbox "搜索模型名称..." [ref=f14e85]
+              - button "供应商管理" [ref=f14e86] [cursor=pointer]
+            - button "添加模型" [ref=f14e87] [cursor=pointer]
+          - table [ref=f14e89]:
+            - rowgroup [ref=f14e90]:
+              - row [ref=f14e91]:
+                - columnheader "名称" [ref=f14e92]
+                - columnheader "Model ID" [ref=f14e93]
+                - columnheader "供应商" [ref=f14e94]
+                - columnheader "能力" [ref=f14e95]
+                - columnheader "上下文长度" [ref=f14e96]
+                - columnheader "价格(输入/输出)" [ref=f14e97]
+                - columnheader "状态" [ref=f14e98]
+                - columnheader "操作" [ref=f14e99]
+            - rowgroup [ref=f14e100]:
+              - row [ref=f14e101]:
+                - cell "GPT-4o gpt-4o" [ref=f14e102]:
+                  - generic [ref=f14e103]: GPT-4o
+                  - generic [ref=f14e104]: gpt-4o
+                - cell "OpenAI" [ref=f14e105]
+                - cell "chat vision function_calling" [ref=f14e106]:
+                  - generic [ref=f14e107]: chat
+                  - generic [ref=f14e108]: vision
+                  - generic [ref=f14e109]: function_calling
+                - cell "128,000" [ref=f14e110]
+                - cell "$2.50/in $10.00/out" [ref=f14e111]: $2.50/in$10.00/out
+                - cell "可用" [ref=f14e112]
+                - cell [ref=f14e114]:
+                  - button "🔍" [ref=f14e115] [cursor=pointer]
+                  - button "✏" [ref=f14e116] [cursor=pointer]
+                  - button "🗑" [ref=f14e117] [cursor=pointer]
+              - row [ref=f14e118]:
+                - cell "GPT-4o-mini gpt-4o-mini" [ref=f14e119]:
+                  - generic [ref=f14e120]: GPT-4o-mini
+                  - generic [ref=f14e121]: gpt-4o-mini
+                - cell "OpenAI" [ref=f14e122]
+                - cell "chat vision" [ref=f14e123]:
+                  - generic [ref=f14e124]: chat
+                  - generic [ref=f14e125]: vision
+                - cell "128,000" [ref=f14e126]
+                - cell "$0.15/in $0.60/out" [ref=f14e127]: $0.15/in$0.60/out
+                - cell "可用" [ref=f14e128]
+                - cell [ref=f14e130]:
+                  - button "🔍" [ref=f14e131] [cursor=pointer]
+                  - button "✏" [ref=f14e132] [cursor=pointer]
+                  - button "🗑" [ref=f14e133] [cursor=pointer]
+              - row [ref=f14e134]:
+                - cell "GPT-3.5-turbo gpt-3.5-turbo" [ref=f14e135]:
+                  - generic [ref=f14e136]: GPT-3.5-turbo
+                  - generic [ref=f14e137]: gpt-3.5-turbo
+                - cell "OpenAI" [ref=f14e138]
+                - cell "chat" [ref=f14e139]
+                - cell "16,385" [ref=f14e141]
+                - cell "$0.50/in $1.50/out" [ref=f14e142]: $0.50/in$1.50/out
+                - cell "可用" [ref=f14e143]
+                - cell [ref=f14e145]:
+                  - button "🔍" [ref=f14e146] [cursor=pointer]
+                  - button "✏" [ref=f14e147] [cursor=pointer]
+                  - button "🗑" [ref=f14e148] [cursor=pointer]
+              - row [ref=f14e149]:
+                - cell "Claude-3.5-Sonnet claude-3-5-sonnet" [ref=f14e150]:
+                  - generic [ref=f14e151]: Claude-3.5-Sonnet
+                  - generic [ref=f14e152]: claude-3-5-sonnet
+                - cell "Anthropic" [ref=f14e153]
+                - cell "chat vision function_calling long_context" [ref=f14e154]:
+                  - generic [ref=f14e155]: chat
+                  - generic [ref=f14e156]: vision
+                  - generic [ref=f14e157]: function_calling
+                  - generic [ref=f14e158]: long_context
+                - cell "200,000" [ref=f14e159]
+                - cell "$3.00/in $15.00/out" [ref=f14e160]: $3.00/in$15.00/out
+                - cell "可用" [ref=f14e161]
+                - cell [ref=f14e163]:
+                  - button "🔍" [ref=f14e164] [cursor=pointer]
+                  - button "✏" [ref=f14e165] [cursor=pointer]
+                  - button "🗑" [ref=f14e166] [cursor=pointer]
+              - row [ref=f14e167]:
+                - cell "Claude-3-Haiku claude-3-haiku" [ref=f14e168]:
+                  - generic [ref=f14e169]: Claude-3-Haiku
+                  - generic [ref=f14e170]: claude-3-haiku
+                - cell "Anthropic" [ref=f14e171]
+                - cell "chat vision" [ref=f14e172]:
+                  - generic [ref=f14e173]: chat
+                  - generic [ref=f14e174]: vision
+                - cell "200,000" [ref=f14e175]
+                - cell "$0.25/in $1.25/out" [ref=f14e176]: $0.25/in$1.25/out
+                - cell "可用" [ref=f14e177]
+                - cell [ref=f14e179]:
+                  - button "🔍" [ref=f14e180] [cursor=pointer]
+                  - button "✏" [ref=f14e181] [cursor=pointer]
+                  - button "🗑" [ref=f14e182] [cursor=pointer]
+          - generic [ref=f14e183]:
+            - generic [ref=f14e185]:
+              - text: 共
+              - strong [ref=f14e186]: "8"
+              - text: 条
+            - generic [ref=f14e187]:
+              - generic [ref=f14e188]: 1 / 2
+              - button "<" [disabled] [ref=f14e189]
+              - button ">" [ref=f14e190] [cursor=pointer]

@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { systemService } from '@/services/system';
 import type { SystemAlert } from '@/services/types/system';
+import Authorized from '@/components/Authorized';
 
 export default function SystemAlerts() {
   const [alerts, setAlerts] = useState<SystemAlert[]>([]);
@@ -76,10 +77,12 @@ export default function SystemAlerts() {
           <h1 className="text-3xl font-bold">告警管理</h1>
           <p className="text-muted-foreground mt-1">管理系统告警和规则</p>
         </div>
-        <Button>
-          <Plus className="h-4 w-4 mr-2" />
-          创建告警规则
-        </Button>
+        <Authorized code="alert:manage">
+          <Button>
+            <Plus className="h-4 w-4 mr-2" />
+            创建告警规则
+          </Button>
+        </Authorized>
       </div>
 
       <div className="grid gap-4 md:grid-cols-4">
@@ -156,22 +159,24 @@ export default function SystemAlerts() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleAcknowledge(alert.id)}
-                      >
-                        <Check className="h-4 w-4 mr-2" />
-                        确认
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleResolve(alert.id)}
-                      >
-                        <X className="h-4 w-4 mr-2" />
-                        解决
-                      </Button>
+                      <Authorized code="alert:manage">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleAcknowledge(alert.id)}
+                        >
+                          <Check className="h-4 w-4 mr-2" />
+                          确认
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleResolve(alert.id)}
+                        >
+                          <X className="h-4 w-4 mr-2" />
+                          解决
+                        </Button>
+                      </Authorized>
                     </div>
                   </div>
                 </CardHeader>
@@ -233,10 +238,12 @@ export default function SystemAlerts() {
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
-                      <Switch checked={rule.enabled} />
-                      <Button variant="outline" size="sm">
-                        编辑
-                      </Button>
+                      <Authorized code="alert:manage">
+                        <Switch checked={rule.enabled} />
+                        <Button variant="outline" size="sm">
+                          编辑
+                        </Button>
+                      </Authorized>
                     </div>
                   </div>
                 ))}

@@ -69,6 +69,7 @@ export const mockAgentService = {
   },
 
   async publishAgent(id: number, changelog?: string): Promise<AgentRead> {
+    void changelog; // Mock 模式忽略变更说明（与 api 服务保持同签名）
     await delay(400);
     const agent = mockAgents.find(a => a.id === id);
     if (!agent) throw new Error('Agent not found');

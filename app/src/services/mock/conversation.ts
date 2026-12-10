@@ -1,18 +1,21 @@
-import type { Conversation, ConversationTurn, TraceStep, PaginatedResponse } from '../types/common';
+import type { PaginatedResponse } from '../types/common';
+import type { Conversation, ConversationTurn, TraceStep } from '../types/conversation';
 import { mockConversations, mockConversationTurns, mockTraceSteps } from './data/conversations';
+
+export interface ConversationQueryParams {
+  page?: number;
+  pageSize?: number;
+  search?: string;
+  agentId?: string;
+  userId?: string;
+  status?: Conversation['status'];
+  startDate?: string;
+  endDate?: string;
+}
 
 export const mockConversationService = {
   // 获取对话列表
-  async getConversations(params?: {
-    page?: number;
-    pageSize?: number;
-    search?: string;
-    agentId?: string;
-    userId?: string;
-    status?: string;
-    startDate?: string;
-    endDate?: string;
-  }): Promise<PaginatedResponse<Conversation>> {
+  async getConversations(params?: ConversationQueryParams): Promise<PaginatedResponse<Conversation>> {
     let filtered = [...mockConversations];
 
     if (params?.search) {
@@ -20,7 +23,7 @@ export const mockConversationService = {
       filtered = filtered.filter(
         (c) =>
           c.agentName.toLowerCase().includes(search) ||
-          c.userName.toLowerCase().includes(search)
+          c.userName?.toLowerCase().includes(search)
       );
     }
 
@@ -39,13 +42,13 @@ export const mockConversationService = {
     const page = params?.page || 1;
     const pageSize = params?.pageSize || 10;
     const start = (page - 1) * pageSize;
-    const end = start + pageSize;
 
     return {
-      data: filtered.slice(start, end),
+      data: filtered.slice(start, start + pageSize),
       total: filtered.length,
       page,
       pageSize,
+      totalPages: Math.ceil(filtered.length / pageSize),
     };
   },
 
@@ -72,21 +75,21 @@ export const mockConversationService = {
   async exportConversation(id: string, format: 'json' | 'txt'): Promise<Blob> {
     const conversation = await this.getConversation(id);
     const turns = await this.getConversationTurns(id);
-    
+
     if (format === 'json') {
       const data = { conversation, turns };
       return new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    } else {
-      let text = `对话ID: ${conversation.id}\n`;
-      text += `Agent: ${conversation.agentName}\n`;
-      text += `用户: ${conversation.userName}\n`;
-      text += `开始时间: ${conversation.startedAt}\n\n`;
-      
-      turns.forEach((turn, index) => {
-        text += `[${turn.role === 'user' ? '用户' : 'AI'}]: ${turn.content}\n\n`;
-      });
-      
-      return new Blob([text], { type: 'text/plain' });
     }
+
+    let text = `对话ID: ${conversation.id}\n`;
+    text += `Agent: ${conversation.agentName}\n`;
+    text += `用户: ${conversation.userName || conversation.userId}\n`;
+    text += `开始时间: ${conversation.startedAt}\n\n`;
+
+    turns.forEach((turn) => {
+      text += `[${turn.role === 'user' ? '用户' : 'AI'}]: ${turn.content}\n\n`;
+    });
+
+    return new Blob([text], { type: 'text/plain' });
   },
 };

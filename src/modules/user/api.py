@@ -5,9 +5,10 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.infra.database import get_db
 from src.core.base_schema import ResponseSchema, PageResult
-from src.modules.user.schema import UserCreate, UserRead, UserAssignRoles, UserWithRolesRead
+from src.modules.user.schema import UserCreate, UserRead, UserAssignRoles, UserWithRolesRead, PermissionsRead
 from src.modules.user.service import UserService
-from src.core.deps import get_current_user
+from src.core.deps import get_current_user, get_user_permission_codes
+from src.core.permissions_catalog import ALL_PERMISSION_CODES
 
 router = APIRouter(prefix="/users", tags=["User"])
 
@@ -22,9 +23,9 @@ async def create_user(
     data: UserCreate,
     svc: UserService = Depends(get_user_service),
 ):
-    # 由于返回的是 ORM 模型对象 
+    # 由于返回的是 ORM 模型对象
     user = await svc.create_user(data)
-    
+
     return ResponseSchema(data=UserRead.model_validate(user))
 
 @router.get("/search", response_model=ResponseSchema[PageResult[UserRead]], summary="分页搜索用户")
@@ -44,11 +45,21 @@ async def list_search_results(svc: UserService = Depends(get_user_service),
     return ResponseSchema(data=page_result)
 
 @router.get("/me", response_model=ResponseSchema[UserRead], summary="获取当前登录用户信息")
-async def get_current_user(
+async def get_current_user_info(
     current_user: User = Depends(get_current_user)
 ):
-    
+
     return ResponseSchema(data=UserRead.model_validate(current_user))
+
+@router.get("/me/permissions", response_model=ResponseSchema[PermissionsRead],
+            summary="获取当前用户权限编码列表")
+async def get_my_permissions(
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    codes = await get_user_permission_codes(db, current_user)
+    ordered = [c for c in ALL_PERMISSION_CODES if c in codes]   # 超管即全目录原序
+    return ResponseSchema(data=PermissionsRead(permissions=ordered))
 
 @router.get("/{user_id}", response_model=ResponseSchema[UserWithRolesRead])
 async def get_user(

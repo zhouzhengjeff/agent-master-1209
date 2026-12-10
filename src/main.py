@@ -84,6 +84,11 @@ def create_app() -> FastAPI:
     app.include_router(tool_router, prefix="/api/v1")
     app.include_router(agent_router, prefix="/api/v1")
 
+    # 健康检查路由
+    @app.get("/health")
+    async def health_check():
+        return {"status": "ok"}
+
     return app
 
 # 创建fastapi 应用

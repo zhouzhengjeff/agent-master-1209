@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "items": {
+    "ad6a16a9-95b0-5a77-8911-cb951efd6c26": {
+      "created": [
+        1796776186,
+        1796805083367
+      ],
+      "modified": [
+        1796776186,
+        1796805083367
+      ],
+      "order": [
+        "a0",
+        1796866449113
+      ],
+      "path": [
+        "docs/design/ui/stitch/stitch_rbac/project_spec_v2_2af807.md",
+        1796805083367
+      ]
+    }
+  }
+}

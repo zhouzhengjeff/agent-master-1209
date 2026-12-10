@@ -29,6 +29,14 @@ class ApiClient {
     }
     if (!res.ok) throw new Error(`API Error: ${res.status}`)
     const json = await res.json()
+    // 项目惯例：认证/授权失败走 HTTP 200 + 业务码。
+    // 业务码 401 → 清 token 跳登录（PRD §8 决定 11）；
+    // 业务码 403 → 仅抛错（页面 toast「无权限」，停留当前页，绝不跳登录）。
+    if (json.code === 401) {
+      tokenStorage.remove()
+      window.location.href = '/login'
+      throw new Error(json.message || '未登录或登录已过期')
+    }
     // 业务错误码
     if (json.code !== undefined && json.code !== 200 && json.code !== 0) {
       throw new Error(json.message || '请求失败')
