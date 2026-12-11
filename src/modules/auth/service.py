@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.modules.auth.schema import LoginRequest, TokenResponse
 from src.modules.captcha.schema import CaptchaVerifyRequest
 from src.modules.user.repository import UserRepository
-from src.core.exceptions import BizException
+from src.core.exceptions import BizException, ERR_LOGIN_FAILED, ERR_ACCOUNT_DISABLED
 from src.utils.password_utils import verify_password
 from src.utils.jwt_utils import encode_jwt
 from datetime import datetime, timezone
@@ -18,7 +18,7 @@ class AuthService:
         self.db = db
         self.captcha_svc = CaptchaService(redis)
         self.user_repo = UserRepository(db)
-    
+
     async def login(self, data: LoginRequest) -> TokenResponse:
         # 1. 校验验证码
         captcha_verify_req = CaptchaVerifyRequest(
@@ -26,18 +26,18 @@ class AuthService:
             code=data.captcha_code,
         )
         await self.captcha_svc.verify_captcha(captcha_verify_req)
-        
+
         # 2. 走到这里说明校验通过。 查询用户信息
         user = await self.user_repo.get_by_username(data.username)
         if not user:
-            raise BizException(code=10002, message="用户不存在")
-        
+            raise BizException(code=ERR_LOGIN_FAILED, message=ERR_LOGIN_FAILED)
+
         if not user.is_active:
-            raise BizException(code=10004, message="用户已被禁用")
+            raise BizException(code=ERR_ACCOUNT_DISABLED, message=ERR_ACCOUNT_DISABLED)
 
         # 3. 校验密码.
         if not verify_password(data.password, user.hashed_password):
-            raise BizException(code=10003, message="密码错误")
+            raise BizException(code=ERR_LOGIN_FAILED, message=ERR_LOGIN_FAILED)
         # 5. 更新最后一次登录时间
         user.last_login = datetime.now()
         await self.user_repo.update(user)
@@ -47,7 +47,6 @@ class AuthService:
 
         token = encode_jwt(payload)
         logger.info(f"生成token: {token}")
-
 
 
         return TokenResponse(access_token=token)

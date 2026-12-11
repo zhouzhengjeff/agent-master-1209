@@ -1,12 +1,11 @@
-from src.core.exceptions import BizException
-from src.modules.captcha.schema import CaptchaRead,CaptchaVerifyRequest
+from src.core.exceptions import BizException, ERR_CAPTCHA_INVALID, ERR_CAPTCHA_INVALID_MSG, ERR_CAPTCHA_WRONG, ERR_CAPTCHA_WRONG_MSG
+from src.modules.captcha.schema import CaptchaRead, CaptchaVerifyRequest
 from redis.asyncio.client import Redis
 import random
 import string
 import uuid
 from captcha.image import ImageCaptcha
 import base64
-
 
 
 class CaptchaService:
@@ -17,7 +16,7 @@ class CaptchaService:
 
     def __init__(self, redis: Redis):
         self.redis = redis
-    
+
     def random_code(self) -> str:
         # 生成随机验证码字符
         code = ''.join(random.choices(string.ascii_uppercase + string.digits, k=4))
@@ -37,12 +36,12 @@ class CaptchaService:
         key = f"{self.CAPTCHA_KEY_PREFIX}{captcha_id}"
 
         # 4. 存储验证码到 Redis
-        await self.redis.set(key,code,ex=self.CAPTCHA_EXPIRE)
+        await self.redis.set(key, code, ex=self.CAPTCHA_EXPIRE)
 
         # ===== 以上 服务端 保存验证码到redis完成 ======
         # ===== 生成验证码图片，并编码为base64字符串 ======
         # 5. 生产验证码图片
-          # 生成图片
+        # 生成图片
         image_captcha = ImageCaptcha(width=162, height=54)
         image_data = image_captcha.generate(code)
         b64 = base64.b64encode(image_data.read()).decode()
@@ -52,7 +51,7 @@ class CaptchaService:
             key=captcha_id,
             image=f"data:image/png;base64,{b64}",
         )
-    
+
     # 验证验证码
     async def verify_captcha(self, captcha: CaptchaVerifyRequest) -> bool:
         # 1. 从 Redis 获取验证码
@@ -63,11 +62,11 @@ class CaptchaService:
         print(f"captcha.code: {captcha.code}")
 
         if not stored_code:
-            raise BizException(code = 10001,message="验证码不存在或已过期")
-        
+            raise BizException(code=ERR_CAPTCHA_INVALID, message=ERR_CAPTCHA_INVALID_MSG)
+
         if stored_code.lower() != captcha.code.lower():
-            raise BizException(code = 10002,message="验证码错误")
-        
+            raise BizException(code=ERR_CAPTCHA_WRONG, message=ERR_CAPTCHA_WRONG_MSG)
+
         # 3. 删除已验证的验证码
         await self.redis.delete(key)
         return True

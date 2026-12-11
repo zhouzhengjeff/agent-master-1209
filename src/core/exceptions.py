@@ -15,6 +15,19 @@ ERROR_MSG_500 = "服务器内部错误"
 ERR_PERM_NOT_FOUND = 40003
 ERR_PERM_NOT_FOUND_MSG = "权限不存在"
 
+# 认证相关业务码（40001-40004）
+ERR_CAPTCHA_INVALID = 40001
+ERR_CAPTCHA_INVALID_MSG = "验证码不存在或已过期"
+
+ERR_CAPTCHA_WRONG = 40002
+ERR_CAPTCHA_WRONG_MSG = "验证码错误"
+
+ERR_LOGIN_FAILED = 40003
+ERR_LOGIN_FAILED_MSG = "用户名或密码错误"
+
+ERR_ACCOUNT_DISABLED = 40004
+ERR_ACCOUNT_DISABLED_MSG = "账号已被禁用"
+
 
 class BizException(Exception):
     """业务异常"""
@@ -23,7 +36,7 @@ class BizException(Exception):
         self.message = message
 
 def register_exception_handlers(app: FastAPI) -> None:
-    
+
     @app.exception_handler(BizException)
     async def biz_exception_handler(request: Request, exc: BizException):
         return JSONResponse(
